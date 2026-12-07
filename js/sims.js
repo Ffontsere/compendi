@@ -263,7 +263,7 @@
         var a = ip2n(el.querySelector('#a').value), b = ip2n(el.querySelector('#b').value), m = ip2n(el.querySelector('#m').value);
         if (a == null || b == null || m == null) return note(T('Escriu adreces amb el format 192.168.1.10', 'Escribe direcciones con el formato 192.168.1.10'), 'warn');
         var inv = (~m) >>> 0;
-        if ((inv & (inv + 1)) !== 0) return note(T('La màscara no és vàlida: ha de ser uns seguits de zeros (p. ex. 255.255.255.0).', 'La máscara no es válida: deben ser unos seguidos de ceros (p. ej. 255.255.255.0).'), 'warn');
+        if ((inv & (inv + 1)) !== 0) return note(T('La màscara no és vàlida: primer van tots els bits a 1 i després tots a 0 (p. ex. 255.255.255.0).', 'La máscara no es válida: primero van todos los bits a 1 y después todos a 0 (p. ej. 255.255.255.0).'), 'warn');
         var na = (a & m) >>> 0, nb = (b & m) >>> 0, same = na === nb, hosts = Math.max(0, inv - 1), bc = (na | inv) >>> 0;
         var bad = inv > 1 && [a, b].some(function (x) { var n = (x & m) >>> 0; return x === n || x === ((n | inv) >>> 0); });
         var mk = 32 - Math.round(Math.log2(inv + 1));

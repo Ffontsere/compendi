@@ -175,7 +175,7 @@
     // 3 · radiació
     b += Hd(385, 18, T('Radiació', 'Radiación')) + R(330, 50, 14, 90, { f: C.hot, s: C.imp, w: 1.2, r: 0 }) + R(430, 50, 10, 90, { f: '#eceff1', s: C.ink, w: 1.2, r: 0 });
     [70, 95, 120].forEach(function (y) { b += '<path d="M348,' + y + ' q6,-6 12,0 t12,0 t12,0 t12,0 t12,0 t12,0" fill="none" stroke="' + C.acs + '" stroke-width="1.4" marker-end="url(#ar-acs)"/>'; });
-    b += t(385, 172, T('ones, sense tocar ni moure aire', 'ondas, sin tocar ni mover aire'), { s: 10.5, c: C.mut });
+    b += t(385, 172, T('ones, sense moure l’aire', 'ondas, sin mover el aire'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 185, b), cap: T('Les tres maneres en què viatja la calor. Un radiador fa sobretot convecció; el terra radiant, molta radiació.', 'Las tres maneras en que viaja el calor. Un radiador hace sobre todo convección; el suelo radiante, mucha radiación.') };
   };
 

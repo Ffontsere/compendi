@@ -26,7 +26,7 @@
     pts.forEach(function (p, i) { d += (i ? ' L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); });
     b += '<path d="' + d + '" fill="none" stroke="' + C.teal + '" stroke-width="3"/>';
     b += '<rect x="' + X(20) + '" y="' + (y0 - hh) + '" width="' + (X(55) - X(20)) + '" height="' + hh + '" fill="' + C.afs + '" opacity=".08"/>';
-    b += L(X(55), y0, X(55), y0 - hh, C.imp, 1.5, { dash: '5 4' }) + t(X(55) + 4, y0 - hh + 14, T('≈ 55 °C: punt de rosada dels fums', '≈ 55 °C: punto de rocío de los humos'), { s: 11, c: C.imp, a: 'start' });
+    b += L(X(55), y0, X(55), y0 - hh, C.imp, 1.5, { dash: '5 4' }) + t(X(55) + 4, y0 - hh + 14, T('≈ 55 °C: rosada dels fums', '≈ 55 °C: rocío de los humos'), { s: 11, c: C.imp, a: 'start' });
     b += t(X(35), Y(103) + 34, T('condensa', 'condensa'), { s: 13, w: 700, c: C.afs }) + t(X(70), Y(95) + 26, T('no condensa', 'no condensa'), { s: 13, w: 700, c: C.mut });
     [20, 40, 60, 80].forEach(function (v) { b += t(X(v), y0 + 14, v, { s: 10, mono: 1 }); });
     return { svg: svg(460, 275, b), cap: T('Valors orientatius: com més fred torna l’aigua, més rendeix la caldera.', 'Valores orientativos: cuanto más fría vuelve el agua, más rinde la caldera.') };
@@ -165,7 +165,7 @@
     }
     var b = Hd(110, 14, T('2 tubs', '2 tubos')) + fc(20, false) + Hd(345, 14, T('4 tubs', '4 tubos')) + fc(250, true);
     b += t(110, 164, T('una bateria: calor O fred', 'una batería: calor O frío'), { s: 10.5 }) + t(345, 164, T('dues bateries: calor I fred', 'dos baterías: calor Y frío'), { s: 10.5 });
-    b += t(74, 186, T('filtre · ventilador', 'filtro · ventilador'), { s: 10, c: C.mut }) + t(150, 186, T('bateria · safata', 'batería · bandeja'), { s: 10, c: C.mut });
+    b += t(112, 188, T('filtre, ventilador, bateria i safata', 'filtro, ventilador, batería y bandeja'), { s: 10, c: C.mut });
     return { svg: svg(460, 196, b), cap: T('Secció d’un fan-coil de 2 i de 4 tubs: l’aire passa pel filtre, el ventilador i les bateries d’aigua.', 'Sección de un fan-coil de 2 y de 4 tubos: el aire pasa por el filtro, el ventilador y las baterías de agua.') };
   };
 
@@ -288,7 +288,7 @@
   F.trama = function () {
     var b = '', parts = [[T('Adreça', 'Dirección'), '2D', 70, C.pale], [T('Funció', 'Función'), '03', 70, C.gr], [T('Dades', 'Datos'), '00 3A 00 02', 170, '#fff'], ['CRC', 'xx xx', 90, C.hot]], x = 20;
     parts.forEach(function (p) { b += R(x, 60, p[2], 60, { r: 4, f: p[3], s: C.ink, w: 1.5 }) + t(x + p[2] / 2, 50, p[0], { s: 12, w: 700 }) + t(x + p[2] / 2, 96, p[1], { s: 14, mono: 1, w: 700, c: C.dk }); x += p[2] + 6; });
-    b += t(55, 140, '45', { s: 11, c: C.mut }) + t(131, 140, T('llegir holding', 'leer holding'), { s: 11, c: C.mut }) + t(250, 140, T('a partir del registre 58, 2 registres', 'desde el registro 58, 2 registros'), { s: 11, c: C.mut }) + t(383, 140, T('control d’errors', 'control de errores'), { s: 11, c: C.mut });
+    b += t(55, 140, '45', { s: 11, c: C.mut }) + t(131, 140, T('llegir holding', 'leer holding'), { s: 11, c: C.mut }) + t(250, 140, T('2 registres des del 58', '2 registros desde el 58'), { s: 11, c: C.mut }) + t(383, 140, T('control d’errors', 'control de errores'), { s: 11, c: C.mut });
     b += t(230, 180, T('«Esclau 45, llegeix-me 2 registres a partir del 58»', '«Esclavo 45, léeme 2 registros a partir del 58»'), { s: 13, it: 1, c: C.dk });
     return { svg: svg(460, 195, b), cap: T('Anatomia d’una pregunta Modbus RTU (valors en hexadecimal).', 'Anatomía de una pregunta Modbus RTU (valores en hexadecimal).') };
   };

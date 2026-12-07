@@ -99,7 +99,7 @@
     for (var i = 0; i < 6; i++) b += '<path d="M' + (cx + 16) + ',' + cy + ' Q' + (cx + 40) + ',' + (cy - 10) + ' ' + (cx + 56) + ',' + (cy - 26) + '" transform="rotate(' + (i * 60) + ' ' + cx + ' ' + cy + ')" fill="none" stroke="' + C.dk + '" stroke-width="3.2" stroke-linecap="round"/>';
     b += circ(cx, cy, 14, { f: '#fff', s: C.ink, w: 1.6 }) + '<path d="M' + (cx - 30) + ',' + (cy + 30) + ' A42,42 0 0,1 ' + (cx - 30) + ',' + (cy - 30) + '" fill="none" stroke="' + C.mut + '" stroke-width="1" marker-end="url(#ar-mut)"/>';
     b += A(cx + 120, cy - 83, cx + 190, cy - 83, 'imp', 2.2) + t(cx + 190, cy - 104, T('sortida a pressió', 'salida a presión'), { s: 11, c: C.imp, a: 'end' });
-    b += lead(cx + 44, cy + 12, 340, 170, T('rodet', 'rodete'), { s: 11, w: 700 }) + t(340, 186, T('llança l’aigua enfora', 'lanza el agua hacia fuera'), { s: 10.5, c: C.mut, a: 'start' });
+    b += lead(cx + 44, cy + 12, 340, 170, T('rodet', 'rodete'), { s: 11, w: 700 }) + t(340, 186, T('llança l’aigua enfora', 'empuja el agua fuera'), { s: 10.5, c: C.mut, a: 'start' });
     b += lead(cx - 88, cy + 30, 60, 196, T('voluta', 'voluta'), { s: 11, w: 700, a: 'end' }) + t(10, 214, T('converteix velocitat en pressió', 'convierte velocidad en presión'), { s: 10.5, c: C.mut, a: 'start' });
     b += lead(cx - 6, cy + 6, 250, 232, T('entrada pel centre (aspiració)', 'entrada por el centro (aspiración)'), { s: 11, c: C.ret });
     return { svg: svg(460, 240, b), cap: T('Secció d’una bomba centrífuga: el rodet dona velocitat i la voluta la transforma en pressió.', 'Sección de una bomba centrífuga: el rodete da velocidad y la voluta la transforma en presión.') };
