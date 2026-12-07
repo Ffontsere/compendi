@@ -265,6 +265,8 @@
       else if (p[0] === 'repas' || p[0] === 'lliure' || p[0] === 'general') { vSession(v, p[0] === 'repas' ? '' : p[0]); cur = 'avui'; }
       else if (p[0] === 'progres') { vProgress(v); cur = 'avui'; }
       else if (p[0] === 'fitxa') { vFitxa(v); cur = 'glossari'; }
+      else if (p[0] === 'diag') { vDiag(v, p[1]); cur = 'consulta'; }
+      else if (p[0] === 'dimensiona') { vDim(v); cur = 'consulta'; }
       else if (p[0] === 'glossari') vGloss(v, p[1]);
       else if (p[0] === 'g') { vGloss(v, null, +p[1]); cur = 'glossari'; }
       else if (p[0] === 'cerca') { vSearch(v, p.slice(1).join('/')); cur = ''; }
@@ -580,9 +582,11 @@
     function hi(s) { var o = esc(s); words.forEach(function (w) { o = o.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); }); return o; }
     function snip(T) { var all = [T.s, T.idea].concat(T.c || []).join(' ').replace(/\*\*/g, ''), n = norm(all), p = n.indexOf(words[0]); if (p < 0) return T.s; var st = Math.max(0, p - 60); return (st ? '…' : '') + all.slice(st, st + 170) + '…'; }
     var h = '<h1>' + tx('results') + ': «' + esc(q) + '»</h1>';
+    var dg = words.length && window.DIAG ? DIAG.list.filter(function (t) { var li = ST.lang === 'es' ? 1 : 0, s = norm(t.t[li] + ' ' + t.s[li]); return words.every(function (w) { return s.indexOf(w) >= 0; }); }) : [];
+    if (dg.length) h += '<div class="sec-t">' + (ST.lang === 'es' ? 'Diagnóstico guiado' : 'Diagnòstic guiat') + '</div>' + dg.map(function (t) { var li = ST.lang === 'es' ? 1 : 0; return '<a class="res" href="#diag/' + t.id + '" style="border-left-color:var(--imp)"><b>' + hi(t.t[li]) + '</b><p>' + hi(t.s[li]) + '</p></a>'; }).join('');
     if (gs.length) h += '<div class="sec-t">' + tx('gloss') + '</div>' + gs.map(function (g) { return '<a class="res" href="#g/' + g.i + '" style="border-left-color:var(--warn)"><b>' + hi(g.t) + '</b><p>' + hi(g.d) + '</p></a>'; }).join('');
     if (res.length) h += '<div class="sec-t">' + tx('lessons') + '</div>' + res.slice(0, 30).map(function (r) { var a = assigOf(r.id); return '<a class="res" href="#l/' + r.id + '" style="border-left-color:' + courseOf(a.id).col + '"><b>' + hi(r.T.t) + '</b> <span class="muted" style="font-size:12px">' + esc(L(a).t) + '</span><p>' + hi(snip(r.T)) + '</p></a>'; }).join('');
-    if (!res.length && !gs.length) h += '<div class="card">' + tx('noRes') + '</div>';
+    if (!res.length && !gs.length && !dg.length) h += '<div class="card">' + tx('noRes') + '</div>';
     h += '<div class="card" style="border-left-color:var(--warn)"><div class="row"><span style="flex:1">' + (ST.lang === 'es' ? '¿No es lo que buscabas?' : 'No és el que buscaves?') + '</span><button class="btn sm" data-askq="' + esc(q) + '">' + tx('askThis') + '</button></div></div>';
     v.innerHTML = h;
   }
@@ -673,7 +677,7 @@
   }
   function vAsk(v) {
     chatCtx = null;
-    v.innerHTML = '<div class="seg"><a href="#consulta">' + tx('anTab') + '</a><a href="#pregunta" class="on">' + tx('freeTab') + '</a></div><h1>' + tx('chatT') + '</h1><div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:60vh" id="ah"></div>';
+    v.innerHTML = consTabs('p') + '<h1>' + tx('chatT') + '</h1><div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:60vh" id="ah"></div>';
     chatUI($('#ah'), false);
   }
 
@@ -719,6 +723,101 @@
 
   // ---------- FÓRMULES ----------
   var fCat = '';
+  function consTabs(cur) {
+    var es = ST.lang === 'es', t = [['c', '#consulta', es ? 'Correo' : 'Correu'], ['p', '#pregunta', 'Pregunta'], ['d', '#diag', es ? 'Diagnóstico' : 'Diagnòstic'], ['m', '#dimensiona', 'Dimensiona']];
+    return '<div class="seg">' + t.map(function (x) { return '<a href="' + x[1] + '"' + (x[0] === cur ? ' class="on"' : '') + '>' + x[2] + '</a>'; }).join('') + '</div>';
+  }
+
+  // ---------- DIAGNÒSTIC GUIAT ----------
+  function vDiag(v, id) {
+    var es = ST.lang === 'es', li = es ? 1 : 0, DG = window.DIAG, t = id && DG.get(id);
+    function lessonLinks(ls) { return (ls || []).filter(function (l) { return D.lessons[l]; }).map(function (l) { return '<a class="chip" href="#l/' + l + '">' + esc(L(D.lessons[l]).t) + '</a>'; }).join(''); }
+    if (!t) {
+      v.innerHTML = consTabs('d') + '<h1>' + (es ? 'Diagnóstico guiado' : 'Diagnòstic guiat') + '</h1><p class="lead">' + (es ? 'Responde unas preguntas sobre lo que ves en la instalación y te dice qué comprobar, en orden, y qué lecciones lo explican.' : 'Respon unes preguntes sobre el que veus a la instal·lació i et diu què has de comprovar, en ordre, i quines lliçons ho expliquen.') + '</p>' +
+        DG.list.map(function (x) { return '<a class="res" href="#diag/' + x.id + '"><b>' + esc(x.t[li]) + '</b><p>' + esc(x.s[li]) + '</p></a>'; }).join('');
+      return;
+    }
+    var path = [t.start];
+    function draw() {
+      var k = path[path.length - 1], n = t.n[k], h = '<div class="crumbs"><a href="#diag">' + (es ? 'Diagnóstico' : 'Diagnòstic') + '</a> › <span>' + esc(t.t[li]) + '</span></div><h1>' + esc(t.t[li]) + '</h1>';
+      // camí recorregut
+      if (path.length > 1) h += '<ol class="dpath">' + path.slice(0, -1).map(function (pk, i) { var pn = t.n[pk], nk = path[i + 1], o = pn.o.filter(function (x) { return x[2] === nk; })[0]; return '<li><span class="muted">' + esc(pn.q[li]) + '</span> ' + esc(o ? o[li] : '') + '</li>'; }).join('') + '</ol>';
+      if (n.o) {
+        h += '<div class="card dq"><b>' + esc(n.q[li]) + '</b><div class="dopts">' + n.o.map(function (o, i) { return '<button class="opt" data-o="' + i + '">' + esc(o[li]) + '</button>'; }).join('') + '</div></div>';
+      } else {
+        h += '<div class="box rec"><h3>' + (es ? 'Causa probable' : 'Causa probable') + '</h3><p style="font-weight:600;margin:0">' + esc(n.r[li]) + '</p></div>' +
+          '<div class="sec-t">' + (es ? 'Qué comprobar, en este orden' : 'Què has de comprovar, en aquest ordre') + '</div><ol class="dchk">' + n.c.map(function (c) { return '<li>' + esc(c[li]) + '</li>'; }).join('') + '</ol>' +
+          (n.l && n.l.length ? '<div class="sec-t">' + (es ? 'Para entenderlo' : 'Per entendre-ho') + '</div><div class="chips">' + lessonLinks(n.l) + '</div>' : '');
+      }
+      h += '<div class="row" style="margin-top:14px">' + (path.length > 1 ? '<button class="btn sec sm" id="dback">' + (es ? 'Atrás' : 'Enrere') + '</button><button class="btn sec sm" id="dre">' + (es ? 'Empieza de nuevo' : 'Torna a començar') + '</button>' : '') + '<a class="btn sec sm" href="#diag">' + (es ? 'Otra avería' : 'Una altra avaria') + '</a></div>';
+      v.innerHTML = h;
+      $$('[data-o]', v).forEach(function (b) { b.onclick = function () { path.push(n.o[+b.dataset.o][2]); draw(); window.scrollTo(0, 0); }; });
+      if ($('#dback')) { $('#dback').onclick = function () { path.pop(); draw(); }; $('#dre').onclick = function () { path = [t.start]; draw(); }; }
+    }
+    draw();
+  }
+
+  // ---------- CÀLCUL ENCADENAT D'UN CIRCUIT ----------
+  // canonada d'acer EN 10255 sèrie mitjana: [DN, diàmetre interior en mm]
+  var PIPES = [[15, 16.1], [20, 21.7], [25, 27.3], [32, 36.0], [40, 41.9], [50, 53.1], [65, 68.9], [80, 80.9], [100, 105.3], [125, 130.0], [150, 155.4]];
+  var KVS = [0.25, 0.4, 0.63, 1, 1.6, 2.5, 4, 6.3, 10, 16, 25, 40, 63, 100, 160];
+  // pèrdua per metre (Pa/m) amb Darcy-Weisbach i el factor de fricció de Swamee-Jain (aigua a uns 60 °C, acer ε = 0,045 mm)
+  function pipeR(Q, d) {
+    var D = d / 1000, A = Math.PI * D * D / 4, v = Q / 3600 / A, nu = 0.47e-6, rho = 983, eps = 0.045e-3, Re = v * D / nu;
+    var f = Re < 2300 ? 64 / Math.max(Re, 1) : 0.25 / Math.pow(Math.log10(eps / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2);
+    return { v: v, R: f / D * rho * v * v / 2, Re: Re, f: f };
+  }
+  function dimCalc(x) {
+    var Q = x.P / (1.163 * x.dT), cand = PIPES.map(function (p) { var r = pipeR(Q, p[1]); return { dn: p[0], d: p[1], v: r.v, R: r.R, f: r.f }; });
+    var pick = x.dn ? cand.filter(function (c) { return c.dn === x.dn; })[0] : cand.filter(function (c) { return c.R <= x.Rmax && c.v <= x.vmax; })[0];
+    if (!pick) pick = cand[cand.length - 1];
+    var dpPipe = pick.R * x.Lc * (1 + x.sing / 100) / 1000, dpCirc = dpPipe + x.dpEq;      // kPa
+    var dpV = dpCirc * x.aut / (1 - x.aut), kv = Q / Math.sqrt(dpV / 100);                  // kPa, m³/h
+    var kvs = KVS.filter(function (k) { return k <= kv * 1.0001; }).pop() || KVS[0];   // el valor normalitzat immediatament inferior: l'autoritat no baixa
+    var dpVr = Math.pow(Q / kvs, 2) * 100, autR = dpVr / (dpVr + dpCirc), H = dpCirc + dpVr;
+    return { Q: Q, cand: cand, pick: pick, dpPipe: dpPipe, dpCirc: dpCirc, dpV: dpV, kv: kv, kvs: kvs, dpVr: dpVr, autR: autR, H: H, Ph: Q * H / 3600 };
+  }
+  function vDim(v) {
+    var es = ST.lang === 'es';
+    function T(ca, s) { return es ? s : ca; }
+    function nf(x, d) { return new Intl.NumberFormat(es ? 'es-ES' : 'ca-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(x); }
+    function fld(id, lab, val, unit, hint) { return '<div class="field">' + lab + '<div class="inu"><input id="' + id + '" type="number" inputmode="decimal" step="any" value="' + val + '"><span>' + unit + '</span></div>' + (hint ? '<small>' + hint + '</small>' : '') + '</div>'; }
+    function ll(id) { return D.lessons[id] ? ' <a class="muted" href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a>' : ''; }
+    v.innerHTML = consTabs('m') + '<h1>' + T('Dimensiona un circuit', 'Dimensiona un circuito') + '</h1><p class="lead">' + T('De la potència a la bomba i la vàlvula, pas a pas: cada resultat alimenta el següent. És un predimensionat: el projecte final s’ha de fer amb les dades del fabricant.', 'De la potencia a la bomba y la válvula, paso a paso: cada resultado alimenta el siguiente. Es un predimensionado: el proyecto final se debe hacer con los datos del fabricante.') + '</p>' +
+      '<div class="card dimf">' +
+      fld('dP', T('Potència', 'Potencia'), 50, 'kW') + fld('ddT', T('Salt tèrmic', 'Salto térmico'), 10, 'K', T('Impulsió menys retorn', 'Impulsión menos retorno')) +
+      fld('dL', T('Longitud del circuit més desfavorable', 'Longitud del circuito más desfavorable'), 80, 'm', T('Anada i tornada', 'Ida y vuelta')) +
+      fld('dS', T('Pèrdues singulars', 'Pérdidas singulares'), 30, '%', T('Colzes, tes i vàlvules de tall, com a % de la pèrdua de la canonada', 'Codos, tes y válvulas de corte, como % de la pérdida de la tubería')) +
+      fld('dE', T('Pèrdua dels equips', 'Pérdida de los equipos'), 20, 'kPa', T('Emissor o intercanviador, comptador, filtre…', 'Emisor o intercambiador, contador, filtro…')) +
+      fld('dR', T('Pèrdua màxima per metre', 'Pérdida máxima por metro'), 200, 'Pa/m', T('Criteri habitual: 100–300 Pa/m', 'Criterio habitual: 100–300 Pa/m')) +
+      fld('dA', T('Autoritat de la vàlvula', 'Autoridad de la válvula'), 0.5, '', T('Habitual: 0,5', 'Habitual: 0,5')) +
+      '<div class="field">' + T('Diàmetre', 'Diámetro') + '<select id="dDN"><option value="0">' + T('Automàtic', 'Automático') + '</option>' + PIPES.map(function (p) { return '<option value="' + p[0] + '">DN' + p[0] + '</option>'; }).join('') + '</select></div>' +
+      '</div><div id="dout"></div>' +
+      '<p class="muted ftn">' + T('Hipòtesis: acer EN 10255 sèrie mitjana, rugositat 0,045 mm, aigua a uns 60 °C, Darcy-Weisbach amb el factor de fricció de Swamee-Jain. Velocitat màxima considerada: 1,5 m/s.', 'Hipótesis: acero EN 10255 serie media, rugosidad 0,045 mm, agua a unos 60 °C, Darcy-Weisbach con el factor de fricción de Swamee-Jain. Velocidad máxima considerada: 1,5 m/s.') + '</p>';
+    function g(id) { var x = parseFloat(String($('#' + id).value).replace(',', '.')); return isFinite(x) ? x : NaN; }
+    function run() {
+      var x = { P: g('dP'), dT: g('ddT'), Lc: g('dL'), sing: g('dS'), dpEq: g('dE'), Rmax: g('dR'), aut: g('dA'), vmax: 1.5, dn: +$('#dDN').value };
+      var o = $('#dout');
+      if (!(x.P > 0 && x.dT > 0 && x.Lc >= 0 && x.sing >= 0 && x.dpEq >= 0 && x.Rmax > 0 && x.aut > 0 && x.aut < 1)) { o.innerHTML = '<div class="box err">' + T('Revisa les dades: totes han de ser positives i l’autoritat entre 0 i 1.', 'Revisa los datos: todos deben ser positivos y la autoridad entre 0 y 1.') + '</div>'; return; }
+      var r = dimCalc(x), pk = r.pick, warn = [];
+      if (pk.v > 1.5) warn.push(T('La velocitat passa d’1,5 m/s: pot fer soroll.', 'La velocidad pasa de 1,5 m/s: puede hacer ruido.'));
+      if (pk.R > x.Rmax) warn.push(T('La pèrdua per metre passa del màxim que has posat.', 'La pérdida por metro pasa del máximo que has puesto.'));
+      if (r.kvs < 0.4 || r.kvs > 100) warn.push(T('El Kvs surt als extrems de la sèrie: comprova les dades.', 'El Kvs sale en los extremos de la serie: comprueba los datos.'));
+      var h = '<ol class="dsteps">' +
+        '<li><b>' + T('Cabal', 'Caudal') + ': ' + nf(r.Q, 2) + ' m³/h</b> (' + nf(r.Q * 1000 / 3600, 3) + ' l/s)<div class="muted">Q = P / (1,163 · ΔT) = ' + nf(x.P, 1) + ' / (1,163 · ' + nf(x.dT, 1) + ')' + ll('h1') + '</div></li>' +
+        '<li><b>' + T('Canonada', 'Tubería') + ': DN' + pk.dn + '</b>, v = ' + nf(pk.v, 2) + ' m/s, ' + nf(pk.R, 0) + ' Pa/m<div class="muted">' + (x.dn ? T('Diàmetre triat per tu.', 'Diámetro elegido por ti.') : T('El més petit amb ≤ ', 'El más pequeño con ≤ ') + nf(x.Rmax, 0) + ' Pa/m ' + T('i ≤ 1,5 m/s.', 'y ≤ 1,5 m/s.')) + ll('h9') + '</div>' +
+          '<table class="ft dcand"><tr><th>DN</th><th class="num">Ø int.</th><th class="num">v (m/s)</th><th class="num">Pa/m</th></tr>' + r.cand.filter(function (c) { return Math.abs(PIPES.findIndex(function (p) { return p[0] === c.dn; }) - PIPES.findIndex(function (p) { return p[0] === pk.dn; })) <= 2; }).map(function (c) { return '<tr' + (c.dn === pk.dn ? ' class="sel"' : '') + '><td>DN' + c.dn + '</td><td class="num">' + nf(c.d, 1) + '</td><td class="num">' + nf(c.v, 2) + '</td><td class="num">' + nf(c.R, 0) + '</td></tr>'; }).join('') + '</table></li>' +
+        '<li><b>' + T('Pèrdua del circuit', 'Pérdida del circuito') + ': ' + nf(r.dpCirc, 1) + ' kPa</b><div class="muted">' + nf(pk.R, 0) + ' Pa/m · ' + nf(x.Lc, 0) + ' m · ' + nf(1 + x.sing / 100, 2) + ' = ' + nf(r.dpPipe, 1) + ' kPa ' + T('de canonada', 'de tubería') + ' + ' + nf(x.dpEq, 1) + ' kPa ' + T('d’equips', 'de equipos') + ll('f5') + '</div></li>' +
+        '<li><b>' + T('Vàlvula de control', 'Válvula de control') + ': Kvs ' + nf(r.kvs, r.kvs < 1 ? 2 : r.kvs < 10 ? 1 : 0) + '</b><div class="muted">' + T('Per a una autoritat de ', 'Para una autoridad de ') + nf(x.aut, 2) + ' ' + T('la vàlvula ha de perdre', 'la válvula debe perder') + ' ' + nf(r.dpV, 1) + ' kPa → Kv = Q / √Δp = ' + nf(r.Q, 2) + ' / √' + nf(r.dpV / 100, 3) + ' = ' + nf(r.kv, 2) + '. ' + T('Valor normalitzat immediatament inferior, perquè l’autoritat no baixi', 'Valor normalizado inmediatamente inferior, para que la autoridad no baje') + ': ' + nf(r.kvs, r.kvs < 1 ? 2 : 1) + ' → Δp ' + nf(r.dpVr, 1) + ' kPa, ' + T('autoritat real', 'autoridad real') + ' ' + nf(r.autR, 2) + '.' + ll('v2') + '</div></li>' +
+        '<li><b>' + T('Punt de treball de la bomba', 'Punto de trabajo de la bomba') + ': ' + nf(r.Q, 2) + ' m³/h ' + T('a', 'a') + ' ' + nf(r.H, 1) + ' kPa (' + nf(r.H / 9.81, 1) + ' mca)</b><div class="muted">' + T('Circuit + vàlvula', 'Circuito + válvula') + ' = ' + nf(r.dpCirc, 1) + ' + ' + nf(r.dpVr, 1) + ' kPa. ' + T('Potència hidràulica', 'Potencia hidráulica') + ': ' + nf(r.Ph * 1000, 0) + ' W. ' + T('Tria una bomba que tingui aquest punt a prop del seu millor rendiment.', 'Elige una bomba que tenga este punto cerca de su mejor rendimiento.') + ll('b2') + '</div></li>' +
+        '</ol>' + (warn.length ? '<div class="box err"><ul>' + warn.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul></div>' : '');
+      o.innerHTML = h;
+    }
+    $$('input,select', v).forEach(function (e) { e.oninput = run; e.onchange = run; });
+    run();
+  }
+  window.MT_DIM = dimCalc;
+
   function glossTabs(cur) {
     return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a><a href="#fitxa" class="' + (cur === 'x' ? 'on' : '') + '">' + (ST.lang === 'es' ? 'Ficha de campo' : 'Fitxa de camp') + '</a></div>';
   }
@@ -787,7 +886,7 @@
   }
   function vConsulta(v) {
     var es = ST.lang === 'es', cases = loadCases();
-    var h = '<div class="seg"><a href="#consulta" class="on">' + tx('anTab') + '</a><a href="#pregunta">' + tx('freeTab') + '</a></div>' +
+    var h = consTabs('c') +
       '<h1>' + tx('anT') + '</h1><p class="lead">' + esc(tx('anLead')) + '</p>' +
       '<div class="card" style="border-left-color:var(--lkn-teal)"><div class="field">' + tx('anMail') + '<textarea id="cm" rows="9" placeholder="' + esc(tx('anPh')) + '"></textarea></div>' +
       '<div class="field">' + tx('anFiles') + '<input id="cfile" type="file" multiple accept="application/pdf,image/*"><small>' + tx('anFilesH') + '</small></div>' +
