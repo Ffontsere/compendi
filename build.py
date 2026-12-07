@@ -44,15 +44,17 @@ assert not orph, f'lliçons sense assignatura: {orph}'
 
 # validacions
 errs = []
-# llegendes de les fórmules clau: src/llegendes.json {lliçó: [[símbol, ca, es, unitat]]}
+# fórmules clau: src/llegendes.json {lliçó: {es: fórmula en castellà, p: [explicació planera ca, es], v: [[símbol, ca, es, unitat, (símbol es), (unitat es)]]}}
 lleg = J(S('llegendes.json'))
-for k, v in lleg.items():
+for k, x in lleg.items():
     if k not in lessons: errs.append(f'llegenda de lliçó inexistent {k}'); continue
-    for r in v:
-        if len(r) != 4 or not all(r[:3]): errs.append(f'{k}: llegenda mal formada {r}')
-    lessons[k]['fxv'] = v
+    for r in x.get('v', []):
+        if not 4 <= len(r) <= 6 or not all(r[:3]): errs.append(f'{k}: llegenda mal formada {r}')
+    if not x.get('es'): errs.append(f'{k}: falta la fórmula en castellà')
+    if len(x.get('p', [])) != 2 or not all(x['p']): errs.append(f'{k}: falta l’explicació planera (ca i es)')
+    lessons[k]['fxv'] = x.get('v', []); lessons[k]['fxes'] = x.get('es', ''); lessons[k]['fxp'] = x.get('p', [])
 for k, L in lessons.items():
-    if L['fx'] and not L.get('fxv'): errs.append(f'{k}: fórmula clau sense llegenda (src/llegendes.json)')
+    if L['fx'] and not L.get('fxv'): errs.append(f'{k}: fórmula clau sense llegenda ni explicació (src/llegendes.json)')
 for k, L in lessons.items():
     for p in L['pre']:
         if p not in lessons: errs.append(f'{k}: prerequisit inexistent {p}')

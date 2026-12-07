@@ -409,7 +409,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     });
     if (l.fig && figAt >= paras.length) h += figHtml(l.fig);
     h += '</div>';
-    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + legHtml(l.fxv) + '</div>';
+    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(fxOf(l)) + plaHtml(l.fxp) + legHtml(l.fxv) + '</div>';
     if (T.ex) h += '<div class="box" data-sp="ex"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
     if (l.sim) h += '<div id="sim"></div>';
     if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + vMeta(l.vid) + tx('vnote') + ' ' + vSeenBox(l.vid) + ' <a href="#videos">' + tx('vlib') + '</a></div>';
@@ -452,8 +452,9 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       if (f.l !== id) return;
       (f.v || []).forEach(function (x) { if (!seen[x[0]] && fx.indexOf(x[0]) >= 0) { seen[x[0]] = 1; vars.push(x); } });
     });
-    var t = sent(fx);
-    if (vars.length) t += ' ' + (es ? 'Donde ' : 'On ') + vars.map(function (x) { return x[0] + (es ? ' es ' : ' és ') + x[li] + (x[3] && x[3] !== '—' && x[3] !== '-' ? ', en ' + x[3] : ''); }).join('; ') + '.';
+    var t = sent(fx), lp = (D.lessons[id] || {}).fxp;
+    if (lp && lp.length) t += ' ' + (es ? 'Es decir: ' : 'És a dir: ') + sent(lp[es ? 1 : 0]);
+    if (vars.length) t += ' ' + (es ? 'Donde ' : 'On ') + vars.map(function (x) { var sy = es && x[4] ? x[4] : x[0], un = es && x[5] ? x[5] : x[3]; return sy + (es ? ' es ' : ' és ') + x[li] + (un && un !== '—' && un !== '-' ? ', en ' + un : ''); }).join('; ') + '.';
     return t;
   }
   function listenLesson(id, v) {
@@ -461,7 +462,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     it.push({ t: sent(T.t) + ' ' + sent(T.s), lab: es ? 'Título' : 'Títol', el: $('h1', v) });
     if (T.idea) it.push({ t: sent(tx('idea')) + ' ' + sent(T.idea), lab: tx('idea'), el: $('.idea', v) });
     (T.c || []).forEach(function (p, i) { it.push({ t: sent(p), lab: (es ? 'Explicación ' : 'Explicació ') + (i + 1) + '/' + T.c.length, el: ps[i] }); });
-    if (l.fx) it.push({ t: sent(tx('formula')) + ' ' + fxSpeech(id, l.fx), lab: tx('formula'), el: $('.fx', v) });
+    if (l.fx) it.push({ t: sent(tx('formula')) + ' ' + fxSpeech(id, fxOf(l)), lab: tx('formula'), el: $('.fx', v) });
     if (T.ex) it.push({ t: sent(tx('example')) + ' ' + sent(T.ex), lab: tx('example'), el: $('[data-sp="ex"]', v) });
     if (T.err && T.err.length) it.push({ t: sent(tx('errors')) + ' ' + T.err.map(sent).join(' '), lab: tx('errors'), el: $('[data-sp="err"]', v) });
     if (T.rec && T.rec.length) it.push({ t: sent(tx('recap')) + ' ' + T.rec.map(sent).join(' '), lab: tx('recap'), el: $('[data-sp="rec"]', v) });
@@ -526,11 +527,18 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     VEU.play(it, ST.lang, { title: nm, onItem: function (i, x) { show(x.q, x.reveal, x.think); }, onEnd: end, onStop: function () { if (location.hash === '#escolta' && $('#lv-fb')) end(); } });
     show(0);
   }
+  // fórmula clau en l’idioma actiu (el castellà ve de src/llegendes.json)
+  function fxOf(l) { return ST.lang === 'es' && l.fxes ? l.fxes : l.fx; }
+  // explicació planera: què vol dir la fórmula, sense símbols
+  function plaHtml(p) { return p && p.length ? '<p class="fxp">' + esc(p[ST.lang === 'es' ? 1 : 0]) + '</p>' : ''; }
   function legHtml(v) {
-    // llegenda de la fórmula: símbol, significat i unitat
+    // llegenda de la fórmula: [símbol, ca, es, unitat, símbol es?, unitat es?]
     if (!v || !v.length) return '';
     var li = ST.lang === 'es' ? 1 : 0;
-    return '<table class="fxl"><caption>' + (li ? 'Donde' : 'On') + '</caption>' + v.map(function (x) { return '<tr><td class="s' + (x[0].length > 8 ? ' w' : '') + '">' + (/^\p{L}$/u.test(x[0]) ? '<i>' + esc(x[0]) + '</i>' : fxHtml(x[0])) + '</td><td>' + esc(x[1 + li]) + '</td><td class="u">' + esc(x[3] || '') + '</td></tr>'; }).join('') + '</table>';
+    return '<table class="fxl"><caption>' + (li ? 'Donde' : 'On') + '</caption>' + v.map(function (x) {
+      var sy = li && x[4] ? x[4] : x[0], un = li && x[5] ? x[5] : (x[3] || '');
+      return '<tr><td class="s' + (sy.length > 8 ? ' w' : '') + '">' + (/^\p{L}$/u.test(sy) ? '<i>' + esc(sy) + '</i>' : fxHtml(sy)) + '</td><td>' + esc(x[1 + li]) + '</td><td class="u">' + esc(un) + '</td></tr>';
+    }).join('') + '</table>';
   }
   function fxHtml(f) {
     // compon la fórmula com en un llibre: lletres soles (variables) en cursiva
@@ -713,7 +721,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if (words.length) {
       D.order.forEach(function (id) {
         if (!visible(id)) return;
-        var l = D.lessons[id], T = L(l), title = norm(T.t), nn = (ST.notes || {})[id], body = norm([T.s, T.idea, (T.c || []).join(' '), T.ex, (T.err || []).join(' '), (T.rec || []).join(' '), l.fx, nn && !nn.del ? nn.t : ''].join(' ')), sc = 0;
+        var l = D.lessons[id], T = L(l), title = norm(T.t), nn = (ST.notes || {})[id], body = norm([T.s, T.idea, (T.c || []).join(' '), T.ex, (T.err || []).join(' '), (T.rec || []).join(' '), l.fx, l.fxes, (l.fxp || []).join(' '), nn && !nn.del ? nn.t : ''].join(' ')), sc = 0;
         words.forEach(function (w) { if (title.indexOf(w) >= 0) sc += 10; var m = body.split(w).length - 1; sc += Math.min(m, 6); });
         if (title.indexOf(nq) >= 0) sc += 15;
         if (words.every(function (w) { return title.indexOf(w) >= 0 || body.indexOf(w) >= 0; })) sc += 5; else sc = 0;
@@ -747,7 +755,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var blocks = [{ type: 'text', text: base, cache_control: { type: 'ephemeral' } }];
     if (chatCtx && D.lessons[chatCtx]) {
       var l = D.lessons[chatCtx], T = L(l);
-      blocks.push({ type: 'text', text: 'The user is reading this lesson (' + chatCtx + '):\nTITLE: ' + T.t + '\n' + T.s + '\nIDEA: ' + T.idea + '\n' + (T.c || []).join('\n') + (l.fx ? '\nFORMULA: ' + l.fx + (l.fxv ? ' (' + l.fxv.map(function (x) { return x[0] + ': ' + x[1] + (x[3] ? ', ' + x[3] : ''); }).join('; ') + ')' : '') : '') + (T.ex ? '\nEXAMPLE: ' + T.ex : '') + '\nCOMMON ERRORS: ' + (T.err || []).join(' | '), cache_control: { type: 'ephemeral' } });
+      blocks.push({ type: 'text', text: 'The user is reading this lesson (' + chatCtx + '):\nTITLE: ' + T.t + '\n' + T.s + '\nIDEA: ' + T.idea + '\n' + (T.c || []).join('\n') + (l.fx ? '\nFORMULA: ' + fxOf(l) + (l.fxp ? ' — ' + l.fxp[ST.lang === 'es' ? 1 : 0] : '') + (l.fxv ? ' (' + l.fxv.map(function (x) { return x[0] + ': ' + x[1] + (x[3] ? ', ' + x[3] : ''); }).join('; ') + ')' : '') : '') + (T.ex ? '\nEXAMPLE: ' + T.ex : '') + '\nCOMMON ERRORS: ' + (T.err || []).join(' | '), cache_control: { type: 'ephemeral' } });
     }
     return blocks;
   }
@@ -1043,9 +1051,9 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       var items = F.list.filter(function (f) { return f.c === c[0]; }); if (!items.length) return;
       h += '<div class="sec-t" data-cat="' + c[0] + '">' + esc(c[1 + li]) + '</div>';
       items.forEach(function (f) {
-        var les = D.lessons[f.l], s = norm(f.n.join(' ') + ' ' + f.f + ' ' + f.v.map(function (x) { return x.join(' '); }).join(' ') + ' ' + f.ex.join(' '));
+        var les = D.lessons[f.l], s = norm(f.n.join(' ') + ' ' + f.f + ' ' + f.v.map(function (x) { return x.join(' '); }).join(' ') + ' ' + f.ex.join(' ') + ' ' + (f.p || []).join(' ') + ' ' + (f.fes || ''));
         h += '<div class="fcard" data-cat="' + c[0] + '" data-s="' + esc(s) + '"><div class="row"><b style="flex:1">' + esc(f.n[li]) + '</b>' + (f.sim ? '<a class="btn sec sm" href="#l/' + f.l + '/sim">' + (es ? 'Calcula' : 'Calcula') + '</a>' : '') + '</div>' +
-          '<div class="fx">' + fxHtml(f.f) + '</div>' +
+          '<div class="fx">' + fxHtml(es && f.fes ? f.fes : f.f) + '</div>' + plaHtml(f.p) +
           legHtml(f.v) +
           '<p class="fex"><span class="muted">' + (es ? 'Ejemplo' : 'Exemple') + ':</span> ' + esc(f.ex[li]) + '</p>' + (les ? '<a class="flink" href="#l/' + f.l + '">' + tx('gOpen') + ': ' + esc(L(les).t) + '</a>' : '') + '</div>';
       });

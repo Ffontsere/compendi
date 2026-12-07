@@ -1,1474 +1,1989 @@
 {
- "h1": [
-  [
-   "P",
-   "potència tèrmica",
-   "potencia térmica",
-   "kW"
-  ],
-  [
-   "Q",
-   "cabal d’aigua",
-   "caudal de agua",
-   "m³/h"
-  ],
-  [
-   "ΔT",
-   "salt tèrmic: impulsió − retorn",
-   "salto térmico: impulsión − retorno",
-   "K"
-  ],
-  [
-   "1,163",
-   "constant de l’aigua: energia per escalfar 1 m³ 1 K",
-   "constante del agua: energía para calentar 1 m³ 1 K",
-   "kWh/m³·K"
-  ]
- ],
- "h2": [
-  [
-   "bar",
-   "unitat de pressió (≈ pressió atmosfèrica)",
-   "unidad de presión (≈ presión atmosférica)",
-   ""
-  ],
-  [
-   "kPa",
-   "quilopascal: 1.000 N/m²",
-   "kilopascal: 1.000 N/m²",
-   ""
-  ],
-  [
-   "mca",
-   "metres de columna d’aigua",
-   "metros de columna de agua",
-   ""
-  ]
- ],
- "h3": [
-  [
-   "Q",
-   "cabal que passa per la vàlvula",
-   "caudal que pasa por la válvula",
-   "m³/h"
-  ],
-  [
-   "Kv",
-   "cabal que passa amb 1 bar de pèrdua",
-   "caudal que pasa con 1 bar de pérdida",
-   "m³/h"
-  ],
-  [
-   "Δp",
-   "pèrdua de pressió a la vàlvula",
-   "pérdida de presión en la válvula",
-   "bar"
-  ]
- ],
- "h4": [
-  [
-   "Δp",
-   "pèrdua de pressió de la instal·lació",
-   "pérdida de presión de la instalación",
-   "kPa o mca"
-  ],
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/h"
-  ],
-  [
-   "∝",
-   "és proporcional a",
-   "es proporcional a",
-   ""
-  ],
-  [
-   "∩",
-   "punt on es creuen les dues corbes",
-   "punto donde se cruzan las dos curvas",
-   ""
-  ]
- ],
- "h5": [
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/h"
-  ],
-  [
-   "H",
-   "alçada (pressió) de la bomba",
-   "altura (presión) de la bomba",
-   "mca"
-  ],
-  [
-   "P",
-   "potència absorbida",
-   "potencia absorbida",
-   "kW"
-  ],
-  [
-   "n",
-   "velocitat de gir",
-   "velocidad de giro",
-   "rpm o %"
-  ],
-  [
-   "∝",
-   "és proporcional a",
-   "es proporcional a",
-   ""
-  ]
- ],
- "h9": [
-  [
-   "m/s",
-   "velocitat de l’aigua dins el tub",
-   "velocidad del agua dentro del tubo",
-   ""
-  ],
-  [
-   "Pa/m",
-   "pèrdua de pressió per metre de canonada (100 Pa ≈ 1 cm d’aigua)",
-   "pérdida de presión por metro de tubería (100 Pa ≈ 1 cm de agua)",
-   ""
-  ]
- ],
- "h11": [
-  [
-   "mesh",
-   "obertures per polzada (25,4 mm) de malla",
-   "aberturas por pulgada (25,4 mm) de malla",
-   "—"
-  ],
-  [
-   "µm",
-   "micròmetre: mil·lèsima de mil·límetre",
-   "micrómetro: milésima de milímetro",
-   ""
-  ]
- ],
- "h12": [
-  [
-   "Pre-càrrega",
-   "pressió d’aire del vas en buit d’aigua (Pi)",
-   "presión de aire del vaso sin agua (Pi)",
-   "bar"
-  ],
-  [
-   "alçada estàtica",
-   "del vas fins al punt més alt de la instal·lació",
-   "del vaso hasta el punto más alto de la instalación",
-   "m"
-  ],
-  [
-   "V vas",
-   "volum del vas d’expansió",
-   "volumen del vaso de expansión",
-   "l"
-  ],
-  [
-   "V instal·lació",
-   "aigua total del circuit",
-   "agua total del circuito",
-   "l"
-  ],
-  [
-   "e",
-   "coeficient de dilatació de l’aigua (80 °C ≈ 0,029)",
-   "coeficiente de dilatación del agua (80 °C ≈ 0,029)",
-   "—"
-  ],
-  [
-   "Pi",
-   "pressió inicial (pre-càrrega)",
-   "presión inicial (precarga)",
-   "bar"
-  ],
-  [
-   "Pf",
-   "pressió final màxima (per sota de la vàlvula de seguretat)",
-   "presión final máxima (por debajo de la válvula de seguridad)",
-   "bar"
-  ],
-  [
-   "+1",
-   "passa de pressió relativa a absoluta",
-   "pasa de presión relativa a absoluta",
-   "bar"
-  ]
- ],
- "v2": [
-  [
-   "a",
-   "autoritat de la vàlvula (0–1; bona a partir de 0,5)",
-   "autoridad de la válvula (0–1; buena a partir de 0,5)",
-   "—"
-  ],
-  [
-   "Δp vàlvula oberta",
-   "pèrdua a la vàlvula totalment oberta",
-   "pérdida en la válvula totalmente abierta",
-   "kPa"
-  ],
-  [
-   "Δp resta del circuit",
-   "pèrdua de la resta del tram que regula (tubs, emissor…)",
-   "pérdida del resto del tramo que regula (tubos, emisor…)",
-   "kPa"
-  ]
- ],
- "v3": [
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/h"
-  ],
-  [
-   "Kv(posició)",
-   "Kv de la vàlvula a l’obertura o prereglatge actual",
-   "Kv de la válvula en la apertura o prerreglaje actual",
-   "m³/h"
-  ],
-  [
-   "Δp mesurat",
-   "pressió diferencial llegida a les preses de mesura",
-   "presión diferencial leída en las tomas de medida",
-   "bar"
-  ]
- ],
- "v5": [
-  [
-   "PICV",
-   "vàlvula de control independent de la pressió",
-   "válvula de control independiente de la presión",
-   ""
-  ],
-  [
-   "Δp disponible",
-   "pressió diferencial entre l’entrada i la sortida de la PICV",
-   "presión diferencial entre la entrada y la salida de la PICV",
-   "kPa"
-  ],
-  [
-   "Δp mínim",
-   "la que necessita per regular (catàleg del fabricant)",
-   "la que necesita para regular (catálogo del fabricante)",
-   "kPa"
-  ]
- ],
- "b3": [
-  [
-   "EEI",
-   "índex d’eficiència energètica del circulador: com més baix, millor",
-   "índice de eficiencia energética del circulador: cuanto más bajo, mejor",
-   "—"
-  ]
- ],
- "p3": [
-  [
-   "P",
-   "potència instantània necessària",
-   "potencia instantánea necesaria",
-   "kW"
-  ],
-  [
-   "cabal ACS",
-   "cabal d’aigua calenta que surt",
-   "caudal de agua caliente que sale",
-   "l/min"
-  ],
-  [
-   "ΔT",
-   "salt de l’aigua freda a la temperatura d’ús",
-   "salto del agua fría a la temperatura de uso",
-   "K"
-  ],
-  [
-   "0,07",
-   "constant de l’aigua en aquestes unitats (1,163 × 60 / 1.000)",
-   "constante del agua en estas unidades (1,163 × 60 / 1.000)",
-   "kW/(l/min)·K"
-  ]
- ],
- "p4": [
-  [
-   "Acumulació",
-   "aigua guardada al dipòsit d’ACS",
-   "agua guardada en el depósito de ACS",
-   "°C"
-  ],
-  [
-   "retorn i xarxa",
-   "recirculació i punts de consum",
-   "recirculación y puntos de consumo",
-   "°C"
-  ],
-  [
-   "xoc tèrmic",
-   "pujada temporal de temperatura per desinfectar",
-   "subida temporal de temperatura para desinfectar",
-   "°C"
-  ]
- ],
- "p6": [
-  [
-   "P",
-   "potència intercanviada",
-   "potencia intercambiada",
-   "W"
-  ],
-  [
-   "U",
-   "coeficient global de transmissió de l’intercanviador",
-   "coeficiente global de transmisión del intercambiador",
-   "W/m²·K"
-  ],
-  [
-   "A",
-   "superfície d’intercanvi (plaques)",
-   "superficie de intercambio (placas)",
-   "m²"
-  ],
-  [
-   "LMTD",
-   "diferència de temperatura mitjana logarítmica",
-   "diferencia de temperatura media logarítmica",
-   "K"
-  ],
-  [
-   "ΔT1, ΔT2",
-   "diferència entre els dos fluids a cada extrem",
-   "diferencia entre los dos fluidos en cada extremo",
-   "K"
-  ],
-  [
-   "ln",
-   "logaritme neperià",
-   "logaritmo neperiano",
-   ""
-  ]
- ],
- "p8": [
-  [
-   "retorn",
-   "temperatura de l’aigua que torna a la caldera",
-   "temperatura del agua que vuelve a la caldera",
-   "°C"
-  ],
-  [
-   "condensa",
-   "el vapor dels fums es torna aigua i cedeix calor latent",
-   "el vapor de los humos se vuelve agua y cede calor latente",
-   ""
-  ]
- ],
- "p9": [
-  [
-   "COP",
-   "coeficient de rendiment en calor",
-   "coeficiente de rendimiento en calor",
-   "—"
-  ],
-  [
-   "calor útil",
-   "calor que lliura la bomba de calor",
-   "calor que entrega la bomba de calor",
-   "kWh"
-  ],
-  [
-   "electricitat consumida",
-   "compressor i auxiliars",
-   "compresor y auxiliares",
-   "kWh"
-  ]
- ],
- "e1": [
-  [
-   "E",
-   "energia comptada",
-   "energía contada",
-   "kWh"
-  ],
-  [
-   "Σ",
-   "suma de tots els intervals de mesura",
-   "suma de todos los intervalos de medida",
-   ""
-  ],
-  [
-   "volum",
-   "aigua que ha passat en cada interval",
-   "agua que ha pasado en cada intervalo",
-   "m³"
-  ],
-  [
-   "ΔT",
-   "impulsió − retorn",
-   "impulsión − retorno",
-   "K"
-  ],
-  [
-   "coeficient tèrmic",
-   "energia per m³ i per K (≈ 1,16, varia amb la temperatura)",
-   "energía por m³ y por K (≈ 1,16, varía con la temperatura)",
-   "kWh/m³·K"
-  ]
- ],
- "e2": [
-  [
-   "qi",
-   "cabal mínim que mesura amb precisió",
-   "caudal mínimo que mide con precisión",
-   "m³/h"
-  ],
-  [
-   "qp",
-   "cabal permanent (nominal)",
-   "caudal permanente (nominal)",
-   "m³/h"
-  ],
-  [
-   "qs",
-   "cabal màxim admissible",
-   "caudal máximo admisible",
-   "m³/h"
-  ]
- ],
- "c2": [
-  [
-   "RTU",
-   "mode binari de Modbus per línia sèrie (RS-485)",
-   "modo binario de Modbus por línea serie (RS-485)",
-   ""
-  ],
-  [
-   "byte",
-   "8 bits",
-   "8 bits",
-   ""
-  ],
-  [
-   "CRC",
-   "codi de control d’errors al final de la trama",
-   "código de control de errores al final de la trama",
-   ""
-  ]
- ],
- "c3": [
-  [
-   "FC",
-   "codi de funció (function code)",
-   "código de función (function code)",
-   ""
-  ],
-  [
-   "coils",
-   "bits de sortida, de lectura i escriptura",
-   "bits de salida, de lectura y escritura",
-   "1 bit"
-  ],
-  [
-   "holding",
-   "registres de lectura i escriptura",
-   "registros de lectura y escritura",
-   "16 bits"
-  ],
-  [
-   "input",
-   "registres només de lectura",
-   "registros solo de lectura",
-   "16 bits"
-  ]
- ],
- "c4": [
-  [
-   "float32",
-   "número amb decimals de 32 bits",
-   "número con decimales de 32 bits",
-   ""
-  ],
-  [
-   "int32",
-   "nombre enter de 32 bits",
-   "número entero de 32 bits",
-   ""
-  ],
-  [
-   "high / low word",
-   "quina meitat del valor va al primer registre",
-   "qué mitad del valor va en el primer registro",
-   ""
-  ]
- ],
- "c5": [
-  [
-   "TCP",
-   "transport per xarxa Ethernet / IP",
-   "transporte por red Ethernet / IP",
-   ""
-  ],
-  [
-   "MBAP",
-   "capçalera de 7 bytes de Modbus TCP",
-   "cabecera de 7 bytes de Modbus TCP",
-   ""
-  ],
-  [
-   "Unit ID",
-   "adreça de l’esclau darrere d’una passarel·la",
-   "dirección del esclavo detrás de una pasarela",
-   ""
-  ]
- ],
- "c7": [
-  [
-   "Adreça primària",
-   "número curt de l’equip al bus M-Bus",
-   "número corto del equipo en el bus M-Bus",
-   "0–255"
-  ],
-  [
-   "adreça secundària",
-   "número de sèrie de 8 xifres",
-   "número de serie de 8 cifras",
-   ""
-  ],
-  [
-   "difusió",
-   "missatge a tots els equips del bus",
-   "mensaje a todos los equipos del bus",
-   ""
-  ]
- ],
- "c8": [
-  [
-   "Volum",
-   "aigua comptada",
-   "agua contada",
-   "l o m³"
-  ],
-  [
-   "nombre de polsos",
-   "polsos rebuts del comptador",
-   "pulsos recibidos del contador",
-   "—"
-  ],
-  [
-   "constant de pols",
-   "litres que representa cada pols",
-   "litros que representa cada pulso",
-   "l/pols"
-  ]
- ],
- "c11": [
-  [
-   "IP",
-   "adreça de l’equip a la xarxa",
-   "dirección del equipo en la red",
-   ""
-  ],
-  [
-   "màscara",
-   "indica quina part de l’adreça és la xarxa (p. ex. 255.255.255.0)",
-   "indica qué parte de la dirección es la red (p. ej. 255.255.255.0)",
-   ""
-  ],
-  [
-   "porta d’enllaç",
-   "router per sortir de la xarxa local",
-   "router para salir de la red local",
-   ""
-  ],
-  [
-   "port",
-   "número del servei (502 Modbus TCP, 47808 BACnet/IP)",
-   "número del servicio (502 Modbus TCP, 47808 BACnet/IP)",
-   ""
-  ]
- ],
- "t2": [
-  [
-   "impulsió",
-   "temperatura de l’aigua que va als emissors",
-   "temperatura del agua que va a los emisores",
-   "°C"
-  ],
-  [
-   "superfície del terra",
-   "temperatura del paviment",
-   "temperatura del pavimento",
-   "°C"
-  ]
- ],
- "t3": [
-  [
-   "HR",
-   "humitat relativa de l’aire",
-   "humedad relativa del aire",
-   "%"
-  ],
-  [
-   "punt de rosada",
-   "temperatura a la qual l’aire condensa sobre una superfície",
-   "temperatura a la que el aire condensa sobre una superficie",
-   "°C"
-  ]
- ],
- "n4": [
-  [
-   "kcal/h",
-   "quilocalories per hora",
-   "kilocalorías por hora",
-   ""
-  ],
-  [
-   "BTU/h",
-   "unitat tèrmica britànica per hora",
-   "unidad térmica británica por hora",
-   ""
-  ],
-  [
-   "TR",
-   "tona de refrigeració (12.000 BTU/h)",
-   "tonelada de refrigeración (12.000 BTU/h)",
-   ""
-  ],
-  [
-   "mca",
-   "metres de columna d’aigua",
-   "metros de columna de agua",
-   ""
-  ],
-  [
-   "°F",
-   "graus Fahrenheit",
-   "grados Fahrenheit",
-   ""
-  ]
- ],
- "u1": [
-  [
-   "k",
-   "quilo",
-   "kilo",
-   "× 1.000"
-  ],
-  [
-   "M",
-   "mega",
-   "mega",
-   "× 1.000.000"
-  ],
-  [
-   "m",
-   "mil·li",
-   "mili",
-   "× 0,001"
-  ]
- ],
- "u2": [
-  [
-   "Energia",
-   "el que es consumeix o es lliura",
-   "lo que se consume o se entrega",
-   "kWh"
-  ],
-  [
-   "Potència",
-   "energia per unitat de temps",
-   "energía por unidad de tiempo",
-   "kW"
-  ],
-  [
-   "temps",
-   "durada del funcionament",
-   "duración del funcionamiento",
-   "h"
-  ],
-  [
-   "MJ",
-   "megajoule",
-   "megajulio",
-   ""
-  ],
-  [
-   "kcal",
-   "quilocaloria",
-   "kilocaloría",
-   ""
-  ]
- ],
- "u3": [
-  [
-   "P",
-   "pressió",
-   "presión",
-   "Pa"
-  ],
-  [
-   "F",
-   "força",
-   "fuerza",
-   "N"
-  ],
-  [
-   "A",
-   "superfície on actua",
-   "superficie donde actúa",
-   "m²"
-  ],
-  [
-   "mca",
-   "metres de columna d’aigua",
-   "metros de columna de agua",
-   ""
-  ],
-  [
-   "psi",
-   "lliura per polzada quadrada",
-   "libra por pulgada cuadrada",
-   ""
-  ],
-  [
-   "P relativa",
-   "el que marca el manòmetre",
-   "lo que marca el manómetro",
-   "bar"
-  ],
-  [
-   "P absoluta",
-   "pressió respecte del buit",
-   "presión respecto al vacío",
-   "bar"
-  ]
- ],
- "u4": [
-  [
-   "K",
-   "kelvin: escala absoluta (0 K = −273,15 °C)",
-   "kelvin: escala absoluta (0 K = −273,15 °C)",
-   ""
-  ],
-  [
-   "°C",
-   "graus Celsius",
-   "grados Celsius",
-   ""
-  ],
-  [
-   "°F",
-   "graus Fahrenheit",
-   "grados Fahrenheit",
-   ""
-  ]
- ],
- "u5": [
-  [
-   "cabal volumètric",
-   "volum que passa per unitat de temps",
-   "volumen que pasa por unidad de tiempo",
-   "m³/h"
-  ],
-  [
-   "cabal màssic",
-   "massa que passa per unitat de temps",
-   "masa que pasa por unidad de tiempo",
-   "kg/h"
-  ],
-  [
-   "densitat",
-   "massa per volum (aigua ≈ 1.000)",
-   "masa por volumen (agua ≈ 1.000)",
-   "kg/m³"
-  ]
- ],
- "q2": [
-  [
-   "Q",
-   "calor (energia)",
-   "calor (energía)",
-   "kJ"
-  ],
-  [
-   "m",
-   "massa",
-   "masa",
-   "kg"
-  ],
-  [
-   "c",
-   "calor específica",
-   "calor específico",
-   "kJ/kg·K"
-  ],
-  [
-   "ΔT",
-   "canvi de temperatura",
-   "cambio de temperatura",
-   "K"
-  ]
- ],
- "q3": [
-  [
-   "2.257 kJ/kg",
-   "calor latent: evaporar 1 kg d’aigua sense canviar-ne la temperatura",
-   "calor latente: evaporar 1 kg de agua sin cambiar su temperatura",
-   ""
-  ],
-  [
-   "4,18 kJ/kg",
-   "calor sensible: escalfar 1 kg d’aigua 1 K",
-   "calor sensible: calentar 1 kg de agua 1 K",
-   ""
-  ]
- ],
- "q4": [
-  [
-   "energia que entra",
-   "combustible, electricitat o calor aportada",
-   "combustible, electricidad o calor aportado",
-   "kWh"
-  ],
-  [
-   "energia que surt",
-   "calor útil i pèrdues",
-   "calor útil y pérdidas",
-   "kWh"
-  ],
-  [
-   "energia guardada",
-   "la que queda acumulada (puja la temperatura)",
-   "la que queda acumulada (sube la temperatura)",
-   "kWh"
-  ]
- ],
- "q5": [
-  [
-   "η",
-   "rendiment (eta)",
-   "rendimiento (eta)",
-   "% o —"
-  ],
-  [
-   "energia útil",
-   "la que arriba on cal",
-   "la que llega donde hace falta",
-   "kWh"
-  ],
-  [
-   "energia consumida",
-   "la que entra al generador",
-   "la que entra al generador",
-   "kWh"
-  ],
-  [
-   "PCS",
-   "poder calorífic superior (amb el vapor condensat)",
-   "poder calorífico superior (con el vapor condensado)",
-   "kWh/m³"
-  ],
-  [
-   "PCI",
-   "poder calorífic inferior (sense condensar)",
-   "poder calorífico inferior (sin condensar)",
-   "kWh/m³"
-  ]
- ],
- "f1": [
-  [
-   "P",
-   "pressió",
-   "presión",
-   "Pa"
-  ],
-  [
-   "ρ",
-   "densitat (aigua ≈ 1.000)",
-   "densidad (agua ≈ 1.000)",
-   "kg/m³"
-  ],
-  [
-   "g",
-   "gravetat (≈ 9,81)",
-   "gravedad (≈ 9,81)",
-   "m/s²"
-  ],
-  [
-   "h",
-   "alçada de la columna d’aigua",
-   "altura de la columna de agua",
-   "m"
-  ]
- ],
- "f2": [
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/s"
-  ],
-  [
-   "v",
-   "velocitat mitjana",
-   "velocidad media",
-   "m/s"
-  ],
-  [
-   "A",
-   "secció interior del tub",
-   "sección interior del tubo",
-   "m²"
-  ],
-  [
-   "D",
-   "diàmetre interior",
-   "diámetro interior",
-   "m"
-  ],
-  [
-   "π",
-   "pi (≈ 3,1416)",
-   "pi (≈ 3,1416)",
-   ""
-  ]
- ],
- "f3": [
-  [
-   "Pressió",
-   "energia de pressió",
-   "energía de presión",
-   "mca"
-  ],
-  [
-   "energia de velocitat",
-   "v² / 2g",
-   "v² / 2g",
-   "mca"
-  ],
-  [
-   "alçada",
-   "cota respecte d’una referència",
-   "cota respecto a una referencia",
-   "m"
-  ]
- ],
- "f4": [
-  [
-   "Re",
-   "nombre de Reynolds",
-   "número de Reynolds",
-   "—"
-  ],
-  [
-   "v",
-   "velocitat",
-   "velocidad",
-   "m/s"
-  ],
-  [
-   "D",
-   "diàmetre interior",
-   "diámetro interior",
-   "m"
-  ],
-  [
-   "ν",
-   "viscositat cinemàtica (aigua 60 °C ≈ 0,47·10⁻⁶)",
-   "viscosidad cinemática (agua 60 °C ≈ 0,47·10⁻⁶)",
-   "m²/s"
-  ]
- ],
- "f5": [
-  [
-   "Δp lineal",
-   "pèrdua als trams rectes de tub",
-   "pérdida en los tramos rectos de tubo",
-   "kPa"
-  ],
-  [
-   "Δp singulars",
-   "pèrdua a colzes, vàlvules i equips",
-   "pérdida en codos, válvulas y equipos",
-   "kPa"
-  ],
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/h"
-  ],
-  [
-   "∝",
-   "és proporcional a",
-   "es proporcional a",
-   ""
-  ]
- ],
- "tc2": [
-  [
-   "λ",
-   "conductivitat tèrmica del material",
-   "conductividad térmica del material",
-   "W/m·K"
-  ]
- ],
- "tc3": [
-  [
-   "U",
-   "coeficient de transmissió del tancament",
-   "coeficiente de transmisión del cerramiento",
-   "W/m²·K"
-  ],
-  [
-   "A",
-   "superfície",
-   "superficie",
-   "m²"
-  ],
-  [
-   "ΔT",
-   "temperatura interior − exterior",
-   "temperatura interior − exterior",
-   "K"
-  ],
-  [
-   "Pèrdues",
-   "potència que es perd",
-   "potencia que se pierde",
-   "W"
-  ]
- ],
- "tc4": [
-  [
-   "P",
-   "potència de l’emissor",
-   "potencia del emisor",
-   "W"
-  ],
-  [
-   "U",
-   "coeficient de transmissió",
-   "coeficiente de transmisión",
-   "W/m²·K"
-  ],
-  [
-   "A",
-   "superfície de l’emissor",
-   "superficie del emisor",
-   "m²"
-  ],
-  [
-   "ΔTm",
-   "diferència mitjana entre l’aigua i l’aire",
-   "diferencia media entre el agua y el aire",
-   "K"
-  ]
- ],
- "el1": [
-  [
-   "V",
-   "tensió",
-   "tensión",
-   "V"
-  ],
-  [
-   "I",
-   "corrent",
-   "corriente",
-   "A"
-  ],
-  [
-   "R",
-   "resistència",
-   "resistencia",
-   "Ω"
-  ]
- ],
- "el2": [
-  [
-   "P",
-   "potència",
-   "potencia",
-   "W"
-  ],
-  [
-   "V",
-   "tensió",
-   "tensión",
-   "V"
-  ],
-  [
-   "I",
-   "corrent",
-   "corriente",
-   "A"
-  ],
-  [
-   "cos φ",
-   "factor de potència (0,8–0,9 en motors)",
-   "factor de potencia (0,8–0,9 en motores)",
-   "—"
-  ],
-  [
-   "E",
-   "energia",
-   "energía",
-   "Wh"
-  ],
-  [
-   "t",
-   "temps",
-   "tiempo",
-   "h"
-  ]
- ],
- "el3": [
-  [
-   "P",
-   "potència trifàsica",
-   "potencia trifásica",
-   "W"
-  ],
-  [
-   "√3",
-   "≈ 1,732, pel desfasament entre fases",
-   "≈ 1,732, por el desfase entre fases",
-   ""
-  ],
-  [
-   "V",
-   "tensió entre fases (400 V)",
-   "tensión entre fases (400 V)",
-   "V"
-  ],
-  [
-   "I",
-   "corrent de línia",
-   "corriente de línea",
-   "A"
-  ],
-  [
-   "cos φ",
-   "factor de potència (0,8–0,9 en motors)",
-   "factor de potencia (0,8–0,9 en motores)",
-   "—"
-  ]
- ],
- "el7": [
-  [
-   "freqüència",
-   "la que dona el variador",
-   "la que da el variador",
-   "Hz"
-  ],
-  [
-   "n",
-   "velocitat de gir",
-   "velocidad de giro",
-   "rpm"
-  ],
-  [
-   "P",
-   "potència absorbida",
-   "potencia absorbida",
-   "kW"
-  ],
-  [
-   "∝",
-   "és proporcional a",
-   "es proporcional a",
-   ""
-  ]
- ],
- "bo1": [
-  [
-   "cabal",
-   "aigua que mou la bomba",
-   "agua que mueve la bomba",
-   "m³/h"
-  ],
-  [
-   "alçada",
-   "pressió que dona la bomba",
-   "presión que da la bomba",
-   "mca"
-  ]
- ],
- "se1": [
-  [
-   "Pt100, Pt1000",
-   "sonda de platí i la seva resistència a 0 °C",
-   "sonda de platino y su resistencia a 0 °C",
-   "Ω"
-  ],
-  [
-   "%/°C",
-   "variació de la resistència per grau",
-   "variación de la resistencia por grado",
-   ""
-  ]
- ],
- "pr1": [
-  [
-   "CO₂",
-   "diòxid de carboni",
-   "dióxido de carbono",
-   ""
-  ],
-  [
-   "oxigen",
-   "de l’aire de combustió",
-   "del aire de combustión",
-   ""
-  ]
- ],
- "pr3": [
-  [
-   "condensador",
-   "el refrigerant es condensa i cedeix calor",
-   "el refrigerante se condensa y cede calor",
-   ""
-  ],
-  [
-   "expansió",
-   "vàlvula que baixa la pressió del refrigerant",
-   "válvula que baja la presión del refrigerante",
-   ""
-  ],
-  [
-   "evaporador",
-   "el refrigerant s’evapora i absorbeix calor",
-   "el refrigerante se evapora y absorbe calor",
-   ""
-  ]
- ],
- "pr4": [
-  [
-   "7/12 °C",
-   "impulsió / retorn de l’aigua freda",
-   "impulsión / retorno del agua fría",
-   "°C"
-  ],
-  [
-   "EER",
-   "eficiència en fred",
-   "eficiencia en frío",
-   "—"
-  ],
-  [
-   "fred útil",
-   "calor extreta de l’aigua",
-   "calor extraído del agua",
-   "kWh"
-  ],
-  [
-   "electricitat",
-   "consum del compressor i auxiliars",
-   "consumo del compresor y auxiliares",
-   "kWh"
-  ]
- ],
- "ac1": [
-  [
-   "CTE HE4",
-   "exigència del Codi Tècnic sobre ACS",
-   "exigencia del Código Técnico sobre ACS",
-   ""
-  ],
-  [
-   "l/persona·dia",
-   "litres d’ACS per persona i dia",
-   "litros de ACS por persona y día",
-   ""
-  ]
- ],
- "xc2": [
-  [
-   "Potència",
-   "potència tèrmica de la xarxa",
-   "potencia térmica de la red",
-   "kW"
-  ],
-  [
-   "Q",
-   "cabal",
-   "caudal",
-   "m³/h"
-  ],
-  [
-   "ΔT",
-   "impulsió − retorn",
-   "impulsión − retorno",
-   "K"
-  ],
-  [
-   "1,163",
-   "constant de l’aigua: energia per escalfar 1 m³ 1 K",
-   "constante del agua: energía para calentar 1 m³ 1 K",
-   "kWh/m³·K"
-  ]
- ],
- "ai1": [
-  [
-   "Entalpia",
-   "energia de l’aire humit per kg d’aire sec",
-   "energía del aire húmedo por kg de aire seco",
-   "kJ/kg"
-  ],
-  [
-   "calor sensible",
-   "la que canvia la temperatura",
-   "el que cambia la temperatura",
-   ""
-  ],
-  [
-   "calor latent",
-   "la del vapor d’aigua que porta l’aire",
-   "el del vapor de agua que lleva el aire",
-   ""
-  ]
- ],
- "ai3": [
-  [
-   "V",
-   "cabal d’aire de ventilació",
-   "caudal de aire de ventilación",
-   "m³/h"
-  ],
-  [
-   "ΔT",
-   "temperatura interior − exterior",
-   "temperatura interior − exterior",
-   "K"
-  ],
-  [
-   "0,34",
-   "densitat × calor específica de l’aire / 3.600",
-   "densidad × calor específico del aire / 3.600",
-   "Wh/m³·K"
-  ],
-  [
-   "Pèrdua",
-   "potència perduda",
-   "potencia perdida",
-   "W"
-  ]
- ],
- "ai4": [
-  [
-   "Eficiència",
-   "part de la calor que es recupera",
-   "parte del calor que se recupera",
-   "% o —"
-  ],
-  [
-   "calor recuperada",
-   "la que passa de l’aire extret al d’entrada",
-   "el que pasa del aire extraído al de entrada",
-   "W"
-  ],
-  [
-   "calor que es perdria",
-   "la de l’aire extret sense recuperador",
-   "el del aire extraído sin recuperador",
-   "W"
-  ]
- ],
- "em1": [
-  [
-   "P",
-   "potència real de l’emissor",
-   "potencia real del emisor",
-   "W"
-  ],
-  [
-   "P₅₀",
-   "potència de catàleg a ΔT 50 K",
-   "potencia de catálogo a ΔT 50 K",
-   "W"
-  ],
-  [
-   "ΔT",
-   "temperatura mitjana de l’aigua − ambient",
-   "temperatura media del agua − ambiente",
-   "K"
-  ],
-  [
-   "1,3",
-   "exponent de l’emissor (catàleg)",
-   "exponente del emisor (catálogo)",
-   "—"
-  ]
- ],
- "co1": [
-  [
-   "Sensor",
-   "mesura la variable (temperatura, pressió…)",
-   "mide la variable (temperatura, presión…)",
-   ""
-  ],
-  [
-   "consigna",
-   "valor que es vol mantenir",
-   "valor que se quiere mantener",
-   ""
-  ],
-  [
-   "controlador",
-   "calcula l’ordre segons la diferència",
-   "calcula la orden según la diferencia",
-   ""
-  ],
-  [
-   "actuador",
-   "mou la vàlvula, la bomba o la comporta",
-   "mueve la válvula, la bomba o la compuerta",
-   ""
-  ]
- ],
- "co4": [
-  [
-   "camp",
-   "sensors i actuadors",
-   "sensores y actuadores",
-   ""
-  ],
-  [
-   "automatització",
-   "controladors i PLC",
-   "controladores y PLC",
-   ""
-  ],
-  [
-   "gestió",
-   "SCADA o BMS: supervisió i històrics",
-   "SCADA o BMS: supervisión e históricos",
-   ""
-  ]
- ],
- "of1": [
-  [
-   "impulsió",
-   "aigua que va del generador als emissors",
-   "agua que va del generador a los emisores",
-   ""
-  ],
-  [
-   "retorn",
-   "aigua que torna al generador",
-   "agua que vuelve al generador",
-   ""
-  ],
-  [
-   "recirculació",
-   "circuit que manté l’ACS calenta fins als punts",
-   "circuito que mantiene el ACS caliente hasta los puntos",
-   ""
-  ]
- ]
+ "h1": {
+  "es": "P (kW) = 1,163 · Q (m³/h) · ΔT (K)",
+  "p": [
+   "La calor que porta l’aigua depèn de quanta aigua passa i de quants graus la refredes pel camí. Si dobles el cabal o dobles el salt tèrmic, dobles la potència.",
+   "El calor que lleva el agua depende de cuánta agua pasa y de cuántos grados la enfrías por el camino. Si doblas el caudal o el salto térmico, doblas la potencia."
+  ],
+  "v": [
+   [
+    "P",
+    "potència tèrmica",
+    "potencia térmica",
+    "kW"
+   ],
+   [
+    "Q",
+    "cabal d’aigua",
+    "caudal de agua",
+    "m³/h"
+   ],
+   [
+    "ΔT",
+    "salt tèrmic: impulsió − retorn",
+    "salto térmico: impulsión − retorno",
+    "K"
+   ],
+   [
+    "1,163",
+    "constant de l’aigua: energia per escalfar 1 m³ 1 K",
+    "constante del agua: energía para calentar 1 m³ 1 K",
+    "kWh/m³·K"
+   ]
+  ]
+ },
+ "h2": {
+  "es": "1 bar = 100 kPa ≈ 10,2 mca   ·   1 mca ≈ 9,81 kPa",
+  "p": [
+   "Són tres maneres de dir la mateixa pressió. Truc d’obra: 1 bar és com tenir 10 metres d’aigua a sobre.",
+   "Son tres formas de decir la misma presión. Truco de obra: 1 bar es como tener 10 metros de agua encima."
+  ],
+  "v": [
+   [
+    "bar",
+    "unitat de pressió (≈ pressió atmosfèrica)",
+    "unidad de presión (≈ presión atmosférica)",
+    ""
+   ],
+   [
+    "kPa",
+    "quilopascal: 1.000 N/m²",
+    "kilopascal: 1.000 N/m²",
+    ""
+   ],
+   [
+    "mca",
+    "metres de columna d’aigua",
+    "metros de columna de agua",
+    ""
+   ]
+  ]
+ },
+ "h3": {
+  "es": "Q = Kv · √Δp      Δp = (Q / Kv)²      (Q en m³/h, Δp en bar)",
+  "p": [
+   "El Kv diu quanta aigua deixa passar una vàlvula quan hi perds 1 bar. Per fer-hi passar el doble d’aigua, la pèrdua es multiplica per quatre.",
+   "El Kv dice cuánta agua deja pasar una válvula cuando pierdes 1 bar en ella. Para pasar el doble de agua, la pérdida se multiplica por cuatro."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal que passa per la vàlvula",
+    "caudal que pasa por la válvula",
+    "m³/h"
+   ],
+   [
+    "Kv",
+    "cabal que passa amb 1 bar de pèrdua",
+    "caudal que pasa con 1 bar de pérdida",
+    "m³/h"
+   ],
+   [
+    "Δp",
+    "pèrdua de pressió a la vàlvula",
+    "pérdida de presión en la válvula",
+    "bar"
+   ]
+  ]
+ },
+ "h4": {
+  "es": "Δp instalación ∝ Q²    ·    punto de trabajo = curva bomba ∩ curva instalación",
+  "p": [
+   "Com més cabal, molt més frega l’aigua (al quadrat). La bomba treballa allà on la pressió que dona és igual a la que la instal·lació li demana.",
+   "Cuanto más caudal, mucho más roza el agua (al cuadrado). La bomba trabaja donde la presión que da es igual a la que la instalación le pide."
+  ],
+  "v": [
+   [
+    "Δp",
+    "pèrdua de pressió de la instal·lació",
+    "pérdida de presión de la instalación",
+    "kPa o mca"
+   ],
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/h"
+   ],
+   [
+    "∝",
+    "és proporcional a",
+    "es proporcional a",
+    ""
+   ],
+   [
+    "∩",
+    "punt on es creuen les dues corbes",
+    "punto donde se cruzan las dos curvas",
+    ""
+   ]
+  ]
+ },
+ "h5": {
+  "es": "Q ∝ n    ·    H ∝ n²    ·    P ∝ n³",
+  "p": [
+   "Si la bomba gira més a poc a poc, el cabal baixa igual, la pressió baixa més i el consum baixa molt més: a mitja velocitat gasta una vuitena part.",
+   "Si la bomba gira más despacio, el caudal baja igual, la presión baja más y el consumo baja mucho más: a media velocidad gasta una octava parte."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/h"
+   ],
+   [
+    "H",
+    "alçada (pressió) de la bomba",
+    "altura (presión) de la bomba",
+    "mca"
+   ],
+   [
+    "P",
+    "potència absorbida",
+    "potencia absorbida",
+    "kW"
+   ],
+   [
+    "n",
+    "velocitat de gir",
+    "velocidad de giro",
+    "rpm o %"
+   ],
+   [
+    "∝",
+    "és proporcional a",
+    "es proporcional a",
+    ""
+   ]
+  ]
+ },
+ "h9": {
+  "es": "Velocidad habitual 0,5–1,5 m/s · pérdida de diseño ≈ 100–300 Pa/m",
+  "p": [
+   "Són els valors de referència per triar el diàmetre del tub: més ràpid fa soroll i gasta bomba, més lent surt un tub massa gros i car.",
+   "Son los valores de referencia para elegir el diámetro del tubo: más rápido hace ruido y gasta bomba, más lento sale un tubo demasiado grande y caro."
+  ],
+  "v": [
+   [
+    "m/s",
+    "velocitat de l’aigua dins el tub",
+    "velocidad del agua dentro del tubo",
+    ""
+   ],
+   [
+    "Pa/m",
+    "pèrdua de pressió per metre de canonada (100 Pa ≈ 1 cm d’aigua)",
+    "pérdida de presión por metro de tubería (100 Pa ≈ 1 cm de agua)",
+    ""
+   ]
+  ]
+ },
+ "h11": {
+  "es": "Malla (mesh) = aberturas por pulgada · 20 mesh ≈ 850 µm · 50 ≈ 300 µm · 100 ≈ 150 µm · 200 ≈ 75 µm",
+  "p": [
+   "Com més mesh, més forats per polzada i més petits: el filtre atura brutícia més fina però s’embussa abans.",
+   "Cuanto más mesh, más agujeros por pulgada y más pequeños: el filtro retiene suciedad más fina pero se atasca antes."
+  ],
+  "v": [
+   [
+    "mesh",
+    "obertures per polzada (25,4 mm) de malla",
+    "aberturas por pulgada (25,4 mm) de malla",
+    "—"
+   ],
+   [
+    "µm",
+    "micròmetre: mil·lèsima de mil·límetre",
+    "micrómetro: milésima de milímetro",
+    ""
+   ]
+  ]
+ },
+ "h12": {
+  "es": "Precarga ≈ altura estática (m) / 10 + 0,3 bar · V vaso = V instalación · e / (1 − (Pi+1)/(Pf+1))",
+  "p": [
+   "El vas s’infla una mica per sobre de la pressió que fa l’aigua de sobre seu. La mida depèn de quanta aigua tens, quant es dilata en escalfar-se i quin marge de pressió li deixes.",
+   "El vaso se hincha un poco por encima de la presión que hace el agua que tiene encima. El tamaño depende de cuánta agua hay, cuánto se dilata al calentarse y qué margen de presión le dejas."
+  ],
+  "v": [
+   [
+    "Pre-càrrega",
+    "pressió d’aire del vas en buit d’aigua (Pi)",
+    "presión de aire del vaso sin agua (Pi)",
+    "bar",
+    "Precarga"
+   ],
+   [
+    "alçada estàtica",
+    "del vas fins al punt més alt de la instal·lació",
+    "del vaso hasta el punto más alto de la instalación",
+    "m",
+    "altura estática"
+   ],
+   [
+    "V vas",
+    "volum del vas d’expansió",
+    "volumen del vaso de expansión",
+    "l",
+    "V vaso"
+   ],
+   [
+    "V instal·lació",
+    "aigua total del circuit",
+    "agua total del circuito",
+    "l",
+    "V instalación"
+   ],
+   [
+    "e",
+    "coeficient de dilatació de l’aigua (80 °C ≈ 0,029)",
+    "coeficiente de dilatación del agua (80 °C ≈ 0,029)",
+    "—"
+   ],
+   [
+    "Pi",
+    "pressió inicial (pre-càrrega)",
+    "presión inicial (precarga)",
+    "bar"
+   ],
+   [
+    "Pf",
+    "pressió final màxima (per sota de la vàlvula de seguretat)",
+    "presión final máxima (por debajo de la válvula de seguridad)",
+    "bar"
+   ],
+   [
+    "+1",
+    "passa de pressió relativa a absoluta",
+    "pasa de presión relativa a absoluta",
+    "bar"
+   ]
+  ]
+ },
+ "v2": {
+  "es": "a = Δp válvula abierta / (Δp válvula abierta + Δp resto del circuito)",
+  "p": [
+   "L’autoritat diu quina part de la pèrdua del tram es queda a la vàlvula. Si és poca (menys de la meitat), la vàlvula no mana i regula malament.",
+   "La autoridad dice qué parte de la pérdida del tramo se queda en la válvula. Si es poca (menos de la mitad), la válvula no manda y regula mal."
+  ],
+  "v": [
+   [
+    "a",
+    "autoritat de la vàlvula (0–1; bona a partir de 0,5)",
+    "autoridad de la válvula (0–1; buena a partir de 0,5)",
+    "—"
+   ],
+   [
+    "Δp vàlvula oberta",
+    "pèrdua a la vàlvula totalment oberta",
+    "pérdida en la válvula totalmente abierta",
+    "kPa",
+    "Δp válvula abierta"
+   ],
+   [
+    "Δp resta del circuit",
+    "pèrdua de la resta del tram que regula (tubs, emissor…)",
+    "pérdida del resto del tramo que regula (tubos, emisor…)",
+    "kPa",
+    "Δp resto del circuito"
+   ]
+  ]
+ },
+ "v3": {
+  "es": "Q = Kv(posición) · √Δp medido",
+  "p": [
+   "Les vàlvules d’equilibrat calculen el cabal amb la pressió que mesures a les preses i el Kv de la posició on la tens.",
+   "Las válvulas de equilibrado calculan el caudal con la presión que mides en las tomas y el Kv de la posición en que la tienes."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/h"
+   ],
+   [
+    "Kv(posició)",
+    "Kv de la vàlvula a l’obertura o prereglatge actual",
+    "Kv de la válvula en la apertura o prerreglaje actual",
+    "m³/h",
+    "Kv(posición)"
+   ],
+   [
+    "Δp mesurat",
+    "pressió diferencial llegida a les preses de mesura",
+    "presión diferencial leída en las tomas de medida",
+    "bar",
+    "Δp medido"
+   ]
+  ]
+ },
+ "v5": {
+  "es": "Δp disponible ≥ Δp mínimo de la PICV (según modelo y prerreglaje)",
+  "p": [
+   "Una PICV només manté el cabal si li arriba prou pressió. Si en té menys del mínim, deixa passar menys aigua de la que toca.",
+   "Una PICV solo mantiene el caudal si le llega suficiente presión. Si tiene menos del mínimo, deja pasar menos agua de la que toca."
+  ],
+  "v": [
+   [
+    "PICV",
+    "vàlvula de control independent de la pressió",
+    "válvula de control independiente de la presión",
+    ""
+   ],
+   [
+    "Δp disponible",
+    "pressió diferencial entre l’entrada i la sortida de la PICV",
+    "presión diferencial entre la entrada y la salida de la PICV",
+    "kPa"
+   ],
+   [
+    "Δp mínim",
+    "la que necessita per regular (catàleg del fabricant)",
+    "la que necesita para regular (catálogo del fabricante)",
+    "kPa",
+    "Δp mínimo"
+   ]
+  ]
+ },
+ "b3": {
+  "es": "Circuladores: EEI ≤ 0,23 (Reglamento UE 641/2009 y 622/2012)",
+  "p": [
+   "Els circuladors que es venen a Europa han de ser eficients: el seu índex no pot passar de 0,23.",
+   "Los circuladores que se venden en Europa tienen que ser eficientes: su índice no puede pasar de 0,23."
+  ],
+  "v": [
+   [
+    "EEI",
+    "índex d’eficiència energètica del circulador: com més baix, millor",
+    "índice de eficiencia energética del circulador: cuanto más bajo, mejor",
+    "—"
+   ]
+  ]
+ },
+ "p3": {
+  "es": "P instantánea ≈ caudal ACS (l/min) × ΔT × 0,07 kW   (10 l/min de 10 a 45 °C ≈ 24 kW)",
+  "p": [
+   "Escalfar l’aigua a l’instant que surt demana molta potència: una dutxa normal ja necessita més de 20 kW.",
+   "Calentar el agua en el instante en que sale pide mucha potencia: una ducha normal ya necesita más de 20 kW."
+  ],
+  "v": [
+   [
+    "P",
+    "potència instantània necessària",
+    "potencia instantánea necesaria",
+    "kW"
+   ],
+   [
+    "cabal ACS",
+    "cabal d’aigua calenta que surt",
+    "caudal de agua caliente que sale",
+    "l/min",
+    "caudal ACS"
+   ],
+   [
+    "ΔT",
+    "salt de l’aigua freda a la temperatura d’ús",
+    "salto del agua fría a la temperatura de uso",
+    "K"
+   ],
+   [
+    "0,07",
+    "constant de l’aigua en aquestes unitats (1,163 × 60 / 1.000)",
+    "constante del agua en estas unidades (1,163 × 60 / 1.000)",
+    "kW/(l/min)·K"
+   ]
+  ]
+ },
+ "p4": {
+  "es": "Acumulación ≥ 60 °C · retorno y red ≥ 50 °C · choque térmico ≈ 70 °C",
+  "p": [
+   "Són les temperatures mínimes per no deixar créixer la legionel·la a l’ACS, i la que s’aplica per desinfectar.",
+   "Son las temperaturas mínimas para no dejar crecer la legionela en el ACS, y la que se aplica para desinfectar."
+  ],
+  "v": [
+   [
+    "Acumulació",
+    "aigua guardada al dipòsit d’ACS",
+    "agua guardada en el depósito de ACS",
+    "°C",
+    "Acumulación"
+   ],
+   [
+    "retorn i xarxa",
+    "recirculació i punts de consum",
+    "recirculación y puntos de consumo",
+    "°C",
+    "retorno y red"
+   ],
+   [
+    "xoc tèrmic",
+    "pujada temporal de temperatura per desinfectar",
+    "subida temporal de temperatura para desinfectar",
+    "°C",
+    "choque térmico"
+   ]
+  ]
+ },
+ "p6": {
+  "es": "P = U · A · LMTD     LMTD = (ΔT1 − ΔT2) / ln(ΔT1 / ΔT2)",
+  "p": [
+   "Un intercanviador passa més calor com més superfície té, millor transmet i més diferència de temperatura hi ha entre els dos fluids. La LMTD és la mitjana justa d’aquesta diferència.",
+   "Un intercambiador pasa más calor cuanta más superficie tiene, mejor transmite y más diferencia de temperatura hay entre los dos fluidos. La LMTD es la media justa de esa diferencia."
+  ],
+  "v": [
+   [
+    "P",
+    "potència intercanviada",
+    "potencia intercambiada",
+    "W"
+   ],
+   [
+    "U",
+    "coeficient global de transmissió de l’intercanviador",
+    "coeficiente global de transmisión del intercambiador",
+    "W/m²·K"
+   ],
+   [
+    "A",
+    "superfície d’intercanvi (plaques)",
+    "superficie de intercambio (placas)",
+    "m²"
+   ],
+   [
+    "LMTD",
+    "diferència de temperatura mitjana logarítmica",
+    "diferencia de temperatura media logarítmica",
+    "K"
+   ],
+   [
+    "ΔT1, ΔT2",
+    "diferència entre els dos fluids a cada extrem",
+    "diferencia entre los dos fluidos en cada extremo",
+    "K"
+   ],
+   [
+    "ln",
+    "logaritme neperià",
+    "logaritmo neperiano",
+    ""
+   ]
+  ]
+ },
+ "p8": {
+  "es": "Condensa con retorno por debajo de unos 55 °C (gas natural)",
+  "p": [
+   "La caldera de condensació només aprofita la calor del vapor dels fums si l’aigua que hi torna és prou freda.",
+   "La caldera de condensación solo aprovecha el calor del vapor de los humos si el agua que vuelve es suficientemente fría."
+  ],
+  "v": [
+   [
+    "retorn",
+    "temperatura de l’aigua que torna a la caldera",
+    "temperatura del agua que vuelve a la caldera",
+    "°C",
+    "retorno"
+   ],
+   [
+    "condensa",
+    "el vapor dels fums es torna aigua i cedeix calor latent",
+    "el vapor de los humos se vuelve agua y cede calor latente",
+    ""
+   ]
+  ]
+ },
+ "p9": {
+  "es": "COP = calor útil / electricidad consumida",
+  "p": [
+   "Quants kWh de calor dona la bomba de calor per cada kWh d’electricitat que gasta. Un COP de 4 vol dir quatre de calor per un de llum.",
+   "Cuántos kWh de calor da la bomba de calor por cada kWh de electricidad que gasta. Un COP de 4 quiere decir cuatro de calor por uno de luz."
+  ],
+  "v": [
+   [
+    "COP",
+    "coeficient de rendiment en calor",
+    "coeficiente de rendimiento en calor",
+    "—"
+   ],
+   [
+    "calor útil",
+    "calor que lliura la bomba de calor",
+    "calor que entrega la bomba de calor",
+    "kWh"
+   ],
+   [
+    "electricitat consumida",
+    "compressor i auxiliars",
+    "compresor y auxiliares",
+    "kWh",
+    "electricidad consumida"
+   ]
+  ]
+ },
+ "e1": {
+  "es": "E = Σ (volumen × ΔT × coeficiente térmico del agua)",
+  "p": [
+   "El comptador d’energia va sumant, a cada moment, l’aigua que passa multiplicada per la diferència de temperatura entre anada i tornada.",
+   "El contador de energía va sumando, en cada momento, el agua que pasa multiplicada por la diferencia de temperatura entre ida y vuelta."
+  ],
+  "v": [
+   [
+    "E",
+    "energia comptada",
+    "energía contada",
+    "kWh"
+   ],
+   [
+    "Σ",
+    "suma de tots els intervals de mesura",
+    "suma de todos los intervalos de medida",
+    ""
+   ],
+   [
+    "volum",
+    "aigua que ha passat en cada interval",
+    "agua que ha pasado en cada intervalo",
+    "m³",
+    "volumen"
+   ],
+   [
+    "ΔT",
+    "impulsió − retorn",
+    "impulsión − retorno",
+    "K"
+   ],
+   [
+    "coeficient tèrmic",
+    "energia per m³ i per K (≈ 1,16, varia amb la temperatura)",
+    "energía por m³ y por K (≈ 1,16, varía con la temperatura)",
+    "kWh/m³·K",
+    "coeficiente térmico"
+   ]
+  ]
+ },
+ "e2": {
+  "es": "qi < caudal real < qp  (qs solo para sobrecargas cortas)",
+  "p": [
+   "El comptador mesura bé entre el cabal mínim i el nominal. Per sota no compta bé, i el màxim només l’aguanta una estona.",
+   "El contador mide bien entre el caudal mínimo y el nominal. Por debajo no cuenta bien, y el máximo solo lo aguanta un rato."
+  ],
+  "v": [
+   [
+    "qi",
+    "cabal mínim que mesura amb precisió",
+    "caudal mínimo que mide con precisión",
+    "m³/h"
+   ],
+   [
+    "qp",
+    "cabal permanent (nominal)",
+    "caudal permanente (nominal)",
+    "m³/h"
+   ],
+   [
+    "qs",
+    "cabal màxim admissible",
+    "caudal máximo admisible",
+    "m³/h"
+   ]
+  ]
+ },
+ "c2": {
+  "es": "Trama RTU = dirección (1 byte) + código de función + datos + CRC (2 bytes)",
+  "p": [
+   "Cada missatge Modbus diu a qui va, què vol fer i amb quines dades, i acaba amb un codi per detectar si s’ha espatllat pel camí.",
+   "Cada mensaje Modbus dice a quién va, qué quiere hacer y con qué datos, y acaba con un código para detectar si se ha estropeado por el camino."
+  ],
+  "v": [
+   [
+    "RTU",
+    "mode binari de Modbus per línia sèrie (RS-485)",
+    "modo binario de Modbus por línea serie (RS-485)",
+    ""
+   ],
+   [
+    "byte",
+    "8 bits",
+    "8 bits",
+    ""
+   ],
+   [
+    "CRC",
+    "codi de control d’errors al final de la trama",
+    "código de control de errores al final de la trama",
+    ""
+   ]
+  ]
+ },
+ "c3": {
+  "es": "FC01 coils · FC02 entradas discretas · FC03 holding · FC04 input · FC05/06/16 escritura",
+  "p": [
+   "Cada codi de funció és una ordre: llegir bits, llegir registres o escriure’n. Has d’usar el que diu el mapa del fabricant.",
+   "Cada código de función es una orden: leer bits, leer registros o escribirlos. Hay que usar el que dice el mapa del fabricante."
+  ],
+  "v": [
+   [
+    "FC",
+    "codi de funció (function code)",
+    "código de función (function code)",
+    ""
+   ],
+   [
+    "coils",
+    "bits de sortida, de lectura i escriptura",
+    "bits de salida, de lectura y escritura",
+    "1 bit"
+   ],
+   [
+    "holding",
+    "registres de lectura i escriptura",
+    "registros de lectura y escritura",
+    "16 bits"
+   ],
+   [
+    "input",
+    "registres només de lectura",
+    "registros solo de lectura",
+    "16 bits"
+   ]
+  ]
+ },
+ "c4": {
+  "es": "float32 / int32 = 2 registros de 16 bits  ·  orden: high word first o low word first",
+  "p": [
+   "Un valor gran ocupa dos registres seguits. Si el número llegit no té sentit, prova d’invertir l’ordre dels dos registres.",
+   "Un valor grande ocupa dos registros seguidos. Si el número leído no tiene sentido, prueba a invertir el orden de los dos registros."
+  ],
+  "v": [
+   [
+    "float32",
+    "número amb decimals de 32 bits",
+    "número con decimales de 32 bits",
+    ""
+   ],
+   [
+    "int32",
+    "nombre enter de 32 bits",
+    "número entero de 32 bits",
+    ""
+   ],
+   [
+    "high / low word",
+    "quina meitat del valor va al primer registre",
+    "qué mitad del valor va en el primer registro",
+    ""
+   ]
+  ]
+ },
+ "c5": {
+  "es": "Modbus TCP: puerto 502 · cabecera MBAP · Unit ID = dirección del esclavo RTU",
+  "p": [
+   "És el mateix Modbus però per xarxa: va al port 502 i, si hi ha una passarel·la, el Unit ID tria a quin equip sèrie va.",
+   "Es el mismo Modbus pero por red: va al puerto 502 y, si hay una pasarela, el Unit ID elige a qué equipo serie va."
+  ],
+  "v": [
+   [
+    "TCP",
+    "transport per xarxa Ethernet / IP",
+    "transporte por red Ethernet / IP",
+    ""
+   ],
+   [
+    "MBAP",
+    "capçalera de 7 bytes de Modbus TCP",
+    "cabecera de 7 bytes de Modbus TCP",
+    ""
+   ],
+   [
+    "Unit ID",
+    "adreça de l’esclau darrere d’una passarel·la",
+    "dirección del esclavo detrás de una pasarela",
+    ""
+   ]
+  ]
+ },
+ "c7": {
+  "es": "Dirección primaria: 0 = de fábrica · 1–250 · 253 = selección por dirección secundaria · 254/255 = difusión",
+  "p": [
+   "Cada comptador M-Bus necessita una adreça única de l’1 al 250. Les altres són especials: de fàbrica, per número de sèrie o per a tots.",
+   "Cada contador M-Bus necesita una dirección única del 1 al 250. Las demás son especiales: de fábrica, por número de serie o para todos."
+  ],
+  "v": [
+   [
+    "Adreça primària",
+    "número curt de l’equip al bus M-Bus",
+    "número corto del equipo en el bus M-Bus",
+    "0–255",
+    "Dirección primaria"
+   ],
+   [
+    "adreça secundària",
+    "número de sèrie de 8 xifres",
+    "número de serie de 8 cifras",
+    "",
+    "dirección secundaria"
+   ],
+   [
+    "difusió",
+    "missatge a tots els equips del bus",
+    "mensaje a todos los equipos del bus",
+    "",
+    "difusión"
+   ]
+  ]
+ },
+ "c8": {
+  "es": "Volumen = número de pulsos × constante de pulso (l/pulso)",
+  "p": [
+   "Cada pols equival a uns litres fixos: compta els polsos, multiplica i tens el volum.",
+   "Cada pulso equivale a unos litros fijos: cuenta los pulsos, multiplica y tienes el volumen."
+  ],
+  "v": [
+   [
+    "Volum",
+    "aigua comptada",
+    "agua contada",
+    "l o m³",
+    "Volumen"
+   ],
+   [
+    "nombre de polsos",
+    "polsos rebuts del comptador",
+    "pulsos recibidos del contador",
+    "—",
+    "número de pulsos"
+   ],
+   [
+    "constant de pols",
+    "litres que representa cada pols",
+    "litros que representa cada pulso",
+    "l/pols",
+    "constante de pulso",
+    "l/pulso"
+   ]
+  ]
+ },
+ "c11": {
+  "es": "IP · máscara · puerta de enlace · puerto",
+  "p": [
+   "Són les quatre dades per connectar un equip a la xarxa: on és, quina és la seva xarxa, per on en surt i a quin servei parles.",
+   "Son los cuatro datos para conectar un equipo a la red: dónde está, cuál es su red, por dónde sale y a qué servicio hablas."
+  ],
+  "v": [
+   [
+    "IP",
+    "adreça de l’equip a la xarxa",
+    "dirección del equipo en la red",
+    ""
+   ],
+   [
+    "màscara",
+    "indica quina part de l’adreça és la xarxa (p. ex. 255.255.255.0)",
+    "indica qué parte de la dirección es la red (p. ej. 255.255.255.0)",
+    "",
+    "máscara"
+   ],
+   [
+    "porta d’enllaç",
+    "router per sortir de la xarxa local",
+    "router para salir de la red local",
+    "",
+    "puerta de enlace"
+   ],
+   [
+    "port",
+    "número del servei (502 Modbus TCP, 47808 BACnet/IP)",
+    "número del servicio (502 Modbus TCP, 47808 BACnet/IP)",
+    "",
+    "puerto"
+   ]
+  ]
+ },
+ "t2": {
+  "es": "Suelo radiante: impulsión ≈ 35–45 °C · radiadores: 50–70 °C · superficie del suelo ≤ 29 °C en zonas ocupadas",
+  "p": [
+   "El terra radiant treballa amb aigua tèbia perquè té molta superfície; els radiadors, petits, necessiten aigua més calenta.",
+   "El suelo radiante trabaja con agua tibia porque tiene mucha superficie; los radiadores, pequeños, necesitan agua más caliente."
+  ],
+  "v": [
+   [
+    "impulsió",
+    "temperatura de l’aigua que va als emissors",
+    "temperatura del agua que va a los emisores",
+    "°C",
+    "impulsión"
+   ],
+   [
+    "superfície del terra",
+    "temperatura del paviment",
+    "temperatura del pavimento",
+    "°C",
+    "superficie del suelo"
+   ]
+  ]
+ },
+ "t3": {
+  "es": "A 25 °C y 50 % HR, punto de rocío ≈ 14 °C",
+  "p": [
+   "Qualsevol superfície per sota d’uns 14 °C en aquest aire es mullarà. Per això el sostre fred s’ha de vigilar.",
+   "Cualquier superficie por debajo de unos 14 °C en ese aire se mojará. Por eso el techo frío hay que vigilarlo."
+  ],
+  "v": [
+   [
+    "HR",
+    "humitat relativa de l’aire",
+    "humedad relativa del aire",
+    "%"
+   ],
+   [
+    "punt de rosada",
+    "temperatura a la qual l’aire condensa sobre una superfície",
+    "temperatura a la que el aire condensa sobre una superficie",
+    "°C",
+    "punto de rocío"
+   ]
+  ]
+ },
+ "n4": {
+  "es": "1 kW = 860 kcal/h ≈ 3.412 BTU/h · 1 TR = 3,517 kW · 1 m³/h = 16,67 l/min = 0,278 l/s · 1 bar = 10,2 mca · °F = °C × 1,8 + 32",
+  "p": [
+   "Taula per passar les unitats antigues o americanes dels catàlegs a les que fem servir aquí.",
+   "Tabla para pasar las unidades antiguas o americanas de los catálogos a las que usamos aquí."
+  ],
+  "v": [
+   [
+    "kcal/h",
+    "quilocalories per hora",
+    "kilocalorías por hora",
+    ""
+   ],
+   [
+    "BTU/h",
+    "unitat tèrmica britànica per hora",
+    "unidad térmica británica por hora",
+    ""
+   ],
+   [
+    "TR",
+    "tona de refrigeració (12.000 BTU/h)",
+    "tonelada de refrigeración (12.000 BTU/h)",
+    ""
+   ],
+   [
+    "mca",
+    "metres de columna d’aigua",
+    "metros de columna de agua",
+    ""
+   ],
+   [
+    "°F",
+    "graus Fahrenheit",
+    "grados Fahrenheit",
+    ""
+   ]
+  ]
+ },
+ "u1": {
+  "es": "k = 1.000 · M = 1.000.000 · m = 0,001",
+  "p": [
+   "Els prefixos multipliquen la unitat: k per mil, M per un milió, m (minúscula) la divideix per mil.",
+   "Los prefijos multiplican la unidad: k por mil, M por un millón, m (minúscula) la divide por mil."
+  ],
+  "v": [
+   [
+    "k",
+    "quilo",
+    "kilo",
+    "× 1.000"
+   ],
+   [
+    "M",
+    "mega",
+    "mega",
+    "× 1.000.000"
+   ],
+   [
+    "m",
+    "mil·li",
+    "mili",
+    "× 0,001"
+   ]
+  ]
+ },
+ "u2": {
+  "es": "Energía (kWh) = Potencia (kW) × tiempo (h)   ·   1 kWh = 3,6 MJ ≈ 860 kcal",
+  "p": [
+   "La potència és la força de l’equip; l’energia és el que gasta en total. Un equip de 2 kW durant 3 hores gasta 6 kWh.",
+   "La potencia es la fuerza del equipo; la energía es lo que gasta en total. Un equipo de 2 kW durante 3 horas gasta 6 kWh."
+  ],
+  "v": [
+   [
+    "Energia",
+    "el que es consumeix o es lliura",
+    "lo que se consume o se entrega",
+    "kWh",
+    "Energía"
+   ],
+   [
+    "Potència",
+    "energia per unitat de temps",
+    "energía por unidad de tiempo",
+    "kW",
+    "Potencia"
+   ],
+   [
+    "temps",
+    "durada del funcionament",
+    "duración del funcionamiento",
+    "h",
+    "tiempo"
+   ],
+   [
+    "MJ",
+    "megajoule",
+    "megajulio",
+    ""
+   ],
+   [
+    "kcal",
+    "quilocaloria",
+    "kilocaloría",
+    ""
+   ]
+  ]
+ },
+ "u3": {
+  "es": "P = F / A   ·   1 bar = 100 kPa ≈ 10,2 mca ≈ 14,5 psi   ·   P absoluta = P relativa + ≈1 bar",
+  "p": [
+   "La pressió és força repartida sobre una superfície. El manòmetre marca la que hi ha per sobre de l’atmosfèrica.",
+   "La presión es fuerza repartida sobre una superficie. El manómetro marca la que hay por encima de la atmosférica."
+  ],
+  "v": [
+   [
+    "P",
+    "pressió",
+    "presión",
+    "Pa"
+   ],
+   [
+    "F",
+    "força",
+    "fuerza",
+    "N"
+   ],
+   [
+    "A",
+    "superfície on actua",
+    "superficie donde actúa",
+    "m²"
+   ],
+   [
+    "mca",
+    "metres de columna d’aigua",
+    "metros de columna de agua",
+    ""
+   ],
+   [
+    "psi",
+    "lliura per polzada quadrada",
+    "libra por pulgada cuadrada",
+    ""
+   ],
+   [
+    "P relativa",
+    "el que marca el manòmetre",
+    "lo que marca el manómetro",
+    "bar"
+   ],
+   [
+    "P absoluta",
+    "pressió respecte del buit",
+    "presión respecto al vacío",
+    "bar"
+   ]
+  ]
+ },
+ "u4": {
+  "es": "K = °C + 273,15   ·   un salto de 1 K = un salto de 1 °C   ·   °F = °C × 1,8 + 32",
+  "p": [
+   "Kelvin i Celsius tenen els graus de la mateixa mida; per això els salts tèrmics es poden dir en K o en °C indistintament.",
+   "Kelvin y Celsius tienen los grados del mismo tamaño; por eso los saltos térmicos se pueden decir en K o en °C indistintamente."
+  ],
+  "v": [
+   [
+    "K",
+    "kelvin: escala absoluta (0 K = −273,15 °C)",
+    "kelvin: escala absoluta (0 K = −273,15 °C)",
+    ""
+   ],
+   [
+    "°C",
+    "graus Celsius",
+    "grados Celsius",
+    ""
+   ],
+   [
+    "°F",
+    "graus Fahrenheit",
+    "grados Fahrenheit",
+    ""
+   ]
+  ]
+ },
+ "u5": {
+  "es": "1 m³/h = 1.000 l/h = 16,67 l/min = 0,278 l/s   ·   caudal másico = caudal volumétrico × densidad",
+  "p": [
+   "El cabal és quanta aigua passa per unitat de temps; es pot dir en volum o en massa (per a l’aigua, 1 litre ≈ 1 kg).",
+   "El caudal es cuánta agua pasa por unidad de tiempo; se puede decir en volumen o en masa (para el agua, 1 litro ≈ 1 kg)."
+  ],
+  "v": [
+   [
+    "cabal volumètric",
+    "volum que passa per unitat de temps",
+    "volumen que pasa por unidad de tiempo",
+    "m³/h",
+    "caudal volumétrico"
+   ],
+   [
+    "cabal màssic",
+    "massa que passa per unitat de temps",
+    "masa que pasa por unidad de tiempo",
+    "kg/h",
+    "caudal másico"
+   ],
+   [
+    "densitat",
+    "massa per volum (aigua ≈ 1.000)",
+    "masa por volumen (agua ≈ 1.000)",
+    "kg/m³",
+    "densidad"
+   ]
+  ]
+ },
+ "q2": {
+  "es": "Q = m · c · ΔT   ·   agua: c ≈ 4,18 kJ/kg·K (≈ 1,163 Wh/kg·K)   ·   aire: c ≈ 1 kJ/kg·K",
+  "p": [
+   "La calor per escalfar una cosa depèn de quanta n’hi ha, de quin material és i de quants graus la puges. L’aigua costa quatre vegades més d’escalfar que l’aire.",
+   "El calor para calentar algo depende de cuánto hay, de qué material es y de cuántos grados lo subes. El agua cuesta cuatro veces más de calentar que el aire."
+  ],
+  "v": [
+   [
+    "Q",
+    "calor (energia)",
+    "calor (energía)",
+    "kJ"
+   ],
+   [
+    "m",
+    "massa",
+    "masa",
+    "kg"
+   ],
+   [
+    "c",
+    "calor específica",
+    "calor específico",
+    "kJ/kg·K"
+   ],
+   [
+    "ΔT",
+    "canvi de temperatura",
+    "cambio de temperatura",
+    "K"
+   ]
+  ]
+ },
+ "q3": {
+  "es": "Vaporizar agua ≈ 2.257 kJ/kg (≈ 627 Wh/kg)   ·   calentarla 1 K ≈ 4,18 kJ/kg",
+  "p": [
+   "Evaporar aigua costa unes 540 vegades més que escalfar-la un grau. Aquesta calor amagada és la que recupera una caldera de condensació.",
+   "Evaporar agua cuesta unas 540 veces más que calentarla un grado. Ese calor escondido es el que recupera una caldera de condensación."
+  ],
+  "v": [
+   [
+    "2.257 kJ/kg",
+    "calor latent: evaporar 1 kg d’aigua sense canviar-ne la temperatura",
+    "calor latente: evaporar 1 kg de agua sin cambiar su temperatura",
+    ""
+   ],
+   [
+    "4,18 kJ/kg",
+    "calor sensible: escalfar 1 kg d’aigua 1 K",
+    "calor sensible: calentar 1 kg de agua 1 K",
+    ""
+   ]
+  ]
+ },
+ "q4": {
+  "es": "Energía que entra = energía que sale + energía guardada",
+  "p": [
+   "L’energia no desapareix: el que entra, o surt (útil o perdut) o es queda acumulat.",
+   "La energía no desaparece: lo que entra, o sale (útil o perdido) o se queda acumulado."
+  ],
+  "v": [
+   [
+    "energia que entra",
+    "combustible, electricitat o calor aportada",
+    "combustible, electricidad o calor aportado",
+    "kWh",
+    "energía que entra"
+   ],
+   [
+    "energia que surt",
+    "calor útil i pèrdues",
+    "calor útil y pérdidas",
+    "kWh",
+    "energía que sale"
+   ],
+   [
+    "energia guardada",
+    "la que queda acumulada (puja la temperatura)",
+    "la que queda acumulada (sube la temperatura)",
+    "kWh",
+    "energía guardada"
+   ]
+  ]
+ },
+ "q5": {
+  "es": "Rendimiento η = energía útil / energía consumida   ·   PCS = PCI + calor latente del vapor de los humos",
+  "p": [
+   "El rendiment és la part de l’energia que paguem que acaba fent feina. El PCS compta també la calor del vapor dels fums; el PCI no.",
+   "El rendimiento es la parte de la energía que pagamos que acaba haciendo trabajo. El PCS cuenta también el calor del vapor de los humos; el PCI no."
+  ],
+  "v": [
+   [
+    "η",
+    "rendiment (eta)",
+    "rendimiento (eta)",
+    "% o —"
+   ],
+   [
+    "energia útil",
+    "la que arriba on cal",
+    "la que llega donde hace falta",
+    "kWh",
+    "energía útil"
+   ],
+   [
+    "energia consumida",
+    "la que entra al generador",
+    "la que entra al generador",
+    "kWh",
+    "energía consumida"
+   ],
+   [
+    "PCS",
+    "poder calorífic superior (amb el vapor condensat)",
+    "poder calorífico superior (con el vapor condensado)",
+    "kWh/m³"
+   ],
+   [
+    "PCI",
+    "poder calorífic inferior (sense condensar)",
+    "poder calorífico inferior (sin condensar)",
+    "kWh/m³"
+   ]
+  ]
+ },
+ "f1": {
+  "es": "P = ρ · g · h   ·   10 m de agua ≈ 1 bar",
+  "p": [
+   "L’aigua pesa: com més alçada en tens a sobre, més pressió fa. Cada 10 metres, 1 bar més.",
+   "El agua pesa: cuanta más altura tienes encima, más presión hace. Cada 10 metros, 1 bar más."
+  ],
+  "v": [
+   [
+    "P",
+    "pressió",
+    "presión",
+    "Pa"
+   ],
+   [
+    "ρ",
+    "densitat (aigua ≈ 1.000)",
+    "densidad (agua ≈ 1.000)",
+    "kg/m³"
+   ],
+   [
+    "g",
+    "gravetat (≈ 9,81)",
+    "gravedad (≈ 9,81)",
+    "m/s²"
+   ],
+   [
+    "h",
+    "alçada de la columna d’aigua",
+    "altura de la columna de agua",
+    "m"
+   ]
+  ]
+ },
+ "f2": {
+  "es": "Q = v · A   →   v = Q / A   ·   A = π · D² / 4",
+  "p": [
+   "Pel mateix cabal, si el tub és més estret l’aigua ha d’anar més ràpida. Meitat de diàmetre, quatre vegades més velocitat.",
+   "Para el mismo caudal, si el tubo es más estrecho el agua tiene que ir más rápida. Mitad de diámetro, cuatro veces más velocidad."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/s"
+   ],
+   [
+    "v",
+    "velocitat mitjana",
+    "velocidad media",
+    "m/s"
+   ],
+   [
+    "A",
+    "secció interior del tub",
+    "sección interior del tubo",
+    "m²"
+   ],
+   [
+    "D",
+    "diàmetre interior",
+    "diámetro interior",
+    "m"
+   ],
+   [
+    "π",
+    "pi (≈ 3,1416)",
+    "pi (≈ 3,1416)",
+    ""
+   ]
+  ]
+ },
+ "f3": {
+  "es": "Presión + energía de velocidad + altura = constante (sin pérdidas)",
+  "p": [
+   "L’aigua pot canviar pressió per velocitat o per alçada, però la suma es manté si no hi ha fregament.",
+   "El agua puede cambiar presión por velocidad o por altura, pero la suma se mantiene si no hay rozamiento."
+  ],
+  "v": [
+   [
+    "Pressió",
+    "energia de pressió",
+    "energía de presión",
+    "mca",
+    "Presión"
+   ],
+   [
+    "energia de velocitat",
+    "v² / 2g",
+    "v² / 2g",
+    "mca",
+    "energía de velocidad"
+   ],
+   [
+    "alçada",
+    "cota respecte d’una referència",
+    "cota respecto a una referencia",
+    "m",
+    "altura"
+   ]
+  ]
+ },
+ "f4": {
+  "es": "Re = v · D / ν   ·   Re < 2.300 laminar · Re > 4.000 turbulento",
+  "p": [
+   "El nombre de Reynolds diu si l’aigua circula ordenada o remolinada. A les instal·lacions gairebé sempre és turbulenta.",
+   "El número de Reynolds dice si el agua circula ordenada o arremolinada. En las instalaciones casi siempre es turbulenta."
+  ],
+  "v": [
+   [
+    "Re",
+    "nombre de Reynolds",
+    "número de Reynolds",
+    "—"
+   ],
+   [
+    "v",
+    "velocitat",
+    "velocidad",
+    "m/s"
+   ],
+   [
+    "D",
+    "diàmetre interior",
+    "diámetro interior",
+    "m"
+   ],
+   [
+    "ν",
+    "viscositat cinemàtica (aigua 60 °C ≈ 0,47·10⁻⁶)",
+    "viscosidad cinemática (agua 60 °C ≈ 0,47·10⁻⁶)",
+    "m²/s"
+   ]
+  ]
+ },
+ "f5": {
+  "es": "Δp total = Δp lineal (tubo) + Δp singulares (codos, válvulas, equipos)   ·   Δp ∝ Q²",
+  "p": [
+   "La pèrdua d’un circuit és la del tub recte més la de cada peça. I totes creixen amb el quadrat del cabal.",
+   "La pérdida de un circuito es la del tubo recto más la de cada pieza. Y todas crecen con el cuadrado del caudal."
+  ],
+  "v": [
+   [
+    "Δp lineal",
+    "pèrdua als trams rectes de tub",
+    "pérdida en los tramos rectos de tubo",
+    "kPa"
+   ],
+   [
+    "Δp singulars",
+    "pèrdua a colzes, vàlvules i equips",
+    "pérdida en codos, válvulas y equipos",
+    "kPa",
+    "Δp singulares"
+   ],
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/h"
+   ],
+   [
+    "∝",
+    "és proporcional a",
+    "es proporcional a",
+    ""
+   ]
+  ]
+ },
+ "tc2": {
+  "es": "Conductividad λ (W/m·K): cobre ≈ 380 · acero ≈ 50 · agua ≈ 0,6 · aislante elastomérico ≈ 0,035–0,040 · aire quieto ≈ 0,025",
+  "p": [
+   "Com més alta la λ, més bé deixa passar la calor el material. Els aïllants funcionen perquè tanquen aire quiet.",
+   "Cuanto más alta la λ, mejor deja pasar el calor el material. Los aislantes funcionan porque encierran aire quieto."
+  ],
+  "v": [
+   [
+    "λ",
+    "conductivitat tèrmica del material",
+    "conductividad térmica del material",
+    "W/m·K"
+   ]
+  ]
+ },
+ "tc3": {
+  "es": "Pérdidas = U · A · ΔT   (U en W/m²·K, A en m², ΔT interior − exterior)",
+  "p": [
+   "Una paret perd més calor com més gran és, pitjor aïlla i més fred fa a fora.",
+   "Una pared pierde más calor cuanto más grande es, peor aísla y más frío hace fuera."
+  ],
+  "v": [
+   [
+    "U",
+    "coeficient de transmissió del tancament",
+    "coeficiente de transmisión del cerramiento",
+    "W/m²·K"
+   ],
+   [
+    "A",
+    "superfície",
+    "superficie",
+    "m²"
+   ],
+   [
+    "ΔT",
+    "temperatura interior − exterior",
+    "temperatura interior − exterior",
+    "K"
+   ],
+   [
+    "Pèrdues",
+    "potència que es perd",
+    "potencia que se pierde",
+    "W",
+    "Pérdidas"
+   ]
+  ]
+ },
+ "tc4": {
+  "es": "P = U · A · ΔTm   (más superficie, más diferencia de temperatura o mejor U → más potencia)",
+  "p": [
+   "Un emissor escalfa més si és més gran, si l’aigua va més calenta o si està fet per transmetre millor.",
+   "Un emisor calienta más si es más grande, si el agua va más caliente o si está hecho para transmitir mejor."
+  ],
+  "v": [
+   [
+    "P",
+    "potència de l’emissor",
+    "potencia del emisor",
+    "W"
+   ],
+   [
+    "U",
+    "coeficient de transmissió",
+    "coeficiente de transmisión",
+    "W/m²·K"
+   ],
+   [
+    "A",
+    "superfície de l’emissor",
+    "superficie del emisor",
+    "m²"
+   ],
+   [
+    "ΔTm",
+    "diferència mitjana entre l’aigua i l’aire",
+    "diferencia media entre el agua y el aire",
+    "K"
+   ]
+  ]
+ },
+ "el1": {
+  "es": "V = I · R   (voltios = amperios × ohmios)",
+  "p": [
+   "Per un mateix voltatge, com més resistència menys corrent passa. És la llei bàsica de tot circuit.",
+   "Para un mismo voltaje, cuanta más resistencia menos corriente pasa. Es la ley básica de todo circuito."
+  ],
+  "v": [
+   [
+    "V",
+    "tensió",
+    "tensión",
+    "V"
+   ],
+   [
+    "I",
+    "corrent",
+    "corriente",
+    "A"
+   ],
+   [
+    "R",
+    "resistència",
+    "resistencia",
+    "Ω"
+   ]
+  ]
+ },
+ "el2": {
+  "es": "P = V · I   (en motores: P = V · I · cos φ)   ·   E = P · t",
+  "p": [
+   "La potència elèctrica és tensió per corrent. En motors una part no fa feina útil, i per això s’hi multiplica el cos φ.",
+   "La potencia eléctrica es tensión por corriente. En motores una parte no hace trabajo útil, y por eso se multiplica por el cos φ."
+  ],
+  "v": [
+   [
+    "P",
+    "potència",
+    "potencia",
+    "W"
+   ],
+   [
+    "V",
+    "tensió",
+    "tensión",
+    "V"
+   ],
+   [
+    "I",
+    "corrent",
+    "corriente",
+    "A"
+   ],
+   [
+    "cos φ",
+    "factor de potència (0,8–0,9 en motors)",
+    "factor de potencia (0,8–0,9 en motores)",
+    "—"
+   ],
+   [
+    "E",
+    "energia",
+    "energía",
+    "Wh"
+   ],
+   [
+    "t",
+    "temps",
+    "tiempo",
+    "h"
+   ]
+  ]
+ },
+ "el3": {
+  "es": "Monofásico: 230 V (fase–neutro)  ·  Trifásico: 400 V entre fases  ·  P trifásica = √3 · V · I · cos φ",
+  "p": [
+   "En trifàsic les tres fases es reparteixen la feina; per això la fórmula porta l’arrel de tres.",
+   "En trifásico las tres fases se reparten el trabajo; por eso la fórmula lleva la raíz de tres."
+  ],
+  "v": [
+   [
+    "P",
+    "potència trifàsica",
+    "potencia trifásica",
+    "W"
+   ],
+   [
+    "√3",
+    "≈ 1,732, pel desfasament entre fases",
+    "≈ 1,732, por el desfase entre fases",
+    ""
+   ],
+   [
+    "V",
+    "tensió entre fases (400 V)",
+    "tensión entre fases (400 V)",
+    "V"
+   ],
+   [
+    "I",
+    "corrent de línia",
+    "corriente de línea",
+    "A"
+   ],
+   [
+    "cos φ",
+    "factor de potència (0,8–0,9 en motors)",
+    "factor de potencia (0,8–0,9 en motores)",
+    "—"
+   ]
+  ]
+ },
+ "el7": {
+  "es": "Velocidad del motor ∝ frecuencia   ·   leyes de afinidad: P ∝ n³",
+  "p": [
+   "El variador baixa els hertzs i el motor gira més a poc a poc. Baixar una mica la velocitat estalvia molta energia.",
+   "El variador baja los hercios y el motor gira más despacio. Bajar un poco la velocidad ahorra mucha energía."
+  ],
+  "v": [
+   [
+    "freqüència",
+    "la que dona el variador",
+    "la que da el variador",
+    "Hz",
+    "frecuencia"
+   ],
+   [
+    "n",
+    "velocitat de gir",
+    "velocidad de giro",
+    "rpm"
+   ],
+   [
+    "P",
+    "potència absorbida",
+    "potencia absorbida",
+    "kW"
+   ],
+   [
+    "∝",
+    "és proporcional a",
+    "es proporcional a",
+    ""
+   ]
+  ]
+ },
+ "bo1": {
+  "es": "Serie: mismo caudal, alturas que se suman  ·  Paralelo: misma altura, caudales que se suman",
+  "p": [
+   "Dues bombes una darrere l’altra empenyen més fort; una al costat de l’altra mouen més aigua.",
+   "Dos bombas una detrás de otra empujan más fuerte; una al lado de la otra mueven más agua."
+  ],
+  "v": [
+   [
+    "cabal",
+    "aigua que mou la bomba",
+    "agua que mueve la bomba",
+    "m³/h",
+    "caudal"
+   ],
+   [
+    "alçada",
+    "pressió que dona la bomba",
+    "presión que da la bomba",
+    "mca",
+    "altura"
+   ]
+  ]
+ },
+ "se1": {
+  "es": "Pt100: 100 Ω a 0 °C · Pt1000: 1.000 Ω a 0 °C · ≈ +0,39 %/°C",
+  "p": [
+   "La resistència de la sonda puja amb la temperatura; el controlador la mesura i la converteix en graus.",
+   "La resistencia de la sonda sube con la temperatura; el controlador la mide y la convierte en grados."
+  ],
+  "v": [
+   [
+    "Pt100, Pt1000",
+    "sonda de platí i la seva resistència a 0 °C",
+    "sonda de platino y su resistencia a 0 °C",
+    "Ω"
+   ],
+   [
+    "%/°C",
+    "variació de la resistència per grau",
+    "variación de la resistencia por grado",
+    ""
+   ]
+  ]
+ },
+ "pr1": {
+  "es": "Combustible + oxígeno → calor + CO₂ + vapor de agua",
+  "p": [
+   "Cremar és ajuntar el combustible amb l’oxigen de l’aire: en surt calor, diòxid de carboni i aigua en forma de vapor.",
+   "Quemar es juntar el combustible con el oxígeno del aire: sale calor, dióxido de carbono y agua en forma de vapor."
+  ],
+  "v": [
+   [
+    "CO₂",
+    "diòxid de carboni",
+    "dióxido de carbono",
+    ""
+   ],
+   [
+    "oxigen",
+    "de l’aire de combustió",
+    "del aire de combustión",
+    "",
+    "oxígeno"
+   ]
+  ]
+ },
+ "pr3": {
+  "es": "Compresor → condensador (cede calor) → expansión → evaporador (toma calor) → compresor",
+  "p": [
+   "El refrigerant agafa calor d’un lloc quan s’evapora i la deixa en un altre quan es condensa. El compressor el fa circular.",
+   "El refrigerante coge calor de un sitio cuando se evapora y lo deja en otro cuando se condensa. El compresor lo hace circular."
+  ],
+  "v": [
+   [
+    "condensador",
+    "el refrigerant es condensa i cedeix calor",
+    "el refrigerante se condensa y cede calor",
+    ""
+   ],
+   [
+    "expansió",
+    "vàlvula que baixa la pressió del refrigerant",
+    "válvula que baja la presión del refrigerante",
+    "",
+    "expansión"
+   ],
+   [
+    "evaporador",
+    "el refrigerant s’evapora i absorbeix calor",
+    "el refrigerante se evapora y absorbe calor",
+    ""
+   ]
+  ]
+ },
+ "pr4": {
+  "es": "Agua fría típica 7/12 °C   ·   EER = frío útil / electricidad",
+  "p": [
+   "L’aigua freda surt a 7 °C i torna a 12 °C. L’EER diu quants kWh de fred dona la màquina per cada kWh elèctric.",
+   "El agua fría sale a 7 °C y vuelve a 12 °C. El EER dice cuántos kWh de frío da la máquina por cada kWh eléctrico."
+  ],
+  "v": [
+   [
+    "7/12 °C",
+    "impulsió / retorn de l’aigua freda",
+    "impulsión / retorno del agua fría",
+    "°C"
+   ],
+   [
+    "EER",
+    "eficiència en fred",
+    "eficiencia en frío",
+    "—"
+   ],
+   [
+    "fred útil",
+    "calor extreta de l’aigua",
+    "calor extraído del agua",
+    "kWh",
+    "frío útil"
+   ],
+   [
+    "electricitat",
+    "consum del compressor i auxiliars",
+    "consumo del compresor y auxiliares",
+    "kWh",
+    "electricidad"
+   ]
+  ]
+ },
+ "ac1": {
+  "es": "Referencia vivienda (CTE HE4): ≈ 28 l/persona·día a 60 °C",
+  "p": [
+   "Per dimensionar l’ACS d’un habitatge es compta que cada persona gasta uns 28 litres al dia d’aigua a 60 °C.",
+   "Para dimensionar el ACS de una vivienda se cuenta que cada persona gasta unos 28 litros al día de agua a 60 °C."
+  ],
+  "v": [
+   [
+    "CTE HE4",
+    "exigència del Codi Tècnic sobre ACS",
+    "exigencia del Código Técnico sobre ACS",
+    ""
+   ],
+   [
+    "l/persona·dia",
+    "litres d’ACS per persona i dia",
+    "litros de ACS por persona y día",
+    "",
+    "l/persona·día"
+   ]
+  ]
+ },
+ "xc2": {
+  "es": "Potencia de la red = 1,163 · Q · ΔT  →  más ΔT, más potencia con el mismo tubo",
+  "p": [
+   "Si la xarxa treballa amb més diferència entre anada i tornada, porta més calor amb el mateix tub i menys bombeig.",
+   "Si la red trabaja con más diferencia entre ida y vuelta, lleva más calor con el mismo tubo y menos bombeo."
+  ],
+  "v": [
+   [
+    "Potència",
+    "potència tèrmica de la xarxa",
+    "potencia térmica de la red",
+    "kW",
+    "Potencia"
+   ],
+   [
+    "Q",
+    "cabal",
+    "caudal",
+    "m³/h"
+   ],
+   [
+    "ΔT",
+    "impulsió − retorn",
+    "impulsión − retorno",
+    "K"
+   ],
+   [
+    "1,163",
+    "constant de l’aigua: energia per escalfar 1 m³ 1 K",
+    "constante del agua: energía para calentar 1 m³ 1 K",
+    "kWh/m³·K"
+   ]
+  ]
+ },
+ "ai1": {
+  "es": "Entalpía (kJ/kg) = calor sensible + calor latente del aire húmedo",
+  "p": [
+   "L’entalpia és tota l’energia que porta l’aire: la de la temperatura i la de l’aigua que porta en forma de vapor.",
+   "La entalpía es toda la energía que lleva el aire: la de la temperatura y la del agua que lleva en forma de vapor."
+  ],
+  "v": [
+   [
+    "Entalpia",
+    "energia de l’aire humit per kg d’aire sec",
+    "energía del aire húmedo por kg de aire seco",
+    "kJ/kg",
+    "Entalpía"
+   ],
+   [
+    "calor sensible",
+    "la que canvia la temperatura",
+    "el que cambia la temperatura",
+    ""
+   ],
+   [
+    "calor latent",
+    "la del vapor d’aigua que porta l’aire",
+    "el del vapor de agua que lleva el aire",
+    "",
+    "calor latente"
+   ]
+  ]
+ },
+ "ai3": {
+  "es": "Pérdida por ventilación ≈ 0,34 · V (m³/h) · ΔT (W)",
+  "p": [
+   "L’aire que renoves s’emporta calor: com més aire i més fred fa a fora, més es perd.",
+   "El aire que renuevas se lleva calor: cuanto más aire y más frío hace fuera, más se pierde."
+  ],
+  "v": [
+   [
+    "V",
+    "cabal d’aire de ventilació",
+    "caudal de aire de ventilación",
+    "m³/h"
+   ],
+   [
+    "ΔT",
+    "temperatura interior − exterior",
+    "temperatura interior − exterior",
+    "K"
+   ],
+   [
+    "0,34",
+    "densitat × calor específica de l’aire / 3.600",
+    "densidad × calor específico del aire / 3.600",
+    "Wh/m³·K"
+   ],
+   [
+    "Pèrdua",
+    "potència perduda",
+    "potencia perdida",
+    "W",
+    "Pérdida"
+   ]
+  ]
+ },
+ "ai4": {
+  "es": "Eficiencia = calor recuperado / calor que se perdería",
+  "p": [
+   "Quina part de la calor de l’aire que surt es passa a l’aire que entra. Un 80 % vol dir que només en perds una cinquena part.",
+   "Qué parte del calor del aire que sale se pasa al aire que entra. Un 80 % quiere decir que solo pierdes una quinta parte."
+  ],
+  "v": [
+   [
+    "Eficiència",
+    "part de la calor que es recupera",
+    "parte del calor que se recupera",
+    "% o —",
+    "Eficiencia"
+   ],
+   [
+    "calor recuperada",
+    "la que passa de l’aire extret al d’entrada",
+    "el que pasa del aire extraído al de entrada",
+    "W",
+    "calor recuperado"
+   ],
+   [
+    "calor que es perdria",
+    "la de l’aire extret sense recuperador",
+    "el del aire extraído sin recuperador",
+    "W",
+    "calor que se perdería"
+   ]
+  ]
+ },
+ "em1": {
+  "es": "P = P₅₀ · (ΔT / 50)^1,3   ·   ΔT = temperatura media del agua − temperatura ambiente",
+  "p": [
+   "El catàleg dona la potència amb aigua molt calenta. Amb aigua més tèbia el radiador dona menys, i baixa més de pressa que la temperatura.",
+   "El catálogo da la potencia con agua muy caliente. Con agua más tibia el radiador da menos, y baja más deprisa que la temperatura."
+  ],
+  "v": [
+   [
+    "P",
+    "potència real de l’emissor",
+    "potencia real del emisor",
+    "W"
+   ],
+   [
+    "P₅₀",
+    "potència de catàleg a ΔT 50 K",
+    "potencia de catálogo a ΔT 50 K",
+    "W"
+   ],
+   [
+    "ΔT",
+    "temperatura mitjana de l’aigua − ambient",
+    "temperatura media del agua − ambiente",
+    "K"
+   ],
+   [
+    "1,3",
+    "exponent de l’emissor (catàleg)",
+    "exponente del emisor (catálogo)",
+    "—"
+   ]
+  ]
+ },
+ "co1": {
+  "es": "Sensor → controlador (compara con la consigna) → actuador → proceso → sensor",
+  "p": [
+   "El sensor mesura, el controlador compara amb el que vols i mou l’actuador; el canvi el torna a mesurar el sensor. És un cercle tancat.",
+   "El sensor mide, el controlador compara con lo que quieres y mueve el actuador; el cambio lo vuelve a medir el sensor. Es un círculo cerrado."
+  ],
+  "v": [
+   [
+    "Sensor",
+    "mesura la variable (temperatura, pressió…)",
+    "mide la variable (temperatura, presión…)",
+    ""
+   ],
+   [
+    "consigna",
+    "valor que es vol mantenir",
+    "valor que se quiere mantener",
+    ""
+   ],
+   [
+    "controlador",
+    "calcula l’ordre segons la diferència",
+    "calcula la orden según la diferencia",
+    ""
+   ],
+   [
+    "actuador",
+    "mou la vàlvula, la bomba o la comporta",
+    "mueve la válvula, la bomba o la compuerta",
+    ""
+   ]
+  ]
+ },
+ "co4": {
+  "es": "Nivel de campo → nivel de automatización → nivel de gestión",
+  "p": [
+   "Un sistema de control té tres pisos: els aparells que toquen la instal·lació, els controladors que decideixen i la pantalla on es supervisa.",
+   "Un sistema de control tiene tres pisos: los aparatos que tocan la instalación, los controladores que deciden y la pantalla donde se supervisa."
+  ],
+  "v": [
+   [
+    "camp",
+    "sensors i actuadors",
+    "sensores y actuadores",
+    "",
+    "campo"
+   ],
+   [
+    "automatització",
+    "controladors i PLC",
+    "controladores y PLC",
+    "",
+    "automatización"
+   ],
+   [
+    "gestió",
+    "SCADA o BMS: supervisió i històrics",
+    "SCADA o BMS: supervisión e históricos",
+    "",
+    "gestión"
+   ]
+  ]
+ },
+ "of1": {
+  "es": "Rojo = impulsión · Azul = retorno · Verde = agua fría sanitaria · Discontinuo = señales y recirculaciones",
+  "p": [
+   "És el codi de colors dels esquemes: et diu d’un cop d’ull què porta cada tub.",
+   "Es el código de colores de los esquemas: te dice de un vistazo qué lleva cada tubo."
+  ],
+  "v": [
+   [
+    "impulsió",
+    "aigua que va del generador als emissors",
+    "agua que va del generador a los emisores",
+    "",
+    "impulsión"
+   ],
+   [
+    "retorn",
+    "aigua que torna al generador",
+    "agua que vuelve al generador",
+    "",
+    "retorno"
+   ],
+   [
+    "recirculació",
+    "circuit que manté l’ACS calenta fins als punts",
+    "circuito que mantiene el ACS caliente hasta los puntos",
+    "",
+    "recirculación"
+   ]
+  ]
+ }
 }
