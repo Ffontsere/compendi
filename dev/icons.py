@@ -1,20 +1,24 @@
-"""Genera les icones de l'app (sense logo d'empresa): monograma MT."""
-from PIL import Image, ImageDraw, ImageFont
-F = '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+"""Genera les icones PNG de l'app a partir dels SVG d'icons/ (logo ex-libris).
+Els SVG surten de dev/logo/gen4.py (proposta «exlibris»; cal Source Serif 4 i fontTools).
+Ús: python3 dev/icons.py  (fa servir Playwright i $CHROME si hi és)."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, launch_args
+from playwright.sync_api import sync_playwright
 
-def icon(size, pad=0.0, path=None):
-    im = Image.new('RGB', (size, size), '#0f3830')
-    d = ImageDraw.Draw(im)
-    s = size * (1 - 2 * pad)
-    o = size * pad
-    # línia d'accent (com la capçalera)
-    d.rectangle([o + s * .18, o + s * .70, o + s * .82, o + s * .74], fill='#2a8a78')
-    f = ImageFont.truetype(F, int(s * .52))
-    d.text((size / 2, o + s * .44), '§', font=f, fill='#ffffff', anchor='mm')
-    im.save(path)
-
-icon(192, 0, 'icons/icon-192.png')
-icon(512, 0, 'icons/icon-512.png')
-icon(512, .12, 'icons/icon-maskable-512.png')
-icon(180, 0, 'icons/apple-touch-icon.png')
+JOBS = [('logo.svg', 192, 'icon-192.png'), ('logo.svg', 512, 'icon-512.png'),
+        ('logo-maskable.svg', 512, 'icon-maskable-512.png'), ('logo.svg', 180, 'apple-touch-icon.png'),
+        ('favicon.svg', 32, 'favicon-32.png'), ('favicon.svg', 16, 'favicon-16.png')]
+with sync_playwright() as p:
+    b = p.chromium.launch(**launch_args())
+    for src, size, out in JOBS:
+        pg = b.new_page(viewport={'width': size, 'height': size})
+        svg = open(os.path.join(ROOT, 'icons', src)).read()
+        pg.set_content(f'<html><body style="margin:0"><img src="data:image/svg+xml;base64,'
+                       + __import__('base64').b64encode(svg.encode()).decode()
+                       + f'" width="{size}" height="{size}" style="display:block"></body></html>')
+        pg.wait_for_timeout(100)
+        pg.screenshot(path=os.path.join(ROOT, 'icons', out), omit_background=True)
+        pg.close()
+    b.close()
 print('ok')

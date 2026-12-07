@@ -283,7 +283,7 @@ mark{background:#fff1b8;color:inherit;border-radius:2px;padding:0 1px}
 .letters{top:54px}
 #gl .sec-t{margin:14px 0 0;padding:4px 13px;background:var(--bg-col);border:1px solid var(--border);border-bottom:0}
 
-/* Marca sense logo */
+/* Marca: ex-libris (icons/mark.svg, inclosa a app.js com MARK) */
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,.15);padding-right:14px;white-space:nowrap}
 .brand .mk{width:34px;height:28px;border-radius:4px;background:var(--lkn-teal);display:grid;place-items:center;font:500 12px "IBM Plex Mono",monospace;letter-spacing:-.02em}
 .brand .bt{font-weight:700;font-size:14.5px}
@@ -336,7 +336,7 @@ h1{font-weight:600;letter-spacing:-.005em}
 .fx i{font-style:italic}
 .fcard .fx{font-size:18px}
 /* marca */
-.brand .mk{font-family:var(--serif);font-size:20px;font-weight:600;width:30px;height:30px;letter-spacing:0;line-height:1}
+.brand .mk{width:32px;height:32px;background:none;border-radius:0;display:block;flex:none}.brand .mk svg{display:block;width:100%;height:100%}.brand .bt{font-family:var(--serif);font-weight:600;font-size:16.5px;font-kerning:none}
 /* sense kerning: Source Serif enganxa massa el punt volat de «l·l» */
 .lesson,.fx,.fcard,.box,.msg{font-kerning:none}
 /* càlculs de la consulta: sense desbordar al mòbil */
