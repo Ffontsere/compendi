@@ -88,8 +88,8 @@
       b += box(x - 18, 94, 36, 20, 'SST', '', { f: C.pale, fs: 9.5 });
       b += P('M' + (x - 10) + ',150 L' + (x - 10) + ',114', C.imp, 3.5, false) + P('M' + (x + 10) + ',114 L' + (x + 10) + ',180', C.ret, 3.5, false);
     });
-    b += t(100, 142, T('impulsió · 70 °C', 'impulsión · 70 °C'), { s: 10.5, c: C.imp, a: 'start' }) + t(100, 198, T('retorn · 40 °C', 'retorno · 40 °C'), { s: 10.5, c: C.ret, a: 'start' });
-    b += lead(298, 104, 446, 222, T('subestació a cada edifici (SST)', 'subestación en cada edificio (SST)'), { s: 10.5, a: 'end' });
+    b += t(100, 202, T('impulsió 70 °C', 'impulsión 70 °C'), { s: 10.5, c: C.imp, a: 'start' }) + t(100, 216, T('retorn 40 °C', 'retorno 40 °C'), { s: 10.5, c: C.ret, a: 'start' });
+    b += lead(152, 104, 122, 80, '', {}) + t(14, 70, T('subestació a cada', 'subestación en cada'), { s: 10.5, a: 'start' }) + t(14, 84, T('edifici (SST)', 'edificio (SST)'), { s: 10.5, a: 'start' });
     return { svg: svg(460, 232, b), cap: T('Xarxa de calor: una central, una canonada d’anada i tornada i una subestació a cada edifici.', 'Red de calor: una central, una tubería de ida y vuelta y una subestación en cada edificio.') };
   };
 
@@ -136,7 +136,7 @@
     var x0 = 50, y0 = 230, w = 370, hh = 190, b = h.axes(x0, y0, w, hh, T('temperatura (°C)', 'temperatura (°C)'), T('humitat absoluta (g/kg)', 'humedad absoluta (g/kg)'), { n: 4 });
     function ws(T_) { var p = 6.112 * Math.exp(17.62 * T_ / (243.12 + T_)); return 622 * p / (1013.25 - p); }
     function X(v) { return x0 + v / 40 * w; } function Y(g) { return y0 - g / 30 * hh; }
-    b += h.plot(function (v) { return ws(v); }, x0, y0, w, hh, 0, 31.5, 30, C.ret, { w: 2.4 });
+    b += h.plot(function (v) { return ws(v); }, x0, y0, w, hh, 0, 31.5, 30, C.ret, { w: 2.4, xb: 40 });
     b += h.plot(function (v) { return ws(v) * .5; }, x0, y0, w, hh, 0, 40, 30, C.mut, { w: 1.4, dash: '5 4' });
     var g = ws(25) * 0.5, td = 13.9;
     b += A(X(25) - 6, Y(g), X(td) + 6, Y(g), 'imp', 1.6) + circ(X(25), Y(g), 4.5, { f: C.y, s: C.ink }) + circ(X(td), Y(g), 4, { f: C.imp, s: C.imp });
@@ -214,7 +214,7 @@
     b += '<path d="M168,220 Q80,210 60,152" fill="none" stroke="' + C.teal + '" stroke-width="2" marker-end="url(#ar-teal)"/>';
     b += '<path d="M60,108 Q80,60 168,48" fill="none" stroke="' + C.teal + '" stroke-width="2" marker-end="url(#ar-teal)"/>';
     b += A(230, 0, 230, 18, 'imp', 2) + t(260, 12, T('consigna', 'consigna'), { s: 12, c: C.imp, w: 700, a: 'start' });
-    b += t(370, 70, T('ordre', 'orden'), { s: 11, c: C.mut }) + t(110, 70, T('mesura', 'medida'), { s: 11, c: C.mut }) + t(370, 200, T('acció', 'acción'), { s: 11, c: C.mut });
+    b += t(352, 42, T('ordre', 'orden'), { s: 11, c: C.mut, a: 'start' }) + t(108, 42, T('mesura', 'medida'), { s: 11, c: C.mut, a: 'end' }) + t(356, 236, T('acció', 'acción'), { s: 11, c: C.mut, a: 'start' });
     return { svg: svg(460, 250, b), cap: T('El llaç es tanca: el sensor mesura el resultat de l’acció.', 'El lazo se cierra: el sensor mide el resultado de la acción.') };
   };
 
@@ -228,7 +228,7 @@
     b += t(x0 + 300, y0 - 0.5 * hh + 16, T('només P: queda curt', 'solo P: se queda corto'), { s: 12, c: C.mut, w: 700 });
     b += t(x0 + 120, y0 - 0.45 * hh + 34, T('PI ben ajustat', 'PI bien ajustado'), { s: 12, c: C.teal, w: 700 });
     b += t(x0 + 110, 34, T('massa guany: oscil·la', 'demasiada ganancia: oscila'), { s: 12, c: C.imp, w: 700 });
-    return { svg: svg(460, 250, b), cap: T('Tres maneres de respondre a un canvi de consigna.', 'Tres maneras de responder a un cambio de consigna.') };
+    return { svg: svg(460, 264, b), cap: T('Tres maneres de respondre a un canvi de consigna.', 'Tres maneras de responder a un cambio de consigna.') };
   };
 
   F.corbacal = function () {

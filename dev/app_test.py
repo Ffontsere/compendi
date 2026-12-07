@@ -1,9 +1,12 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 import asyncio,sys,json
 from playwright.async_api import async_playwright
-BASE='file:///home/claude/out/Compendi-Enginyeria-Termica.html'
+BASE=_BASE
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+        b=await p.chromium.launch(**launch_args())
         errs=[]
         async def page(w,h,mob):
             c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=1,is_mobile=mob,has_touch=mob)
@@ -42,7 +45,7 @@ async def main():
         await m.goto(BASE+'#l/h1/sim'); await m.wait_for_timeout(400)
         print('sim top', await m.evaluate("document.querySelector('#sim').getBoundingClientRect().top|0"))
         # consulta amb resposta de mostra
-        sample=open('dev/sample_case.json').read()
+        sample=open(SAMPLE).read()
         await m.evaluate("s=>localStorage.setItem('lkn-manual-cases', JSON.stringify([{ts:Date.now(),mail:'Bon dia',r:JSON.parse(s)}]))", sample)
         await m.goto(BASE+'#consulta'); await m.wait_for_timeout(400)
         await m.click('[data-case]'); await m.wait_for_selector('#rbody', timeout=20000); await m.screenshot(path='/tmp/consulta.png', full_page=True)

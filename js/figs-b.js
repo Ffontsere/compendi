@@ -11,8 +11,8 @@
     var b = Hd(120, 16, T('Circuit tancat', 'Circuito cerrado')) + Hd(350, 16, T('Circuit obert (ACS)', 'Circuito abierto (ACS)'));
     b += P('M66,46 L66,36 L200,36 L200,72', C.imp, 6) + P('M200,102 L200,160 L66,160 L66,124', C.ret, 6);
     b += h.boiler(40, 46, 52, 78) + t(36, 140, T('caldera', 'caldera'), { s: 10.5, c: C.mut, a: 'end' }) + rad(180, 72) + h.pump(140, 160, 11, 180) + L(100, 160, 100, 182, C.ink, 1.2) + vessel(100, 198);
-    b += t(100, 230, T('vas', 'vaso'), { s: 10.5, c: C.mut }) + t(140, 184, T('bomba', 'bomba'), { s: 10.5, c: C.mut }) + t(226, 92, T('emissor', 'emisor'), { s: 10.5, c: C.mut, a: 'start' });
-    b += t(136, 100, T('sempre la mateixa aigua', 'siempre la misma agua'), { s: 10.5, c: C.mut });
+    b += t(100, 230, T('vas', 'vaso'), { s: 10.5, c: C.mut }) + t(140, 184, T('bomba', 'bomba'), { s: 10.5, c: C.mut }) + t(208, 118, T('emissor', 'emisor'), { s: 10.5, c: C.mut, a: 'start' });
+    b += t(136, 94, T('sempre la', 'siempre la'), { s: 10.5, c: C.mut }) + t(136, 107, T('mateixa aigua', 'misma agua'), { s: 10.5, c: C.mut });
     b += L(262, 28, 262, 236, C.ln, 1, { dash: '4 4' });
     b += P('M280,200 L313,200 L313,150', C.afs, 6) + box(290, 80, 46, 70, 'ACS', T('dipòsit', 'depósito'));
     b += P('M313,80 L313,52 L420,52 L420,86', C.acs, 6) + '<path d="M412,86 L428,86 L425,96 L415,96 z" fill="#fff" stroke="' + C.ink + '" stroke-width="1.2"/>';
@@ -98,10 +98,10 @@
     b += circ(cx, cy, 60, { f: '#f4f6f7', s: C.mut, w: 1 });
     for (var i = 0; i < 6; i++) b += '<path d="M' + (cx + 16) + ',' + cy + ' Q' + (cx + 40) + ',' + (cy - 10) + ' ' + (cx + 56) + ',' + (cy - 26) + '" transform="rotate(' + (i * 60) + ' ' + cx + ' ' + cy + ')" fill="none" stroke="' + C.dk + '" stroke-width="3.2" stroke-linecap="round"/>';
     b += circ(cx, cy, 14, { f: '#fff', s: C.ink, w: 1.6 }) + '<path d="M' + (cx - 30) + ',' + (cy + 30) + ' A42,42 0 0,1 ' + (cx - 30) + ',' + (cy - 30) + '" fill="none" stroke="' + C.mut + '" stroke-width="1" marker-end="url(#ar-mut)"/>';
-    b += A(cx + 120, cy - 83, cx + 190, cy - 83, 'imp', 2.2) + t(cx + 190, cy - 98, T('sortida a pressió', 'salida a presión'), { s: 11, c: C.imp, a: 'end' });
+    b += A(cx + 120, cy - 83, cx + 190, cy - 83, 'imp', 2.2) + t(cx + 190, cy - 104, T('sortida a pressió', 'salida a presión'), { s: 11, c: C.imp, a: 'end' });
     b += lead(cx + 44, cy + 12, 340, 170, T('rodet', 'rodete'), { s: 11, w: 700 }) + t(340, 186, T('llança l’aigua enfora', 'lanza el agua hacia fuera'), { s: 10.5, c: C.mut, a: 'start' });
     b += lead(cx - 88, cy + 30, 60, 196, T('voluta', 'voluta'), { s: 11, w: 700, a: 'end' }) + t(10, 214, T('converteix velocitat en pressió', 'convierte velocidad en presión'), { s: 10.5, c: C.mut, a: 'start' });
-    b += lead(cx - 6, cy + 6, 300, 232, T('entrada pel centre (aspiració)', 'entrada por el centro (aspiración)'), { s: 11, c: C.ret });
+    b += lead(cx - 6, cy + 6, 250, 232, T('entrada pel centre (aspiració)', 'entrada por el centro (aspiración)'), { s: 11, c: C.ret });
     return { svg: svg(460, 240, b), cap: T('Secció d’una bomba centrífuga: el rodet dona velocitat i la voluta la transforma en pressió.', 'Sección de una bomba centrífuga: el rodete da velocidad y la voluta la transforma en presión.') };
   };
 
@@ -110,8 +110,8 @@
     var x0 = 50, y0 = 245, w = 380, hh = 205, qm = 12, hm = 12, b = qh(x0, y0, w, hh);
     function X(q) { return x0 + q / qm * w; } function Y(H) { return y0 - H / hm * hh; }
     b += h.plot(function (q) { return 10 - 0.06 * q * q; }, x0, y0, w, hh, 0, qm, hm, C.dk, { w: 2.6 });
-    b += h.plot(function (q) { return 0.1 * q * q; }, x0, y0, w, hh, 0, 10.9, hm, C.imp);
-    b += h.plot(function (q) { return 0.25 * q * q; }, x0, y0, w, hh, 0, 6.9, hm, C.imp, { dash: '6 5' });
+    b += h.plot(function (q) { return 0.1 * q * q; }, x0, y0, w, hh, 0, 10.9, hm, C.imp, { xb: qm });
+    b += h.plot(function (q) { return 0.25 * q * q; }, x0, y0, w, hh, 0, 6.9, hm, C.imp, { dash: '6 5', xb: qm });
     b += circ(X(7.9), Y(6.25), 5, { f: C.y, s: C.ink }) + circ(X(5.68), Y(8.06), 4, { f: '#fff', s: C.ink });
     b += lead(X(7.9), Y(6.25), X(6.4), Y(3), T('punt de treball', 'punto de trabajo'), { w: 700, a: 'end' });
     b += lead(X(5.68), Y(8.06), X(3.2), Y(10.6), T('vàlvules més tancades', 'válvulas más cerradas'), { c: C.imp, a: 'end' });
@@ -124,9 +124,12 @@
   F.modes = function () {
     var x0 = 50, y0 = 245, w = 380, hh = 205, hm = 12, b = qh(x0, y0, w, hh);
     b += h.plot(function (q) { return 10 - 0.06 * q * q; }, x0, y0, w, hh, 0, 12, hm, C.mut, { dash: '5 5', w: 1.4 });
-    b += h.plot(function () { return 6; }, x0, y0, w, hh, 0, 9.4, hm, C.teal, { w: 2.6 });
-    b += h.plot(function (q) { return 3 + 3 * q / 9.4; }, x0, y0, w, hh, 0, 9.4, hm, C.imp, { w: 2.6 });
+    // les dues regulacions acaben al punt de disseny (8,16 m³/h; 6 mca), sobre la corba màxima
+    b += h.plot(function () { return 6; }, x0, y0, w, hh, 0, 8.16, hm, C.teal, { w: 2.6, xb: 12 });
+    b += h.plot(function (q) { return 3 + 3 * q / 8.16; }, x0, y0, w, hh, 0, 8.16, hm, C.imp, { w: 2.6, xb: 12 });
     b += t(x0 + 10, y0 - 10 / hm * hh - 8, T('corba màxima', 'curva máxima'), { a: 'start', s: 11, c: C.mut });
+    [0, 3, 6, 9, 12].forEach(function (v) { b += mono(x0 + v / 12 * w, y0 + 14, v, { c: C.mut }); });
+    [3, 6, 9, 12].forEach(function (v) { b += mono(x0 - 6, y0 - v / hm * hh + 4, v, { a: 'end', c: C.mut }); });
     b += t(x0 + 20, y0 - 6 / hm * hh - 8, T('Δp constant', 'Δp constante'), { a: 'start', s: 12, w: 700, c: C.teal });
     b += t(x0 + 120, y0 - 3 / hm * hh + 2, T('Δp proporcional (estalvia més)', 'Δp proporcional (ahorra más)'), { a: 'start', s: 12, w: 700, c: C.imp });
     b += A(x0 + w * .75, y0 - 10, x0 + w * .45, y0 - 10, 'mut', 1.2) + t(x0 + w * .77, y0 - 6, T('el cabal baixa', 'el caudal baja'), { s: 10.5, c: C.mut, a: 'start' });
@@ -135,11 +138,13 @@
 
   F.serieparalel = function () {
     var x0 = 50, y0 = 245, w = 380, hh = 205, hm = 22, b = qh(x0, y0, w, hh);
-    b += h.plot(function (q) { return 10 - 0.1 * q * q; }, x0, y0, w, hh, 0, 10, hm, C.dk, { w: 2.4 });
+    b += h.plot(function (q) { return 10 - 0.1 * q * q; }, x0, y0, w, hh, 0, 10, hm, C.dk, { w: 2.4, xb: 20 });
     b += h.plot(function (q) { return 10 - 0.025 * q * q; }, x0, y0, w, hh, 0, 20, hm, C.teal, { w: 2.4 });
-    b += h.plot(function (q) { return 20 - 0.2 * q * q; }, x0, y0, w, hh, 0, 10, hm, C.ref, { w: 2.4 });
-    b += h.plot(function (q) { return 0.12 * q * q; }, x0, y0, w, hh, 0, 13.5, hm, C.imp, { dash: '6 5' });
+    b += h.plot(function (q) { return 20 - 0.2 * q * q; }, x0, y0, w, hh, 0, 10, hm, C.ref, { w: 2.4, xb: 20 });
+    b += h.plot(function (q) { return 0.12 * q * q; }, x0, y0, w, hh, 0, 13.5, hm, C.imp, { dash: '6 5', xb: 20 });
     b += t(x0 + 10, y0 - 7.5 / hm * hh, T('1 bomba', '1 bomba'), { s: 11, w: 700, c: C.dk, a: 'start' });
+    [0, 5, 10, 15, 20].forEach(function (v) { b += mono(x0 + v / 20 * w, y0 + 14, v, { c: C.mut }); });
+    [5, 10, 15, 20].forEach(function (v) { b += mono(x0 - 6, y0 - v / hm * hh + 4, v, { a: 'end', c: C.mut }); });
     b += t(x0 + 14.5 / 20 * w, y0 - 7.5 / hm * hh, T('2 en paral·lel', '2 en paralelo'), { s: 11, w: 700, c: C.teal });
     b += t(x0 + 150, y0 - 19 / hm * hh, T('2 en sèrie', '2 en serie'), { s: 11, w: 700, c: C.ref });
     b += t(x0 + 300, y0 - 20 / hm * hh, T('instal·lació', 'instalación'), { s: 11, w: 700, c: C.imp });

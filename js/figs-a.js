@@ -27,7 +27,7 @@
     [4, 8, 12, 16].forEach(function (v) { b += mono(x0 - 6, Y(v) + 4, v, { a: 'end', c: C.mut }); });
     b += lead(X(7.5), Y(14), X(10.5), Y(15.4), T('potència = ritme en cada moment (kW)', 'potencia = ritmo en cada momento (kW)'), { s: 11 });
     b += t(X(12.5), Y(4.5), T('energia = àrea', 'energía = área'), { s: 12, w: 700, c: C.dk }) + mono(X(12.5), Y(4.5) + 16, '≈ 190 kWh/' + T('dia', 'día'), { c: C.dk });
-    return { svg: svg(460, 228, b), cap: T('La potència és el ritme; l’energia és tot el que s’ha consumit (kWh = kW × hores).', 'La potencia es el ritmo; la energía es todo lo consumido (kWh = kW × horas).') };
+    return { svg: svg(460, 238, b), cap: T('La potència és el ritme; l’energia és tot el que s’ha consumit (kWh = kW × hores).', 'La potencia es el ritmo; la energía es todo lo consumido (kWh = kW × horas).') };
   };
 
   F.pressio = function () {
@@ -155,7 +155,7 @@
     var steps = [[160, 2.85], [190, 2.3], [240, 2.25], [275, 1.95], [320, 1.9], [360, 1.7], [440, 1.62]];
     steps.forEach(function (s) { d += ' L' + s[0] + ',' + (y0 - s[1] * sc); });
     b += '<path d="' + d + '" fill="none" stroke="' + C.imp + '" stroke-width="2.2"/>';
-    b += lead(110, y0 - 2.95 * sc, 130, y0 - 2.2 * sc, T('tub: pèrdua contínua', 'tubo: pérdida continua'), { s: 10.5 }) + lead(190, y0 - 2.55 * sc, 230, y0 - 3.3 * sc, T('equips: pèrdues localitzades', 'equipos: pérdidas localizadas'), { s: 10.5 });
+    b += lead(110, y0 - 2.95 * sc, 130, y0 - 1.6 * sc, T('tub: pèrdua contínua', 'tubo: pérdida continua'), { s: 10.5 }) + lead(190, y0 - 2.55 * sc, 230, y0 - 3.3 * sc, T('equips: pèrdues localitzades', 'equipos: pérdidas localizadas'), { s: 10.5 });
     return { svg: svg(460, 280, b), cap: T('La pressió baixa al llarg del tub i, sobretot, a cada element.', 'La presión baja a lo largo del tubo y, sobre todo, en cada elemento.') };
   };
 
@@ -245,8 +245,8 @@
     b += h.axes(x1, y0, w, hh, '°C', 'kΩ') + t(x1 + w / 2, 22, 'NTC 10 kΩ', { s: 12, w: 700, c: C.dk });
     b += h.plot(function (T_) { return 10 * Math.exp(3950 * (1 / (T_ + 273.15) - 1 / 298.15)); }, x1, y0, w, hh, 0, 100, 35, C.imp);
     b += mono(x1 + 8, 64, '≈ 33 kΩ · 0°', { a: 'start' }) + mono(x1 + w, y0 - 40, '≈ 0,7 kΩ · 100°', { a: 'end' });
-    b += t(230, 236, T('Pt: puja en línia recta · NTC: baixa en corba', 'Pt: sube en línea recta · NTC: baja en curva'), { s: 11, c: C.mut });
-    return { svg: svg(460, 246, b), cap: T('Com canvia la resistència de cada tipus de sonda amb la temperatura.', 'Cómo cambia la resistencia de cada tipo de sonda con la temperatura.') };
+    b += t(230, 248, T('Pt: puja en línia recta. NTC: baixa en corba.', 'Pt: sube en línea recta. NTC: baja en curva.'), { s: 11, c: C.mut });
+    return { svg: svg(460, 256, b), cap: T('Com canvia la resistència de cada tipus de sonda amb la temperatura.', 'Cómo cambia la resistencia de cada tipo de sonda con la temperatura.') };
   };
 
   F.senyals = function () {

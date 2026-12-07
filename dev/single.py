@@ -1,5 +1,8 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 import base64,re
-r=lambda p:open(p,encoding='utf-8').read()
+r=lambda p:open(os.path.join(ROOT,p),encoding='utf-8').read()
 html=r('index.html')
 logo=""
 css=r('css/app.css')
@@ -10,5 +13,5 @@ app=r("js/app.js")
 data='<script>window.MANUAL_DATA='+r('data/manual.json').replace('</','<\\/')+';</script>\n'
 body=data+js+'<script>'+app+'</script>'
 html=re.sub(r'<script src="js/figs-core.js"></script>.*?<script src="js/app.js"></script>',lambda m:body,html,flags=re.S)
-open('/home/claude/out/Compendi-Enginyeria-Termica.html','w',encoding='utf-8').write(html)
+open(SINGLE,'w',encoding='utf-8').write(html)
 print(len(html))

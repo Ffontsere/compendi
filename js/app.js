@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var API = 'https://lkn-proxy.ffontsere.workers.dev';
-  var MODELS = ['claude-sonnet-5-5', 'claude-haiku-4-5-20251001'];
+  var MODELS = ['claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-haiku-4-5-20251001'];
   var INT = [0, 1, 3, 7, 16, 35];
   var PASS = 0.7, CREDITS = 6, SESSION_Q = 15;
   var LS_KEY = 'lkn-manual-v1';
@@ -120,7 +120,10 @@
     return Object.keys(ST.cards).filter(function (k) { var c = ST.cards[k]; var lid = k.split('.')[0]; return c.due <= today && D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]; })
       .sort(function (a, b) { return ST.cards[a].due - ST.cards[b].due || ST.cards[a].b - ST.cards[b].b; });
   }
-  function grade(key, ok) {
+  // mode: 'exam' no toca el calendari de repàs; 'free' només fa baixar de caixa si falles
+  function grade(key, ok, mode) {
+    var dk0 = dayKey(); ST.days[dk0] = ST.days[dk0] || { q: 0, l: 0, s: 0 };
+    if (mode === 'exam' || (mode === 'free' && (ok || !ST.cards[key]))) { ST.days[dk0].q++; return; }
     var c = ST.cards[key] || { b: 0, due: 0, n: 0, ok: 0 };
     c.n++; if (ok) c.ok++;
     c.b = ok ? Math.min(5, c.b + 1) : 1;
@@ -383,13 +386,13 @@
       var k = keys[i], lid = k.split('.')[0], qi = +k.split('.')[1], l = D.lessons[lid];
       v.innerHTML = head(tx('sessRev')) + quizHtml(lid, qi, 0, esc(L(l).t)) + '<div class="row" id="nx" hidden><a class="btn sec sm" href="#l/' + lid + '">' + tx('revisit') + '</a><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
       bindQuiz(v, function (kk, ok) {
-        grade(kk, ok); save(); if (ok) okN++; else if (wrong.indexOf(kk) < 0 && !free) { wrong.push(kk); keys.push(kk); }
+        grade(kk, ok, free ? 'free' : ''); save(); if (ok) okN++; else if (wrong.indexOf(kk) < 0 && !free) { wrong.push(kk); keys.push(kk); }
         $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; $('#go').focus();
       });
     }
     function end() {
       var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; if (!free) ST.days[dk].s = 1; save();
-      var h = '<div class="card done-box"><div class="big">' + (keys.length ? okN + '/' + keys.length : '✓') + '</div><p>' + esc(keys.length ? tx('sessScore') : tx('sessNone')) + '</p><p class="muted">🔥 ' + streak() + ' ' + tx('streak') + '</p></div>';
+      var h = '<div class="card done-box"><div class="big">' + (keys.length ? okN + '/' + keys.length : '✓') + '</div><p>' + esc(keys.length ? tx('sessScore') : tx('sessNone')) + '</p><p class="muted">' + streak() + ' ' + tx('streak') + '</p></div>';
       if (nx && !free) {
         var l = D.lessons[nx];
         h += '<div class="sec-t">' + tx('sessNew') + '</div><a class="card link" href="#l/' + nx + '"><b>' + esc(L(l).t) + '</b><div class="muted">' + esc(L(l).s) + '</div></a><a class="btn big" href="#l/' + nx + '">' + tx('goLesson') + '</a>';
@@ -410,7 +413,7 @@
       var k = keys[i], lid = k.split('.')[0];
       v.innerHTML = '<div class="crumbs"><a href="#a/' + aid + '">' + esc(L(a).t) + '</a> › <span>' + tx('exam') + '</span></div><div class="sess-top"><b>' + tx('exam') + '</b><div class="bar"><i style="width:' + i / keys.length * 100 + '%"></i></div><span class="mono muted" style="font-size:12px">' + (i + 1) + '/' + keys.length + '</span></div>' +
         quizHtml(lid, +k.split('.')[1], 0, esc(L(D.lessons[lid]).t)) + '<div class="row" id="nx" hidden><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
-      bindQuiz(v, function (kk, r) { grade(kk, r); if (r) ok++; $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; });
+      bindQuiz(v, function (kk, r) { grade(kk, r, 'exam'); if (r) ok++; $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; });
     }
     function end() {
       var p = keys.length ? ok / keys.length : 0, e = ST.exams[aid] || { best: 0 };
@@ -532,15 +535,17 @@
     function send() {
       var t = ci.value.trim(); if (!t || busy) return;
       ci.value = ''; ci.style.height = 'auto'; var sg = $('#sugg', host); if (sg) sg.innerHTML = '';
-      CHAT.push({ role: 'user', text: t }); busy = true; chatBody(el);
-      ask().then(function (r) { CHAT.push({ role: 'assistant', text: r }); }).catch(function (e) { console.warn(e); CHAT.push({ role: 'assistant', text: tx('chatErr') }); CHAT.pop(); CHAT.push({ role: 'assistant', text: tx('chatErr'), err: 1 }); })
+      var um = { role: 'user', text: t }; CHAT.push(um); busy = true; chatBody(el);
+      ask().then(function (r) { CHAT.push({ role: 'assistant', text: r }); }).catch(function (e) { console.warn(e); um.err = 1; CHAT.push({ role: 'assistant', text: tx('chatErr'), err: 1 }); })
         .then(function () { busy = false; chatBody(el); });
     }
     if (!inModal) setTimeout(function () { ci.focus(); }, 50);
     host._send = function (t) { ci.value = t; send(); };
   }
   function ask() {
-    var msgs = CHAT.filter(function (m) { return !m.err; }).slice(-12).map(function (m) { return { role: m.role, content: m.text }; });
+    var msgs = CHAT.filter(function (m) { return !m.err; }).slice(-12);
+    while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    msgs = msgs.map(function (m) { return { role: m.role, content: m.text }; });
     return callAPI(sysPrompt(), msgs, 3000);
   }
   function openChat(ctx, preset) {
@@ -780,7 +785,7 @@
     function keep() { ST.sync.code = $('#s-code').value.trim(); ST.sync.token = $('#s-tok').value.trim(); save(true); }
     $('#s-code').onchange = keep; $('#s-tok').onchange = keep;
     $('#s-sync').onclick = function () { keep(); this.disabled = true; var b = this; sync(true).then(function () { b.disabled = false; vSettings(v); chrome('ajustos'); }); };
-    $('#s-exp').onclick = function () { var b = new Blob([JSON.stringify(payload(), null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'manual-lkn-progres-' + dayKey() + '.json'; a.click(); };
+    $('#s-exp').onclick = function () { var b = new Blob([JSON.stringify(payload(), null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'compendi-progres-' + dayKey() + '.json'; a.click(); };
     $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); var m = merge(ST, j); ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
     $('#s-reset').onclick = function () { if (confirm(tx('resetQ'))) { var keepS = ST.sync, lg = ST.lang; ST = blank(); ST.sync = keepS; ST.lang = lg; save(true); route(); } };
     if (DEFER) { $('#inst').innerHTML = '<button class="btn sm" id="s-inst">' + tx('install') + '</button>'; $('#s-inst').onclick = function () { DEFER.prompt(); DEFER = null; }; }

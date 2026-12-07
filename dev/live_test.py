@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 """Prova real a la web publicada: assistent de lliçó i analitzador de consultes."""
 import asyncio
 from playwright.async_api import async_playwright
@@ -8,7 +11,7 @@ MAIL = ("Bon dia,\n\nEn un bloc de 24 habitatges amb xarxa de calor (70/40 °C) 
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(**launch_args())
         pg = await b.new_page(viewport={'width': 420, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))

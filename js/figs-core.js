@@ -87,12 +87,13 @@
     return s;
   }
   function plot(fn, x0, y0, w, h, a, b, ymax, c, o) {
-    o = o || {}; var d = '', n = 60, i, x, y;
+    // [a, b]: tram on es dibuixa la corba; o.xa / o.xb: rang de l'eix X (per defecte, el mateix tram)
+    o = o || {}; var d = '', n = 60, i, x, y, xa = o.xa == null ? a : o.xa, xb = o.xb == null ? b : o.xb;
     for (i = 0; i <= n; i++) {
       x = a + (b - a) * i / n; y = fn(x);
       if (y == null || isNaN(y)) continue;
       y = Math.max(o.ymin || 0, Math.min(ymax, y));
-      d += (d ? ' L' : 'M') + (x0 + (x - a) / (b - a) * w).toFixed(1) + ',' + (y0 - y / ymax * h).toFixed(1);
+      d += (d ? ' L' : 'M') + (x0 + (x - xa) / (xb - xa) * w).toFixed(1) + ',' + (y0 - y / ymax * h).toFixed(1);
     }
     return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o.w || 2.2) + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + ' stroke-linecap="round"/>';
   }

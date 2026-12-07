@@ -73,6 +73,15 @@ for g in allg:
 if errs:
     print('\n'.join(errs)); sys.exit(1)
 
+# avisos de qualitat de les preguntes (no aturen el build)
+warn = []
+for k, L in lessons.items():
+    if len(L['q']) < 2: warn.append(f'{k}: només {len(L["q"])} pregunta')
+    for i, q in enumerate(L['q']):
+        ln = [len(o) for o in q['ca']['o']]; c = ln[q['a']]; m = max(x for j, x in enumerate(ln) if j != q['a'])
+        if c > 1.5 * m and c - m > 12: warn.append(f'{k} q{i}: la correcta és molt més llarga que les altres ({c} vs {m})')
+if warn: print('AVISOS (' + str(len(warn)) + '):\n  ' + '\n  '.join(warn))
+
 os.makedirs(os.path.join(B, 'data'), exist_ok=True)
 out = {'v': 3, 'cursos': car['cursos'], 'assig': car['assig'], 'order': order,
        'lessons': lessons, 'glossari': gl}

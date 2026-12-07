@@ -92,19 +92,21 @@
   function pumpChart(spd, k, qmax) {
     var H = FIG.h, x0 = 44, y0 = 200, w = 300, hh = 170, qm = 12, hm = 12, n = spd / 100;
     var b = H.axes(x0, y0, w, hh, 'Q (m³/h)', 'H (mca)');
-    b += H.plot(function (q) { return 10 - 0.06 * q * q; }, x0, y0, w, hh, 0, 12.9, hm, FIG.C.ln, { dash: '4 4', w: 1.5 });
-    b += H.plot(function (q) { return 10 * n * n - 0.06 * q * q; }, x0, y0, w, hh, 0, Math.sqrt(10 * n * n / 0.06), hm, FIG.C.dk, { w: 3 });
-    b += H.plot(function (q) { return k * q * q; }, x0, y0, w, hh, 0, Math.min(qm, Math.sqrt(hm / k)), hm, FIG.C.imp, { w: 2.5 });
+    b += H.plot(function (q) { return 10 - 0.06 * q * q; }, x0, y0, w, hh, 0, Math.min(qm, Math.sqrt(10 / 0.06)), hm, FIG.C.ln, { dash: '4 4', w: 1.5, xb: qm });
+    b += H.plot(function (q) { return 10 * n * n - 0.06 * q * q; }, x0, y0, w, hh, 0, Math.min(qm, Math.sqrt(10 * n * n / 0.06)), hm, FIG.C.dk, { w: 3, xb: qm });
+    b += H.plot(function (q) { return k * q * q; }, x0, y0, w, hh, 0, Math.min(qm, Math.sqrt(hm / k)), hm, FIG.C.imp, { w: 2.5, xb: qm });
     var Q = Math.sqrt(10 * n * n / (k + 0.06)), Hh = k * Q * Q;
+    [0, 3, 6, 9, 12].forEach(function (v) { b += H.t(x0 + v / qm * w, y0 + 14, v, { s: 10, mono: 1, c: FIG.C.mut }); });
+    [3, 6, 9, 12].forEach(function (v) { b += H.t(x0 - 6, y0 - v / hm * hh + 4, v, { s: 10, mono: 1, c: FIG.C.mut, a: 'end' }); });
     b += H.circ(x0 + Q / qm * w, y0 - Hh / hm * hh, 6, { f: FIG.C.y, s: FIG.C.ink });
-    return { svg: H.svg(360, 220, b), Q: Q, H: Hh };
+    return { svg: H.svg(360, 236, b), Q: Q, H: Hh };
   }
   S.bomba = function (el) {
     mount(el, T('Simulador: bomba i instal·lació', 'Simulador: bomba e instalación'),
       rng('n', T('Velocitat de la bomba', 'Velocidad de la bomba'), 100, 50, 100, 1, ' %') + rng('k', T('Vàlvules tancant (resistència)', 'Válvulas cerrando (resistencia)'), 0.1, 0.05, 0.6, 0.01, ''),
       function (g) {
         var r = pumpChart(g('n'), g('k')), n = g('n') / 100;
-        return '<div class="sim-fig">' + r.svg + '</div>' + out([[T('Cabal', 'Caudal'), nf(r.Q, 2), 'm³/h', 1], [T('Alçada', 'Altura'), nf(r.H, 2), 'mca'], [T('Potència relativa', 'Potencia relativa'), nf(Math.pow(n, 3) * 100, 0), '%']]) +
+        return '<div class="sim-fig">' + r.svg + '</div>' + out([[T('Cabal', 'Caudal'), nf(r.Q, 2), 'm³/h', 1], [T('Alçada', 'Altura'), nf(r.H, 2), 'mca'], [T('Potència hidràulica (Q·H/367)', 'Potencia hidráulica (Q·H/367)'), nf(r.Q * r.H / 367, 3), 'kW'], [T('Consum respecte al 100 % de velocitat', 'Consumo respecto al 100 % de velocidad'), nf(Math.pow(n, 3) * 100, 0), '%']]) +
           note(T('Gris: corba màxima. Verd: bomba. Vermell: instal·lació. El punt groc és el punt de treball.', 'Gris: curva máxima. Verde: bomba. Rojo: instalación. El punto amarillo es el punto de trabajo.'));
       });
   };
@@ -125,11 +127,12 @@
       num('dv', T('Δp de la vàlvula oberta', 'Δp de la válvula abierta'), 20, 'kPa') + num('dc', T('Δp de la resta del tram', 'Δp del resto del tramo'), 30, 'kPa'),
       function (g) {
         var a = g('dv') / (g('dv') + g('dc')), H = FIG.h, x0 = 40, y0 = 190, w = 290, hh = 160;
-        var b = H.axes(x0, y0, w, hh, T('obertura', 'apertura'), T('cabal', 'caudal'));
+        var b = H.axes(x0, y0, w, hh, T('obertura (%)', 'apertura (%)'), T('cabal (%)', 'caudal (%)'));
         b += H.plot(function (x) { return x; }, x0, y0, w, hh, 0, 100, 100, FIG.C.ln, { dash: '4 4', w: 1.4 });
         b += H.plot(function (x) { var u = x / 100; return u <= 0 ? 0 : 100 / Math.sqrt(a / (u * u) + (1 - a)); }, x0, y0, w, hh, 0, 100, 100, a >= 0.5 ? FIG.C.teal : a >= 0.25 ? FIG.C.y : FIG.C.imp, { w: 3 });
+        [0, 25, 50, 75, 100].forEach(function (v) { b += H.t(x0 + v / 100 * w, y0 + 14, v, { s: 10, mono: 1, c: FIG.C.mut }) + (v ? H.t(x0 - 6, y0 - v / 100 * hh + 4, v, { s: 10, mono: 1, c: FIG.C.mut, a: 'end' }) : ''); });
         var msg = a >= 0.5 ? T('Bona autoritat: control estable.', 'Buena autoridad: control estable.') : a >= 0.25 ? T('Autoritat justa: el control pot oscil·lar.', 'Autoridad justa: el control puede oscilar.') : T('Autoritat baixa: la vàlvula només regula a prop de tancada.', 'Autoridad baja: la válvula solo regula cerca de cerrada.');
-        return '<div class="sim-fig">' + H.svg(350, 210, b) + '</div>' + out([[T('Autoritat', 'Autoridad'), nf(a, 2), '', 1]]) + note(msg, a >= 0.5 ? 'ok' : 'warn');
+        return '<div class="sim-fig">' + H.svg(350, 226, b) + '</div>' + out([[T('Autoritat', 'Autoridad'), nf(a, 2), '', 1]]) + note(msg, a >= 0.5 ? 'ok' : 'warn');
       });
   };
 
@@ -141,7 +144,7 @@
       function (g) {
         var V = g('v'), Hm = g('h'), Ps = g('vs'), Tm = g('t');
         var e = rho(10) / rho(Tm) - 1, Pi = Hm / 10 + 0.3, Pf = Ps - 0.5, f = 1 - (Pi + 1) / (Pf + 1);
-        var Vv = V * e / f, sizes = [8, 12, 18, 25, 35, 50, 80, 100, 140, 200, 300, 500, 700, 1000], pick = sizes.find(function (s) { return s >= Vv; });
+        var Vv = f > 0 ? V * e / f : NaN, sizes = [8, 12, 18, 25, 35, 50, 80, 100, 140, 200, 300, 500, 700, 1000], pick = f > 0 ? sizes.find(function (s) { return s >= Vv; }) : null;
         var r = out([[T('Coeficient de dilatació', 'Coeficiente de dilatación'), nf(e * 100, 2), '%'], [T('Pre-càrrega', 'Precarga'), nf(Pi, 2), 'bar'], [T('Pressió final', 'Presión final'), nf(Pf, 2), 'bar'], [T('Volum mínim del vas', 'Volumen mínimo del vaso'), nf(Vv, 1), 'l', 1], [T('Mida comercial', 'Medida comercial'), pick ? pick : '—', 'l']]);
         return r + (f <= 0 ? note(T('La pressió final queda per sota de la pre-càrrega: revisa alçada i tarat.', 'La presión final queda por debajo de la precarga: revisa altura y tarado.'), 'warn') : note(T('Càlcul orientatiu. Pressió final = tarat − 0,5 bar.', 'Cálculo orientativo. Presión final = tarado − 0,5 bar.')));
       });
@@ -155,8 +158,9 @@
         var nu = 1.79e-6 / (1 + 0.0337 * Tc + 0.000221 * Tc * Tc), Re = v * D / nu, eps = 0.045e-3;
         var f = Re < 2300 ? 64 / Re : 0.25 / Math.pow(Math.log10(eps / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2);
         var R = f / D * rho(Tc) * v * v / 2;
-        var msg = v > 1.5 ? T('Velocitat alta: soroll i molta pèrdua. Prova un diàmetre més gran.', 'Velocidad alta: ruido y mucha pérdida. Prueba un diámetro mayor.') : v < 0.3 ? T('Velocitat baixa: tub potser sobredimensionat.', 'Velocidad baja: tubo quizá sobredimensionado.') : T('Velocitat dins del rang habitual.', 'Velocidad dentro del rango habitual.');
-        return out([[T('Velocitat', 'Velocidad'), nf(v, 2), 'm/s', 1], [T('Pèrdua lineal (tub d’acer)', 'Pérdida lineal (tubo de acero)'), nf(R, 0), 'Pa/m'], [T('Règim', 'Régimen'), Re > 4000 ? T('turbulent', 'turbulento') : Re < 2300 ? 'laminar' : T('transició', 'transición'), '']]) + note(msg, v > 1.5 ? 'warn' : 'ok') + note(T('Pèrdua estimada amb rugositat d’acer; el multicapa i el PP en tenen una mica menys.', 'Pérdida estimada con rugosidad de acero; el multicapa y el PP tienen algo menos.'));
+        var warn = v > 1.5 || R > 400;
+        var msg = R > 400 && v <= 1.5 ? T('Velocitat acceptable, però la pèrdua és alta (> 400 Pa/m): mira un diàmetre més gran.', 'Velocidad aceptable, pero la pérdida es alta (> 400 Pa/m): mira un diámetro mayor.') : v > 1.5 ? T('Velocitat alta: soroll i molta pèrdua. Prova un diàmetre més gran.', 'Velocidad alta: ruido y mucha pérdida. Prueba un diámetro mayor.') : v < 0.3 ? T('Velocitat baixa: tub potser sobredimensionat.', 'Velocidad baja: tubo quizá sobredimensionado.') : T('Velocitat dins del rang habitual.', 'Velocidad dentro del rango habitual.');
+        return out([[T('Velocitat', 'Velocidad'), nf(v, 2), 'm/s', 1], [T('Pèrdua lineal (tub d’acer)', 'Pérdida lineal (tubo de acero)'), nf(R, 0), 'Pa/m'], [T('Règim', 'Régimen'), Re > 4000 ? T('turbulent', 'turbulento') : Re < 2300 ? 'laminar' : T('transició', 'transición'), '']]) + note(msg, warn ? 'warn' : 'ok') + note(T('Pèrdua estimada amb rugositat d’acer; el multicapa i el PP en tenen una mica menys.', 'Pérdida estimada con rugosidad de acero; el multicapa y el PP tienen algo menos.'));
       });
   };
 
@@ -166,7 +170,7 @@
       function (g) {
         var d1 = g('a') - g('d'), d2 = g('b') - g('c'), lm = Math.abs(d1 - d2) < 1e-6 ? d1 : (d1 - d2) / Math.log(d1 / d2), P = g('p');
         var bad = d1 <= 0 || d2 <= 0;
-        return out([['ΔT₁', nf(d1, 1), 'K'], ['ΔT₂', nf(d2, 1), 'K'], ['LMTD', bad ? '—' : nf(lm, 1), 'K', 1], [T('Aproximació', 'Aproximación'), nf(d1, 1), 'K'], ['U·A', bad ? '—' : nf(P * 1000 / lm, 0), 'W/K'], [T('Cabal primari', 'Caudal primario'), nf(P / (1.163 * (g('a') - g('b'))), 3), 'm³/h'], [T('Cabal secundari', 'Caudal secundario'), nf(P / (1.163 * (g('d') - g('c'))), 3), 'm³/h']]) +
+        return out([['ΔT₁', nf(d1, 1), 'K'], ['ΔT₂', nf(d2, 1), 'K'], ['LMTD', bad ? '—' : nf(lm, 1), 'K', 1], [T('Aproximació (la ΔT més petita)', 'Aproximación (la ΔT más pequeña)'), nf(Math.min(d1, d2), 1), 'K'], ['U·A', bad ? '—' : nf(P * 1000 / lm, 0), 'W/K'], [T('Cabal primari', 'Caudal primario'), nf(P / (1.163 * (g('a') - g('b'))), 3), 'm³/h'], [T('Cabal secundari', 'Caudal secundario'), nf(P / (1.163 * (g('d') - g('c'))), 3), 'm³/h']]) +
           (bad ? note(T('Les temperatures es creuen: impossible en contracorrent.', 'Las temperaturas se cruzan: imposible en contracorriente.'), 'warn') : note(T('Més U·A = més plaques. Una aproximació petita encareix l’intercanviador.', 'Más U·A = más placas. Una aproximación pequeña encarece el intercambiador.')));
       });
   };
@@ -223,9 +227,11 @@
         var te = g('te'), s = g('s'), o = g('o'), ti = Math.min(85, Math.max(20, 20 + s * (20 - te) + o));
         var H = FIG.h, x0 = 44, y0 = 190, w = 290, hh = 160;
         function X(v) { return x0 + (20 - v) / 30 * w; } function Y(v) { return y0 - (v - 20) / 65 * hh; }
-        var b = H.axes(x0, y0, w, hh, T('exterior (°C)', 'exterior (°C)'), T('impulsió', 'impulsión'));
+        var b = H.axes(x0, y0, w, hh, T('exterior (°C)', 'exterior (°C)'), T('impulsió (°C)', 'impulsión (°C)'));
+        [20, 10, 0, -10].forEach(function (v) { b += H.t(X(v), y0 + 14, v, { s: 10, mono: 1, c: FIG.C.mut }); });
+        [40, 60, 80].forEach(function (v) { b += H.t(x0 - 6, Y(v) + 4, v, { s: 10, mono: 1, c: FIG.C.mut, a: 'end' }); });
         b += H.L(X(20), Y(20 + o), X(-10), Y(Math.min(85, 20 + s * 30 + o)), FIG.C.teal, 3) + H.circ(X(te), Y(ti), 6, { f: FIG.C.y, s: FIG.C.ink });
-        return '<div class="sim-fig">' + H.svg(350, 210, b) + '</div>' + out([[T('Temperatura d’impulsió', 'Temperatura de impulsión'), nf(ti, 1), '°C', 1]]) + note(T('Terra radiant: pendents baixos (0,3–0,8). Radiadors: més alts (1,2–2).', 'Suelo radiante: pendientes bajas (0,3–0,8). Radiadores: más altas (1,2–2).'));
+        return '<div class="sim-fig">' + H.svg(350, 226, b) + '</div>' + out([[T('Temperatura d’impulsió', 'Temperatura de impulsión'), nf(ti, 1), '°C', 1]]) + note(T('Terra radiant: pendents baixos (0,3–0,8). Radiadors: més alts (1,2–2).', 'Suelo radiante: pendientes bajas (0,3–0,8). Radiadores: más altas (1,2–2).'));
       });
   };
 
@@ -256,8 +262,12 @@
       function (g, el) {
         var a = ip2n(el.querySelector('#a').value), b = ip2n(el.querySelector('#b').value), m = ip2n(el.querySelector('#m').value);
         if (a == null || b == null || m == null) return note(T('Escriu adreces amb el format 192.168.1.10', 'Escribe direcciones con el formato 192.168.1.10'), 'warn');
-        var na = (a & m) >>> 0, nb = (b & m) >>> 0, same = na === nb, hosts = Math.max(0, (~m >>> 0) - 1);
-        return out([[T('Xarxa de l’equip', 'Red del equipo'), n2ip(na), ''], [T('Xarxa de la BMS', 'Red de la BMS'), n2ip(nb), ''], [T('Adreces útils a la xarxa', 'Direcciones útiles en la red'), nf(hosts, 0), '']]) +
+        var inv = (~m) >>> 0;
+        if ((inv & (inv + 1)) !== 0) return note(T('La màscara no és vàlida: ha de ser uns seguits de zeros (p. ex. 255.255.255.0).', 'La máscara no es válida: deben ser unos seguidos de ceros (p. ej. 255.255.255.0).'), 'warn');
+        var na = (a & m) >>> 0, nb = (b & m) >>> 0, same = na === nb, hosts = Math.max(0, inv - 1), bc = (na | inv) >>> 0;
+        var bad = inv > 1 && [a, b].some(function (x) { var n = (x & m) >>> 0; return x === n || x === ((n | inv) >>> 0); });
+        var mk = 32 - Math.round(Math.log2(inv + 1));
+        return out([[T('Xarxa de l’equip', 'Red del equipo'), n2ip(na), ''], [T('Xarxa de la BMS', 'Red de la BMS'), n2ip(nb), ''], [T('Adreces útils a la xarxa', 'Direcciones útiles en la red'), nf(hosts, 0), '/' + mk], [T('Difusió (broadcast)', 'Difusión (broadcast)'), n2ip(bc), '']]) + (bad ? note(T('Una de les adreces és la de xarxa o la de difusió: no es pot posar a cap equip.', 'Una de las direcciones es la de red o la de difusión: no se puede asignar a ningún equipo.'), 'warn') : '') +
           note(same ? T('Són a la mateixa xarxa: es poden veure directament.', 'Están en la misma red: se pueden ver directamente.') : T('Xarxes diferents: cal porta d’enllaç o canviar la IP.', 'Redes distintas: hace falta puerta de enlace o cambiar la IP.'), same ? 'ok' : 'warn');
       });
   };

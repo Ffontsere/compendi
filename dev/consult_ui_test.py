@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 """Prova de la interfície de Consulta amb una resposta simulada (sense xarxa)."""
 import asyncio, json
 from playwright.async_api import async_playwright
@@ -20,7 +23,7 @@ FAKE = {
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(**launch_args())
         pg = await b.new_page(viewport={'width': 420, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
@@ -30,7 +33,7 @@ async def main():
             await route.fulfill(status=200, content_type='application/json',
                                 body=json.dumps({"content": [{"type": "text", "text": json.dumps(FAKE, ensure_ascii=False)}], "stop_reason": "end_turn"}))
         await pg.route('**/api', fake)
-        base = 'file:///home/claude/out/Manual-Tecnic.html'
+        base = _BASE
         await pg.goto(base + '#consulta'); await pg.wait_for_timeout(500)
         await pg.fill('#cm', 'Bon dia, quina PICV poso?')
         await pg.click('#cgo')

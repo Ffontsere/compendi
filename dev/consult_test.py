@@ -1,3 +1,6 @@
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 """Prova extrem a extrem de l'analitzador de consultes (la petició real va a lkn-proxy)."""
 import asyncio
 from playwright.async_api import async_playwright
@@ -14,7 +17,7 @@ Jordi – Instal·lacions Vallès"""
 
 async def main():
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        b = await p.chromium.launch(**launch_args())
         pg = await b.new_page(viewport={'width': 1100, 'height': 900})
         errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
