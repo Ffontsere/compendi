@@ -1985,5 +1985,452 @@
     "recirculación"
    ]
   ]
+ },
+ "q6": {
+  "es": "COP máx = T₁ / (T₁ − T₂)",
+  "p": [
+   "Com més graus ha de pujar la calor una bomba de calor, menys COP pot tenir com a màxim. Les temperatures es posen en kelvin (°C + 273,15).",
+   "Cuantos más grados tiene que subir el calor una bomba de calor, menos COP puede tener como máximo. Las temperaturas se ponen en kelvin (°C + 273,15)."
+  ],
+  "v": [
+   [
+    "COP màx",
+    "COP màxim teòric (de Carnot)",
+    "COP máximo teórico (de Carnot)",
+    "—",
+    "COP máx"
+   ],
+   [
+    "T₁",
+    "temperatura on es deixa la calor (condensació, ≈ impulsió)",
+    "temperatura donde se entrega el calor (condensación, ≈ impulsión)",
+    "K"
+   ],
+   [
+    "T₂",
+    "temperatura d’on s’agafa la calor (evaporació, ≈ exterior)",
+    "temperatura de donde se toma el calor (evaporación, ≈ exterior)",
+    "K"
+   ]
+  ]
+ },
+ "q8": {
+  "es": "ΔL = α · L · ΔT   ·   ΔV = β · V · ΔT",
+  "p": [
+   "Un tub s’allarga més com més llarg és, més s’escalfa i més dilatable és el material. Amb el volum de l’aigua passa el mateix.",
+   "Un tubo se alarga más cuanto más largo es, más se calienta y más dilatable es el material. Con el volumen del agua pasa lo mismo."
+  ],
+  "v": [
+   [
+    "ΔL",
+    "allargament del tub",
+    "alargamiento del tubo",
+    "mm"
+   ],
+   [
+    "α",
+    "coeficient de dilatació lineal (acer ≈ 0,012)",
+    "coeficiente de dilatación lineal (acero ≈ 0,012)",
+    "mm/m·K"
+   ],
+   [
+    "L",
+    "longitud del tub",
+    "longitud del tubo",
+    "m"
+   ],
+   [
+    "ΔT",
+    "augment de temperatura",
+    "aumento de temperatura",
+    "K"
+   ],
+   [
+    "ΔV",
+    "augment de volum",
+    "aumento de volumen",
+    "l"
+   ],
+   [
+    "β",
+    "coeficient de dilatació de volum",
+    "coeficiente de dilatación de volumen",
+    "1/K"
+   ],
+   [
+    "V",
+    "volum inicial",
+    "volumen inicial",
+    "l"
+   ]
+  ]
+ },
+ "q7": {
+  "es": "P · V = n · R · T   ·   a T constante: P₁ · V₁ = P₂ · V₂   (P absolutas)",
+  "p": [
+   "Si estrenys un gas a la meitat de volum, la seva pressió es dobla. Compta sempre amb pressions absolutes (manòmetre + 1 bar) i temperatures en kelvin.",
+   "Si aprietas un gas a la mitad de volumen, su presión se duplica. Cuenta siempre con presiones absolutas (manómetro + 1 bar) y temperaturas en kelvin."
+  ],
+  "v": [
+   [
+    "P",
+    "pressió absoluta",
+    "presión absoluta",
+    "bar abs"
+   ],
+   [
+    "V",
+    "volum del gas",
+    "volumen del gas",
+    "l o m³"
+   ],
+   [
+    "n",
+    "quantitat de gas",
+    "cantidad de gas",
+    "mol"
+   ],
+   [
+    "R",
+    "constant dels gasos (8,314)",
+    "constante de los gases (8,314)",
+    "J/mol·K"
+   ],
+   [
+    "T",
+    "temperatura absoluta",
+    "temperatura absoluta",
+    "K"
+   ],
+   [
+    "P₁, V₁",
+    "estat inicial",
+    "estado inicial",
+    "bar abs, l"
+   ],
+   [
+    "P₂, V₂",
+    "estat final",
+    "estado final",
+    "bar abs, l"
+   ]
+  ]
+ },
+ "f6": {
+  "es": "E = ρ · g · V   ·   tiro: Δp = g · h · (ρ₁ − ρ₂)",
+  "p": [
+   "Un fluid empeny cap amunt tot el que hi ha dins amb el pes del fluid desplaçat. En una xemeneia, la columna de fums calents pesa menys que la d’aire fred i la diferència els fa pujar.",
+   "Un fluido empuja hacia arriba todo lo que hay dentro con el peso del fluido desplazado. En una chimenea, la columna de humos calientes pesa menos que la de aire frío y la diferencia los hace subir."
+  ],
+  "v": [
+   [
+    "E",
+    "empenta cap amunt",
+    "empuje hacia arriba",
+    "N"
+   ],
+   [
+    "ρ",
+    "densitat del fluid",
+    "densidad del fluido",
+    "kg/m³"
+   ],
+   [
+    "g",
+    "gravetat (9,81)",
+    "gravedad (9,81)",
+    "m/s²"
+   ],
+   [
+    "V",
+    "volum desplaçat",
+    "volumen desplazado",
+    "m³"
+   ],
+   [
+    "Δp",
+    "tiratge",
+    "tiro",
+    "Pa"
+   ],
+   [
+    "h",
+    "alçada de la xemeneia",
+    "altura de la chimenea",
+    "m"
+   ],
+   [
+    "ρ₁",
+    "densitat de l’aire exterior (fred)",
+    "densidad del aire exterior (frío)",
+    "kg/m³"
+   ],
+   [
+    "ρ₂",
+    "densitat dels fums (calents)",
+    "densidad de los humos (calientes)",
+    "kg/m³"
+   ]
+  ]
+ },
+ "f7": {
+  "es": "Δp = f · (L / D) · ρ · v² / 2",
+  "p": [
+   "La pressió que es perd en un tub creix amb la longitud i amb el quadrat de la velocitat, i baixa si el tub és més ample. La f diu com de rugós i turbulent és el flux.",
+   "La presión que se pierde en un tubo crece con la longitud y con el cuadrado de la velocidad, y baja si el tubo es más ancho. La f dice lo rugoso y turbulento que es el flujo."
+  ],
+  "v": [
+   [
+    "Δp",
+    "pèrdua de càrrega",
+    "pérdida de carga",
+    "Pa"
+   ],
+   [
+    "f",
+    "factor de fricció (0,02–0,04)",
+    "factor de fricción (0,02–0,04)",
+    "—"
+   ],
+   [
+    "L",
+    "longitud del tram",
+    "longitud del tramo",
+    "m"
+   ],
+   [
+    "D",
+    "diàmetre interior",
+    "diámetro interior",
+    "m"
+   ],
+   [
+    "ρ",
+    "densitat de l’aigua (≈ 983 a 60 °C)",
+    "densidad del agua (≈ 983 a 60 °C)",
+    "kg/m³"
+   ],
+   [
+    "v",
+    "velocitat de l’aigua",
+    "velocidad del agua",
+    "m/s"
+   ]
+  ]
+ },
+ "tc5": {
+  "es": "Q = λ · A · ΔT / e   ·   R = e / λ   ·   U = 1 / ΣR",
+  "p": [
+   "Passa més calor com més bé condueix el material, més superfície hi ha i més diferència de temperatura; i menys com més gruixut és. Les capes sumen resistències.",
+   "Pasa más calor cuanto mejor conduce el material, más superficie hay y más diferencia de temperatura; y menos cuanto más grueso es. Las capas suman resistencias."
+  ],
+  "v": [
+   [
+    "Q",
+    "calor que travessa la capa",
+    "calor que atraviesa la capa",
+    "W"
+   ],
+   [
+    "λ",
+    "conductivitat tèrmica",
+    "conductividad térmica",
+    "W/m·K"
+   ],
+   [
+    "A",
+    "superfície",
+    "superficie",
+    "m²"
+   ],
+   [
+    "ΔT",
+    "diferència de temperatura entre les cares",
+    "diferencia de temperatura entre las caras",
+    "K"
+   ],
+   [
+    "e",
+    "gruix",
+    "espesor",
+    "m"
+   ],
+   [
+    "R",
+    "resistència tèrmica de la capa",
+    "resistencia térmica de la capa",
+    "m²·K/W"
+   ],
+   [
+    "U",
+    "transmitància del conjunt",
+    "transmitancia del conjunto",
+    "W/m²·K"
+   ]
+  ]
+ },
+ "tc6": {
+  "es": "Q = h · A · (T₁ − T₂)",
+  "p": [
+   "Una superfície cedeix més calor a l’aire o a l’aigua com més gran és, més diferència de temperatura hi ha i més es mou el fluid.",
+   "Una superficie cede más calor al aire o al agua cuanto más grande es, más diferencia de temperatura hay y más se mueve el fluido."
+  ],
+  "v": [
+   [
+    "Q",
+    "calor cedida",
+    "calor cedido",
+    "W"
+   ],
+   [
+    "h",
+    "coeficient de convecció",
+    "coeficiente de convección",
+    "W/m²·K"
+   ],
+   [
+    "A",
+    "superfície en contacte amb el fluid",
+    "superficie en contacto con el fluido",
+    "m²"
+   ],
+   [
+    "T₁",
+    "temperatura de la superfície",
+    "temperatura de la superficie",
+    "°C"
+   ],
+   [
+    "T₂",
+    "temperatura del fluid",
+    "temperatura del fluido",
+    "°C"
+   ]
+  ]
+ },
+ "tc7": {
+  "es": "Q = ε · σ · A · (T₁⁴ − T₂⁴)   ·   σ = 5,67 · 10⁻⁸",
+  "p": [
+   "Una superfície calenta radia calor cap a les més fredes que té davant. Va amb la quarta potència de la temperatura en kelvin, així que creix molt de pressa quan s’escalfa.",
+   "Una superficie caliente radia calor hacia las más frías que tiene delante. Va con la cuarta potencia de la temperatura en kelvin, así que crece muy deprisa al calentarse."
+  ],
+  "v": [
+   [
+    "Q",
+    "calor radiada neta",
+    "calor radiado neto",
+    "W"
+   ],
+   [
+    "ε",
+    "emissivitat de la superfície (0–1)",
+    "emisividad de la superficie (0–1)",
+    "—"
+   ],
+   [
+    "σ",
+    "constant de Stefan-Boltzmann",
+    "constante de Stefan-Boltzmann",
+    "W/m²·K⁴"
+   ],
+   [
+    "A",
+    "superfície",
+    "superficie",
+    "m²"
+   ],
+   [
+    "T₁",
+    "temperatura de la superfície calenta",
+    "temperatura de la superficie caliente",
+    "K"
+   ],
+   [
+    "T₂",
+    "temperatura de les superfícies del voltant",
+    "temperatura de las superficies del entorno",
+    "K"
+   ]
+  ]
+ },
+ "el9": {
+  "es": "Nudo: Σ I entrantes = Σ I salientes   ·   Malla: Σ V fuentes = Σ V caídas",
+  "p": [
+   "El corrent que arriba a un punt en surt tot, i la tensió que dona una font es gasta tota en el que alimenta. En sèrie el corrent és el mateix; en paral·lel, la tensió.",
+   "La corriente que llega a un punto sale toda, y la tensión que da una fuente se gasta toda en lo que alimenta. En serie la corriente es la misma; en paralelo, la tensión."
+  ],
+  "v": [
+   [
+    "I",
+    "corrent de cada branca",
+    "corriente de cada rama",
+    "A"
+   ],
+   [
+    "V fonts",
+    "tensió que donen les fonts",
+    "tensión que dan las fuentes",
+    "V",
+    "V fuentes"
+   ],
+   [
+    "V caigudes",
+    "tensió que cau a cada element (I · R)",
+    "tensión que cae en cada elemento (I · R)",
+    "V",
+    "V caídas"
+   ],
+   [
+    "Σ",
+    "suma",
+    "suma",
+    "—"
+   ]
+  ]
+ },
+ "el8": {
+  "es": "P = I² · R   ·   R cable = ρ · L / S",
+  "p": [
+   "La calor que fa un cable o una resistència creix amb el quadrat del corrent. Un cable llarg i prim té més resistència i s’escalfa més.",
+   "El calor que produce un cable o una resistencia crece con el cuadrado de la corriente. Un cable largo y fino tiene más resistencia y se calienta más."
+  ],
+  "v": [
+   [
+    "P",
+    "potència convertida en calor",
+    "potencia convertida en calor",
+    "W"
+   ],
+   [
+    "I",
+    "corrent",
+    "corriente",
+    "A"
+   ],
+   [
+    "R",
+    "resistència",
+    "resistencia",
+    "Ω"
+   ],
+   [
+    "ρ",
+    "resistivitat (coure ≈ 0,0175)",
+    "resistividad (cobre ≈ 0,0175)",
+    "Ω·mm²/m"
+   ],
+   [
+    "L",
+    "longitud total del cable (anada i tornada)",
+    "longitud total del cable (ida y vuelta)",
+    "m"
+   ],
+   [
+    "S",
+    "secció del cable",
+    "sección del cable",
+    "mm²"
+   ]
+  ]
  }
 }

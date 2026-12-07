@@ -545,7 +545,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function fxHtml(f) {
     // compon la fórmula com en un llibre: lletres soles (variables) en cursiva
     // majúscules, gregues i lletres amb subíndex: sempre variables; minúscules soles només al costat d'un operador
-    return esc(f).replace(/(^|[^\p{L}\p{N}&;#°])((?:Δ)?(?:[A-Zρηλνφ]|[a-zA-Z][₀-₉]+))(?![\p{L}\p{N}])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; })
+    return esc(f).replace(/(^|[^\p{L}\p{N}&;#°])((?:Δ)?(?:[A-Zρηλνφσεαβ]|[a-zA-Z][₀-₉]+))(?![\p{L}\p{N}])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; })
       .replace(/([=·×+−*(]\s?)([a-z])(?![\p{L}\p{N}/])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; });
   }
   function figHtml(fid) {

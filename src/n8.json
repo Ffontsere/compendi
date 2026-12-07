@@ -1,0 +1,1504 @@
+{
+"lessons": [
+{
+"id": "q6",
+"lvl": "t",
+"ex": 1,
+"fx": "COP màx = T₁ / (T₁ − T₂)",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"q4",
+"u4"
+],
+"ca": {
+"t": "El límit de Carnot: per què el COP baixa",
+"s": "El segon principi posa un sostre al COP de qualsevol bomba de calor, i aquest sostre només depèn de les dues temperatures entre les quals treballa.",
+"idea": "Pujar calor és com pujar aigua amb una bomba: com més amunt l’has de portar, més costa. Carnot diu el mínim que costarà en el millor dels casos.",
+"c": [
+"El segon principi de la termodinàmica diu que moure calor del fred al calent demana treball. Sadi Carnot va calcular el mínim de treball possible: cap màquina, per bona que sigui, pot superar el **COP de Carnot**.",
+"Per a una bomba de calor, COP màx = T₁ / (T₁ − T₂), amb les temperatures en **kelvin absoluts** (°C + 273,15). T₁ és la temperatura on es deixa la calor (prop de la impulsió) i T₂ la d’on s’agafa (prop de l’exterior).",
+"Com més **salt de temperatura** ha de vèncer la màquina, més baix és el sostre. Amb 7 °C a fora i impulsió a 35 °C, el límit és 11; amb impulsió a 55 °C baixa a 6,8. Per això el terra radiant i els radiadors grans van tan bé amb bombes de calor.",
+"Les màquines reals arriben a un 40–55 % del COP de Carnot. Si un catàleg promet més del que permet Carnot, hi ha un error. En fred passa el mateix: EER màx = T₂ / (T₁ − T₂).",
+"El mateix principi limita els motors tèrmics i les centrals: el rendiment màxim per convertir calor en treball és 1 − T₂ / T₁. Per això cap central tèrmica aprofita tota la calor del combustible."
+],
+"ex": "Bomba de calor aire-aigua amb l’exterior a 2 °C i impulsió a 45 °C: COP màx = 318,15 / 43 ≈ 7,4. Una màquina real en farà aproximadament la meitat, un COP al voltant de 3,5.",
+"err": [
+"Fer la fórmula amb °C en lloc de kelvin: dona números absurds.",
+"Creure que el COP és una dada fixa de la màquina: depèn de les temperatures de treball.",
+"Comparar COP de catàlegs mesurats en condicions diferents (A7/W35 no és A2/W55)."
+],
+"rec": [
+"El COP màxim només depèn de les dues temperatures.",
+"Menys salt de temperatura, més COP.",
+"Les temperatures, sempre en kelvin."
+],
+"font": "S. Carnot, Réflexions sur la puissance motrice du feu (1824); UNE-EN 14511 per a les condicions d’assaig de bombes de calor."
+},
+"es": {
+"t": "El límite de Carnot: por qué baja el COP",
+"s": "El segundo principio pone un techo al COP de cualquier bomba de calor, y ese techo solo depende de las dos temperaturas entre las que trabaja.",
+"idea": "Subir calor es como subir agua con una bomba: cuanto más arriba hay que llevarla, más cuesta. Carnot dice lo mínimo que costará en el mejor de los casos.",
+"c": [
+"El segundo principio de la termodinámica dice que mover calor de lo frío a lo caliente requiere trabajo. Sadi Carnot calculó el mínimo trabajo posible: ninguna máquina, por buena que sea, puede superar el **COP de Carnot**.",
+"Para una bomba de calor, COP máx = T₁ / (T₁ − T₂), con las temperaturas en **kelvin absolutos** (°C + 273,15). T₁ es la temperatura donde se entrega el calor (cerca de la impulsión) y T₂ la de donde se toma (cerca del exterior).",
+"Cuanto más **salto de temperatura** tiene que vencer la máquina, más bajo es el techo. Con 7 °C fuera e impulsión a 35 °C, el límite es 11; con impulsión a 55 °C baja a 6,8. Por eso el suelo radiante y los radiadores grandes van tan bien con bombas de calor.",
+"Las máquinas reales llegan a un 40–55 % del COP de Carnot. Si un catálogo promete más de lo que permite Carnot, hay un error. En frío pasa lo mismo: EER máx = T₂ / (T₁ − T₂).",
+"El mismo principio limita los motores térmicos y las centrales: el rendimiento máximo para convertir calor en trabajo es 1 − T₂ / T₁. Por eso ninguna central térmica aprovecha todo el calor del combustible."
+],
+"ex": "Bomba de calor aire-agua con el exterior a 2 °C e impulsión a 45 °C: COP máx = 318,15 / 43 ≈ 7,4. Una máquina real hará aproximadamente la mitad, un COP alrededor de 3,5.",
+"err": [
+"Hacer la fórmula con °C en lugar de kelvin: da números absurdos.",
+"Creer que el COP es un dato fijo de la máquina: depende de las temperaturas de trabajo.",
+"Comparar COP de catálogos medidos en condiciones diferentes (A7/W35 no es A2/W55)."
+],
+"rec": [
+"El COP máximo solo depende de las dos temperaturas.",
+"Menos salto de temperatura, más COP.",
+"Las temperaturas, siempre en kelvin."
+],
+"font": "S. Carnot, Réflexions sur la puissance motrice du feu (1824); UNE-EN 14511 para las condiciones de ensayo de bombas de calor."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Una bomba de calor fa impulsió a 35 °C amb l’exterior a 7 °C. Quin és el COP màxim teòric?",
+"o": [
+"Uns 5",
+"Uns 11",
+"Uns 28",
+"Uns 1,25"
+],
+"e": "308,15 / (308,15 − 280,15) = 308,15 / 28 ≈ 11. Cal treballar en kelvin: amb °C sortiria 35 / 28 = 1,25, que no té sentit."
+},
+"es": {
+"q": "Una bomba de calor impulsa a 35 °C con el exterior a 7 °C. ¿Cuál es el COP máximo teórico?",
+"o": [
+"Unos 5",
+"Unos 11",
+"Unos 28",
+"Unos 1,25"
+],
+"e": "308,15 / (308,15 − 280,15) = 308,15 / 28 ≈ 11. Hay que trabajar en kelvin: con °C saldría 35 / 28 = 1,25, que no tiene sentido."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Per què una bomba de calor rendeix més amb terra radiant que amb radiadors petits?",
+"o": [
+"Perquè el terra té més massa i guarda la calor",
+"Perquè el salt de temperatura és més petit",
+"Perquè el compressor gira més a poc a poc",
+"Perquè el terra recupera calor latent"
+],
+"e": "Amb impulsió a 35 °C el salt entre l’exterior i l’aigua és més petit que a 55 °C, i el límit de Carnot (i el COP real) pugen."
+},
+"es": {
+"q": "¿Por qué una bomba de calor rinde más con suelo radiante que con radiadores pequeños?",
+"o": [
+"Porque el suelo tiene más masa y guarda el calor",
+"Porque el salto de temperatura es más pequeño",
+"Porque el compresor gira más despacio",
+"Porque el suelo recupera calor latente"
+],
+"e": "Con impulsión a 35 °C el salto entre el exterior y el agua es menor que a 55 °C, y el límite de Carnot (y el COP real) suben."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Un fabricant anuncia un COP de 9 amb l’exterior a −5 °C i impulsió a 55 °C. Què en penses?",
+"o": [
+"És possible amb un bon compressor",
+"És impossible: Carnot dona uns 5,5",
+"És normal si la màquina és inverter",
+"Depèn només del refrigerant"
+],
+"e": "COP màx = 328,15 / 60 ≈ 5,5. Cap màquina el pot superar; un COP de 9 en aquestes condicions és un error."
+},
+"es": {
+"q": "Un fabricante anuncia un COP de 9 con el exterior a −5 °C e impulsión a 55 °C. ¿Qué opinas?",
+"o": [
+"Es posible con un buen compresor",
+"Es imposible: Carnot da unos 5,5",
+"Es normal si la máquina es inverter",
+"Depende solo del refrigerante"
+],
+"e": "COP máx = 328,15 / 60 ≈ 5,5. Ninguna máquina lo puede superar; un COP de 9 en estas condiciones es un error."
+}
+}
+]
+},
+{
+"id": "q8",
+"lvl": "b",
+"ex": 1,
+"fx": "ΔL = α · L · ΔT   ·   ΔV = β · V · ΔT",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"q1"
+],
+"ca": {
+"t": "Dilatació tèrmica",
+"s": "Gairebé tot creix en escalfar-se. Als tubs cal deixar-los moure, i l’aigua d’un circuit tancat necessita un vas d’expansió.",
+"idea": "Un tub d’acer de 30 metres que passa de fred a 80 °C creix com dos dits i mig. Si no el deixes créixer, empenyerà el que trobi.",
+"c": [
+"Quan un material s’escalfa, les seves molècules s’agiten més i ocupen més espai: és la **dilatació tèrmica**. En refredar-se, es contrau.",
+"En una canonada, l’allargament és ΔL = α · L · ΔT. Per a l’acer α ≈ 0,012 mm/m·K; per al coure, ≈ 0,017; per al plàstic sense reforç (PP-R, PE-X), entre 0,15 i 0,2: unes deu vegades més. Els tubs multicapa i els PP-R amb fibra queden al voltant de 0,025–0,035.",
+"Si el tub no es pot moure, la dilatació es converteix en **forces enormes** que trenquen suports, soldadures o equips. Per això es posen **lires, colzes en L o en Z i compensadors (dilatadors)**, amb punts fixos i suports lliscants.",
+"L’aigua també es dilata: de 10 °C a 80 °C augmenta prop d’un **3 %** de volum. En un circuit tancat, aquesta aigua de més ha d’anar al vas d’expansió; si no, la pressió puja fins que salta la vàlvula de seguretat.",
+"L’aigua té la densitat màxima a 4 °C i en glaçar-se creix un 9 %. Per això el gel rebenta tubs i bateries que no porten glicol."
+],
+"ex": "Un muntant d’acer de 30 m que passa de 10 °C a 80 °C s’allarga 0,012 × 30 × 70 ≈ 25 mm. El mateix tram en coure, ≈ 36 mm; en PP-R sense reforç, uns 300 mm.",
+"err": [
+"Fixar un tub pels dos extrems sense cap compensador.",
+"Oblidar que el plàstic sense reforç es dilata molt més que el metall.",
+"Omplir i escalfar un circuit tancat sense vas d’expansió."
+],
+"rec": [
+"ΔL = α · L · ΔT.",
+"Lires, colzes i dilatadors absorbeixen el moviment.",
+"L’aigua creix un 3 % de 10 a 80 °C."
+],
+"font": "Coeficients orientatius de catàlegs de fabricants de canonades (acer, coure, PP-R, multicapa)."
+},
+"es": {
+"t": "Dilatación térmica",
+"s": "Casi todo crece al calentarse. A los tubos hay que dejarlos moverse, y el agua de un circuito cerrado necesita un vaso de expansión.",
+"idea": "Un tubo de acero de 30 metros que pasa de frío a 80 °C crece como dos dedos y medio. Si no lo dejas crecer, empujará lo que encuentre.",
+"c": [
+"Cuando un material se calienta, sus moléculas se agitan más y ocupan más espacio: es la **dilatación térmica**. Al enfriarse, se contrae.",
+"En una tubería, el alargamiento es ΔL = α · L · ΔT. Para el acero α ≈ 0,012 mm/m·K; para el cobre, ≈ 0,017; para el plástico sin refuerzo (PP-R, PE-X), entre 0,15 y 0,2: unas diez veces más. Los tubos multicapa y los PP-R con fibra quedan alrededor de 0,025–0,035.",
+"Si el tubo no se puede mover, la dilatación se convierte en **fuerzas enormes** que rompen soportes, soldaduras o equipos. Por eso se ponen **liras, codos en L o en Z y compensadores (dilatadores)**, con puntos fijos y soportes deslizantes.",
+"El agua también se dilata: de 10 °C a 80 °C aumenta cerca de un **3 %** de volumen. En un circuito cerrado, esa agua de más tiene que ir al vaso de expansión; si no, la presión sube hasta que salta la válvula de seguridad.",
+"El agua tiene la densidad máxima a 4 °C y al congelarse crece un 9 %. Por eso el hielo revienta tubos y baterías que no llevan glicol."
+],
+"ex": "Un montante de acero de 30 m que pasa de 10 °C a 80 °C se alarga 0,012 × 30 × 70 ≈ 25 mm. El mismo tramo en cobre, ≈ 36 mm; en PP-R sin refuerzo, unos 300 mm.",
+"err": [
+"Fijar un tubo por los dos extremos sin ningún compensador.",
+"Olvidar que el plástico sin refuerzo se dilata mucho más que el metal.",
+"Llenar y calentar un circuito cerrado sin vaso de expansión."
+],
+"rec": [
+"ΔL = α · L · ΔT.",
+"Liras, codos y dilatadores absorben el movimiento.",
+"El agua crece un 3 % de 10 a 80 °C."
+],
+"font": "Coeficientes orientativos de catálogos de fabricantes de tuberías (acero, cobre, PP-R, multicapa)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Quant s’allarga un tub d’acer de 20 m que passa de 10 °C a 60 °C (α = 0,012 mm/m·K)?",
+"o": [
+"1,2 mm",
+"12 mm",
+"120 mm",
+"0,6 mm"
+],
+"e": "0,012 × 20 × 50 = 12 mm."
+},
+"es": {
+"q": "¿Cuánto se alarga un tubo de acero de 20 m que pasa de 10 °C a 60 °C (α = 0,012 mm/m·K)?",
+"o": [
+"1,2 mm",
+"12 mm",
+"120 mm",
+"0,6 mm"
+],
+"e": "0,012 × 20 × 50 = 12 mm."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Per què un circuit tancat necessita vas d’expansió?",
+"o": [
+"L’aigua creix en escalfar-se i no es comprimeix",
+"L’aire es dissol en l’aigua calenta",
+"Per mantenir el cabal constant",
+"Per evitar la cavitació a la caldera"
+],
+"e": "De 10 a 80 °C l’aigua creix prop d’un 3 %. Com que no es pot comprimir, si no té on anar la pressió puja fins a la vàlvula de seguretat."
+},
+"es": {
+"q": "¿Por qué un circuito cerrado necesita vaso de expansión?",
+"o": [
+"El agua crece al calentarse y no se comprime",
+"El aire se disuelve en el agua caliente",
+"Para mantener el caudal constante",
+"Para evitar la cavitación en la caldera"
+],
+"e": "De 10 a 80 °C el agua crece cerca de un 3 %. Como no se puede comprimir, si no tiene dónde ir la presión sube hasta la válvula de seguridad."
+}
+},
+{
+"a": 2,
+"ca": {
+"q": "Quin d’aquests tubs es dilata més amb el mateix salt de temperatura?",
+"o": [
+"Acer",
+"Coure",
+"PP-R sense reforç",
+"Fosa"
+],
+"e": "El plàstic sense reforç es dilata unes deu vegades més que l’acer."
+},
+"es": {
+"q": "¿Cuál de estos tubos se dilata más con el mismo salto de temperatura?",
+"o": [
+"Acero",
+"Cobre",
+"PP-R sin refuerzo",
+"Fundición"
+],
+"e": "El plástico sin refuerzo se dilata unas diez veces más que el acero."
+}
+}
+]
+},
+{
+"id": "q7",
+"lvl": "t",
+"ex": 1,
+"fx": "P · V = n · R · T   ·   a T constant: P₁ · V₁ = P₂ · V₂   (P absolutes)",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"u3",
+"u4"
+],
+"ca": {
+"t": "Gasos: Boyle-Mariotte i gas ideal",
+"s": "Un gas es comprimeix com una molla: si el volum baixa, la pressió puja. És el que fa funcionar el vas d’expansió.",
+"idea": "Un gas és com una molla: si l’estrenys, empeny més fort. L’aigua, en canvi, és com un bloc de ferro: no s’estreny.",
+"c": [
+"Un gas no té volum propi: ocupa tot el recipient i es pot **comprimir**. L’aigua, en canvi, és pràcticament incompressible.",
+"La **llei dels gasos ideals** relaciona pressió, volum i temperatura: P · V = n · R · T. Si una magnitud canvia, les altres s’ajusten. La pressió i la temperatura van sempre en valors **absoluts** (bar absoluts i kelvin).",
+"La **llei de Boyle-Mariotte** n’és el cas a temperatura constant: P₁ · V₁ = P₂ · V₂. Si comprimeixes un gas a la meitat del volum, la seva pressió absoluta es dobla. És la base del **vas d’expansió**: l’aigua que entra comprimeix el gas de l’altra banda de la membrana.",
+"Per això el càlcul del vas suma 1 bar a les pressions del manòmetre: Boyle només funciona amb pressió absoluta. El factor (Pi + 1) / (Pf + 1) és la fracció del vas que el gas encara ocupa quan s’arriba a la pressió final.",
+"A pressió constant, el volum d’un gas creix amb la temperatura absoluta: l’aire calent és menys dens. A pressió atmosfèrica, la densitat de l’aire és aproximadament ρ ≈ 353 / T (kg/m³, T en K). D’aquí surten el tiratge de les xemeneies i la convecció natural."
+],
+"ex": "Un vas de 25 l té una pre-càrrega d’1,5 bar (2,5 bar absoluts). Quan la instal·lació arriba a 2,5 bar (3,5 absoluts), el gas queda en 25 × 2,5 / 3,5 ≈ 17,9 l: el vas ha acceptat uns 7,1 l d’aigua.",
+"err": [
+"Fer Boyle amb pressions de manòmetre: cal sumar-hi 1 bar.",
+"Fer servir graus Celsius a la llei dels gasos: cal kelvin.",
+"Pensar que l’aigua es comprimeix com l’aire."
+],
+"rec": [
+"P · V = n · R · T, sempre amb valors absoluts.",
+"A temperatura constant, P · V es manté.",
+"Vas d’expansió = Boyle-Mariotte."
+],
+"font": "Lleis de Boyle (1662) i Mariotte (1676); equació d’estat dels gasos ideals; UNE-EN 13831 (vasos d’expansió amb membrana)."
+},
+"es": {
+"t": "Gases: Boyle-Mariotte y gas ideal",
+"s": "Un gas se comprime como un muelle: si el volumen baja, la presión sube. Es lo que hace funcionar el vaso de expansión.",
+"idea": "Un gas es como un muelle: si lo aprietas, empuja más fuerte. El agua, en cambio, es como un bloque de hierro: no se aprieta.",
+"c": [
+"Un gas no tiene volumen propio: ocupa todo el recipiente y se puede **comprimir**. El agua, en cambio, es prácticamente incompresible.",
+"La **ley de los gases ideales** relaciona presión, volumen y temperatura: P · V = n · R · T. Si una magnitud cambia, las otras se ajustan. La presión y la temperatura van siempre en valores **absolutos** (bar absolutos y kelvin).",
+"La **ley de Boyle-Mariotte** es el caso a temperatura constante: P₁ · V₁ = P₂ · V₂. Si comprimes un gas a la mitad del volumen, su presión absoluta se duplica. Es la base del **vaso de expansión**: el agua que entra comprime el gas del otro lado de la membrana.",
+"Por eso el cálculo del vaso suma 1 bar a las presiones del manómetro: Boyle solo funciona con presión absoluta. El factor (Pi + 1) / (Pf + 1) es la fracción del vaso que el gas todavía ocupa al llegar a la presión final.",
+"A presión constante, el volumen de un gas crece con la temperatura absoluta: el aire caliente es menos denso. A presión atmosférica, la densidad del aire es aproximadamente ρ ≈ 353 / T (kg/m³, T en K). De aquí salen el tiro de las chimeneas y la convección natural."
+],
+"ex": "Un vaso de 25 l tiene una precarga de 1,5 bar (2,5 bar absolutos). Cuando la instalación llega a 2,5 bar (3,5 absolutos), el gas queda en 25 × 2,5 / 3,5 ≈ 17,9 l: el vaso ha aceptado unos 7,1 l de agua.",
+"err": [
+"Hacer Boyle con presiones de manómetro: hay que sumar 1 bar.",
+"Usar grados Celsius en la ley de los gases: hacen falta kelvin.",
+"Pensar que el agua se comprime como el aire."
+],
+"rec": [
+"P · V = n · R · T, siempre con valores absolutos.",
+"A temperatura constante, P · V se mantiene.",
+"Vaso de expansión = Boyle-Mariotte."
+],
+"font": "Leyes de Boyle (1662) y Mariotte (1676); ecuación de estado de los gases ideales; UNE-EN 13831 (vasos de expansión de membrana)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Un vas té 20 l de gas a 2 bar absoluts. Si la pressió puja a 4 bar absoluts, quin volum ocupa el gas?",
+"o": [
+"40 l",
+"10 l",
+"20 l",
+"5 l"
+],
+"e": "P₁ · V₁ = P₂ · V₂: 2 × 20 = 4 × V₂, i V₂ = 10 l."
+},
+"es": {
+"q": "Un vaso tiene 20 l de gas a 2 bar absolutos. Si la presión sube a 4 bar absolutos, ¿qué volumen ocupa el gas?",
+"o": [
+"40 l",
+"10 l",
+"20 l",
+"5 l"
+],
+"e": "P₁ · V₁ = P₂ · V₂: 2 × 20 = 4 × V₂, y V₂ = 10 l."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Per què el càlcul del vas d’expansió suma 1 bar a les lectures del manòmetre?",
+"o": [
+"Per deixar un marge de seguretat",
+"Perquè Boyle només val amb pressió absoluta",
+"Per compensar la dilatació de l’aigua",
+"Perquè el vas perd 1 bar de pre-càrrega"
+],
+"e": "El manòmetre marca pressió relativa. Boyle-Mariotte treballa amb pressió absoluta, que és la relativa més l’atmosfèrica (≈ 1 bar)."
+},
+"es": {
+"q": "¿Por qué el cálculo del vaso de expansión suma 1 bar a las lecturas del manómetro?",
+"o": [
+"Para dejar un margen de seguridad",
+"Porque Boyle solo vale con presión absoluta",
+"Para compensar la dilatación del agua",
+"Porque el vaso pierde 1 bar de precarga"
+],
+"e": "El manómetro marca presión relativa. Boyle-Mariotte trabaja con presión absoluta, que es la relativa más la atmosférica (≈ 1 bar)."
+}
+}
+]
+},
+{
+"id": "f6",
+"lvl": "b",
+"ex": 1,
+"fx": "E = ρ · g · V   ·   tiratge: Δp = g · h · (ρ₁ − ρ₂)",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"f1"
+],
+"ca": {
+"t": "Principi d’Arquimedes: tiratge i convecció natural",
+"s": "El que és menys dens que el fluid que l’envolta puja. Per això l’aire calent puja, les xemeneies tiren i l’aire s’acumula als punts alts.",
+"idea": "Un globus aerostàtic, una xemeneia i un radiador fan el mateix: el que és més lleuger que el que l’envolta puja.",
+"c": [
+"El **principi d’Arquimedes** diu que un cos dins d’un fluid rep una empenta cap amunt igual al pes del fluid que desplaça: E = ρ · g · V. Si pesa menys que aquest fluid, puja; si pesa més, s’enfonsa.",
+"Funciona també entre parts d’un mateix fluid: l’aire o l’aigua **calents són menys densos** que els freds i per això **pugen**. És la **convecció natural**: l’aire que escalfa un radiador puja i l’aire fred de la finestra baixa.",
+"El **tiratge** d’una xemeneia surt d’aquí: una columna de fums calents pesa menys que la mateixa columna d’aire exterior, i la diferència empeny els fums cap amunt. Com més alta és la xemeneia i més calents van els fums, més tiratge.",
+"A l’aigua passa igual: en un **termosifó** l’aigua calenta puja sola, sense bomba. És el que fa circular els equips solars compactes i el que provoca **circulacions inverses** quan no hi ha vàlvula de retenció.",
+"Les **bombolles d’aire** també pugen: per això els purgadors es posen als punts alts i els separadors d’aire, a la impulsió calenta."
+],
+"ex": "Una xemeneia de 10 m amb fums a 150 °C i aire exterior a 10 °C. Densitats: aire ≈ 353 / 283 ≈ 1,25 kg/m³; fums ≈ 353 / 423 ≈ 0,83 kg/m³. Tiratge ≈ 9,81 × 10 × (1,25 − 0,83) ≈ 40 Pa.",
+"err": [
+"Posar purgadors als punts baixos: l’aire sempre s’acumula a dalt.",
+"Oblidar la vàlvula de retenció on hi pot haver termosifó.",
+"Escurçar una xemeneia de tiratge natural sense tornar-la a calcular."
+],
+"rec": [
+"L’empenta és el pes del fluid desplaçat.",
+"Calent = menys dens = puja.",
+"Tiratge = alçada × diferència de densitats × g."
+],
+"font": "Arquimedes, Sobre els cossos flotants (s. III aC); UNE-EN 13384-1 (càlcul de xemeneies)."
+},
+"es": {
+"t": "Principio de Arquímedes: tiro y convección natural",
+"s": "Lo que es menos denso que el fluido que lo rodea sube. Por eso el aire caliente sube, las chimeneas tiran y el aire se acumula en los puntos altos.",
+"idea": "Un globo aerostático, una chimenea y un radiador hacen lo mismo: lo que es más ligero que lo que lo rodea sube.",
+"c": [
+"El **principio de Arquímedes** dice que un cuerpo dentro de un fluido recibe un empuje hacia arriba igual al peso del fluido que desplaza: E = ρ · g · V. Si pesa menos que ese fluido, sube; si pesa más, se hunde.",
+"Funciona también entre partes de un mismo fluido: el aire o el agua **calientes son menos densos** que los fríos y por eso **suben**. Es la **convección natural**: el aire que calienta un radiador sube y el aire frío de la ventana baja.",
+"El **tiro** de una chimenea sale de aquí: una columna de humos calientes pesa menos que la misma columna de aire exterior, y la diferencia empuja los humos hacia arriba. Cuanto más alta es la chimenea y más calientes van los humos, más tiro.",
+"En el agua pasa lo mismo: en un **termosifón** el agua caliente sube sola, sin bomba. Es lo que hace circular los equipos solares compactos y lo que provoca **circulaciones inversas** cuando no hay válvula de retención.",
+"Las **burbujas de aire** también suben: por eso los purgadores se ponen en los puntos altos y los separadores de aire, en la impulsión caliente."
+],
+"ex": "Una chimenea de 10 m con humos a 150 °C y aire exterior a 10 °C. Densidades: aire ≈ 353 / 283 ≈ 1,25 kg/m³; humos ≈ 353 / 423 ≈ 0,83 kg/m³. Tiro ≈ 9,81 × 10 × (1,25 − 0,83) ≈ 40 Pa.",
+"err": [
+"Poner purgadores en los puntos bajos: el aire siempre se acumula arriba.",
+"Olvidar la válvula de retención donde puede haber termosifón.",
+"Acortar una chimenea de tiro natural sin volver a calcularla."
+],
+"rec": [
+"El empuje es el peso del fluido desplazado.",
+"Caliente = menos denso = sube.",
+"Tiro = altura × diferencia de densidades × g."
+],
+"font": "Arquímedes, Sobre los cuerpos flotantes (s. III a. C.); UNE-EN 13384-1 (cálculo de chimeneas)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Per què els purgadors van als punts alts de la instal·lació?",
+"o": [
+"Perquè allà la pressió és més alta",
+"Perquè l’aire és menys dens i hi puja",
+"Perquè l’aigua hi va més de pressa",
+"Perquè ho demana el fabricant de la bomba"
+],
+"e": "Pel principi d’Arquimedes, l’aire, molt menys dens que l’aigua, puja i s’acumula als punts alts."
+},
+"es": {
+"q": "¿Por qué los purgadores van en los puntos altos de la instalación?",
+"o": [
+"Porque allí la presión es más alta",
+"Porque el aire es menos denso y sube",
+"Porque el agua va allí más deprisa",
+"Porque lo pide el fabricante de la bomba"
+],
+"e": "Por el principio de Arquímedes, el aire, mucho menos denso que el agua, sube y se acumula en los puntos altos."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Què passa amb el tiratge d’una xemeneia si és més alta (amb els mateixos fums)?",
+"o": [
+"Augmenta",
+"Disminueix",
+"No canvia",
+"Desapareix"
+],
+"e": "Δp = g · h · (ρ aire − ρ fums): més alçada, més tiratge."
+},
+"es": {
+"q": "¿Qué pasa con el tiro de una chimenea si es más alta (con los mismos humos)?",
+"o": [
+"Aumenta",
+"Disminuye",
+"No cambia",
+"Desaparece"
+],
+"e": "Δp = g · h · (ρ aire − ρ humos): más altura, más tiro."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Què és un termosifó?",
+"o": [
+"Circulació natural per diferència de densitat",
+"Un sifó que evita les males olors al desguàs",
+"Un termòstat de seguretat de la caldera",
+"Una bomba de calor petita per a ACS"
+],
+"e": "L’aigua calenta, menys densa, puja i la freda baixa: circula sola, sense bomba."
+},
+"es": {
+"q": "¿Qué es un termosifón?",
+"o": [
+"Circulación natural por diferencia de densidad",
+"Un sifón que evita los malos olores del desagüe",
+"Un termostato de seguridad de la caldera",
+"Una bomba de calor pequeña para ACS"
+],
+"e": "El agua caliente, menos densa, sube y la fría baja: circula sola, sin bomba."
+}
+}
+]
+},
+{
+"id": "f7",
+"lvl": "t",
+"ex": 1,
+"fx": "Δp = f · (L / D) · ρ · v² / 2",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"f4",
+"f5"
+],
+"ca": {
+"t": "Darcy-Weisbach: la pèrdua de càrrega en números",
+"s": "La fórmula que hi ha darrere de les taules de Pa/m: la pèrdua creix amb la longitud i amb el quadrat de la velocitat, i baixa amb el diàmetre.",
+"idea": "Com més llarg i estret és el tub i més de pressa hi corre l’aigua, més pressió es perd. La velocitat compta doble perquè va al quadrat.",
+"c": [
+"L’**equació de Darcy-Weisbach** calcula la pèrdua de pressió per fregament en un tub recte. És la que fan servir les taules de Pa/m, els programes de càlcul i el càlcul encadenat d’aquesta eina.",
+"La pèrdua creix amb la **longitud (L)** i amb el **quadrat de la velocitat (v²)**, i baixa amb el **diàmetre interior (D)**. Com que la velocitat és proporcional al cabal, la pèrdua creix aproximadament amb el **quadrat del cabal**: d’aquí surt la regla Δp ∝ Q².",
+"El **factor de fricció (f)** depèn del nombre de Reynolds i de la **rugositat relativa** del tub (ε / D). En flux laminar, f = 64 / Re; en turbulent es llegeix al **diagrama de Moody** o es calcula amb les fórmules de Colebrook o Swamee-Jain. En canonades d’HVAC sol estar entre 0,02 i 0,04.",
+"Per als accessoris es fa servir una fórmula germana: Δp = K · ρ · v² / 2, amb un coeficient K per a cada colze, te o vàlvula. També creixen amb el quadrat de la velocitat.",
+"Conseqüència pràctica: amb el mateix cabal, la pèrdua va aproximadament amb 1 / D⁵. Passar d’un acer DN32 a un DN25 multiplica la pèrdua gairebé per quatre."
+],
+"ex": "Tub d’acer DN25 (diàmetre interior ≈ 27,3 mm) amb aigua a 60 °C a 1 m/s: Re ≈ 57.000 i f ≈ 0,026. Δp ≈ 0,026 × (1 / 0,0273) × 983 × 1² / 2 ≈ 460 Pa/m, massa per a una distribució. A 0,6 m/s baixa a uns 175 Pa/m.",
+"err": [
+"Pensar que doblar el cabal dobla la pèrdua: la multiplica per quatre.",
+"Fer servir el diàmetre nominal en lloc de l’interior.",
+"Oblidar els accessoris, que sovint pesen tant com el tub recte."
+],
+"rec": [
+"Δp = f · (L / D) · ρ · v² / 2.",
+"La pèrdua va amb el quadrat de la velocitat.",
+"f depèn de Reynolds i de la rugositat."
+],
+"font": "Equació de Darcy-Weisbach (H. Darcy 1857, J. Weisbach 1845); P. K. Swamee i A. K. Jain (1976); L. F. Moody (1944)."
+},
+"es": {
+"t": "Darcy-Weisbach: la pérdida de carga en números",
+"s": "La fórmula que hay detrás de las tablas de Pa/m: la pérdida crece con la longitud y con el cuadrado de la velocidad, y baja con el diámetro.",
+"idea": "Cuanto más largo y estrecho es el tubo y más deprisa corre el agua, más presión se pierde. La velocidad cuenta doble porque va al cuadrado.",
+"c": [
+"La **ecuación de Darcy-Weisbach** calcula la pérdida de presión por rozamiento en un tubo recto. Es la que usan las tablas de Pa/m, los programas de cálculo y el cálculo encadenado de esta herramienta.",
+"La pérdida crece con la **longitud (L)** y con el **cuadrado de la velocidad (v²)**, y baja con el **diámetro interior (D)**. Como la velocidad es proporcional al caudal, la pérdida crece aproximadamente con el **cuadrado del caudal**: de aquí sale la regla Δp ∝ Q².",
+"El **factor de fricción (f)** depende del número de Reynolds y de la **rugosidad relativa** del tubo (ε / D). En flujo laminar, f = 64 / Re; en turbulento se lee en el **diagrama de Moody** o se calcula con las fórmulas de Colebrook o Swamee-Jain. En tuberías de HVAC suele estar entre 0,02 y 0,04.",
+"Para los accesorios se usa una fórmula hermana: Δp = K · ρ · v² / 2, con un coeficiente K para cada codo, te o válvula. También crecen con el cuadrado de la velocidad.",
+"Consecuencia práctica: con el mismo caudal, la pérdida va aproximadamente con 1 / D⁵. Pasar de un acero DN32 a un DN25 multiplica la pérdida casi por cuatro."
+],
+"ex": "Tubo de acero DN25 (diámetro interior ≈ 27,3 mm) con agua a 60 °C a 1 m/s: Re ≈ 57.000 y f ≈ 0,026. Δp ≈ 0,026 × (1 / 0,0273) × 983 × 1² / 2 ≈ 460 Pa/m, demasiado para una distribución. A 0,6 m/s baja a unos 175 Pa/m.",
+"err": [
+"Pensar que duplicar el caudal duplica la pérdida: la multiplica por cuatro.",
+"Usar el diámetro nominal en lugar del interior.",
+"Olvidar los accesorios, que a menudo pesan tanto como el tubo recto."
+],
+"rec": [
+"Δp = f · (L / D) · ρ · v² / 2.",
+"La pérdida va con el cuadrado de la velocidad.",
+"f depende de Reynolds y de la rugosidad."
+],
+"font": "Ecuación de Darcy-Weisbach (H. Darcy 1857, J. Weisbach 1845); P. K. Swamee y A. K. Jain (1976); L. F. Moody (1944)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Si el cabal d’un tub es dobla, la pèrdua de càrrega aproximadament…",
+"o": [
+"es dobla",
+"es multiplica per quatre",
+"es manté",
+"es redueix a la meitat"
+],
+"e": "Darcy-Weisbach: Δp va amb v², i v amb el cabal. Doble cabal, quatre vegades la pèrdua."
+},
+"es": {
+"q": "Si el caudal de un tubo se duplica, la pérdida de carga aproximadamente…",
+"o": [
+"se duplica",
+"se multiplica por cuatro",
+"se mantiene",
+"se reduce a la mitad"
+],
+"e": "Darcy-Weisbach: Δp va con v², y v con el caudal. Doble caudal, cuatro veces la pérdida."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Què és la f de la fórmula de Darcy-Weisbach?",
+"o": [
+"El factor de fricció del tub",
+"La freqüència de la bomba",
+"El cabal del circuit",
+"La força de l’aigua sobre el tub"
+],
+"e": "f és el factor de fricció: depèn del nombre de Reynolds i de la rugositat relativa del tub."
+},
+"es": {
+"q": "¿Qué es la f de la fórmula de Darcy-Weisbach?",
+"o": [
+"El factor de fricción del tubo",
+"La frecuencia de la bomba",
+"El caudal del circuito",
+"La fuerza del agua sobre el tubo"
+],
+"e": "f es el factor de fricción: depende del número de Reynolds y de la rugosidad relativa del tubo."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Quin diàmetre cal posar a la fórmula?",
+"o": [
+"El nominal (DN)",
+"L’interior",
+"L’exterior",
+"El de la rosca"
+],
+"e": "L’aigua circula pel diàmetre interior, que depèn del gruix de paret i no coincideix amb el DN."
+},
+"es": {
+"q": "¿Qué diámetro hay que poner en la fórmula?",
+"o": [
+"El nominal (DN)",
+"El interior",
+"El exterior",
+"El de la rosca"
+],
+"e": "El agua circula por el diámetro interior, que depende del espesor de pared y no coincide con el DN."
+}
+}
+]
+},
+{
+"id": "tc5",
+"lvl": "b",
+"ex": 1,
+"fx": "Q = λ · A · ΔT / e   ·   R = e / λ   ·   U = 1 / ΣR",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"tc1"
+],
+"ca": {
+"t": "Llei de Fourier: la conducció",
+"s": "La calor que travessa una paret és proporcional a la conductivitat, a la superfície i a la diferència de temperatura, i inversament proporcional al gruix.",
+"idea": "Una paret és com un colador de calor: com més gruixuda és i pitjor condueix, menys calor deixa passar.",
+"c": [
+"La **llei de Fourier** diu quanta calor passa per conducció a través d’una capa: és proporcional a la **conductivitat (λ)**, a la **superfície (A)** i a la **diferència de temperatura (ΔT)** entre les dues cares, i inversament proporcional al **gruix (e)**.",
+"Doblar el gruix d’aïllament d’una paret plana **divideix per dos** la calor que hi passa. En un tub no és exactament així, perquè la superfície exterior creix amb el gruix, però la idea és la mateixa.",
+"Cada capa té una **resistència tèrmica** R = e / λ (m²·K/W). Les resistències de capes posades una darrere l’altra **se sumen**, i el **coeficient U** del conjunt és 1 / ΣR, sumant també les resistències superficials de l’aire de cada costat.",
+"És la mateixa forma que la llei d’Ohm: la diferència de temperatura fa de tensió, la calor fa de corrent i e / λ fa de resistència."
+],
+"ex": "Una placa d’aïllant d’1 m², 50 mm de gruix i λ = 0,04 W/m·K, amb 20 K de diferència: Q = 0,04 × 1 × 20 / 0,05 = 16 W. Amb 100 mm, 8 W.",
+"err": [
+"Posar el gruix en mil·límetres: a la fórmula va en metres.",
+"Sumar conductivitats de capes en lloc de sumar resistències.",
+"Pensar que l’aïllant «fa» fred o calor: només frena el pas."
+],
+"rec": [
+"Q = λ · A · ΔT / e.",
+"R = e / λ; en sèrie, se sumen.",
+"U = 1 / ΣR."
+],
+"font": "J. Fourier, Théorie analytique de la chaleur (1822); UNE-EN ISO 6946 (resistència i transmitància tèrmica)."
+},
+"es": {
+"t": "Ley de Fourier: la conducción",
+"s": "El calor que atraviesa una pared es proporcional a la conductividad, a la superficie y a la diferencia de temperatura, e inversamente proporcional al espesor.",
+"idea": "Una pared es como un colador de calor: cuanto más gruesa es y peor conduce, menos calor deja pasar.",
+"c": [
+"La **ley de Fourier** dice cuánto calor pasa por conducción a través de una capa: es proporcional a la **conductividad (λ)**, a la **superficie (A)** y a la **diferencia de temperatura (ΔT)** entre las dos caras, e inversamente proporcional al **espesor (e)**.",
+"Duplicar el espesor de aislamiento de una pared plana **divide por dos** el calor que pasa. En un tubo no es exactamente así, porque la superficie exterior crece con el espesor, pero la idea es la misma.",
+"Cada capa tiene una **resistencia térmica** R = e / λ (m²·K/W). Las resistencias de capas puestas una detrás de otra **se suman**, y el **coeficiente U** del conjunto es 1 / ΣR, sumando también las resistencias superficiales del aire de cada lado.",
+"Es la misma forma que la ley de Ohm: la diferencia de temperatura hace de tensión, el calor hace de corriente y e / λ hace de resistencia."
+],
+"ex": "Una placa de aislante de 1 m², 50 mm de espesor y λ = 0,04 W/m·K, con 20 K de diferencia: Q = 0,04 × 1 × 20 / 0,05 = 16 W. Con 100 mm, 8 W.",
+"err": [
+"Poner el espesor en milímetros: en la fórmula va en metros.",
+"Sumar conductividades de capas en lugar de sumar resistencias.",
+"Pensar que el aislante «hace» frío o calor: solo frena el paso."
+],
+"rec": [
+"Q = λ · A · ΔT / e.",
+"R = e / λ; en serie, se suman.",
+"U = 1 / ΣR."
+],
+"font": "J. Fourier, Théorie analytique de la chaleur (1822); UNE-EN ISO 6946 (resistencia y transmitancia térmica)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Per una paret passen 40 W. Si dobles el gruix de l’aïllant (mateix material), quant en passarà aproximadament?",
+"o": [
+"80 W",
+"20 W",
+"10 W",
+"40 W"
+],
+"e": "Llei de Fourier: la calor és inversament proporcional al gruix. Doble gruix, meitat de calor."
+},
+"es": {
+"q": "Por una pared pasan 40 W. Si duplicas el espesor del aislante (mismo material), ¿cuánto pasará aproximadamente?",
+"o": [
+"80 W",
+"20 W",
+"10 W",
+"40 W"
+],
+"e": "Ley de Fourier: el calor es inversamente proporcional al espesor. Doble espesor, mitad de calor."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Com es combinen les capes d’un mur per calcular-ne la U?",
+"o": [
+"Se sumen les conductivitats λ",
+"Se sumen les resistències e / λ",
+"Es multipliquen les U de cada capa",
+"Es fa la mitjana de les U"
+],
+"e": "Les resistències en sèrie se sumen i U = 1 / ΣR."
+},
+"es": {
+"q": "¿Cómo se combinan las capas de un muro para calcular su U?",
+"o": [
+"Se suman las conductividades λ",
+"Se suman las resistencias e / λ",
+"Se multiplican las U de cada capa",
+"Se hace la media de las U"
+],
+"e": "Las resistencias en serie se suman y U = 1 / ΣR."
+}
+}
+]
+},
+{
+"id": "tc6",
+"lvl": "b",
+"ex": 1,
+"fx": "Q = h · A · (T₁ − T₂)",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"tc1"
+],
+"ca": {
+"t": "Llei de refredament de Newton: la convecció",
+"s": "Una superfície cedeix calor a l’aire o a l’aigua que la toca en proporció a la superfície i a la diferència de temperatura. Si el fluid es mou, molta més.",
+"idea": "Bufar la sopa la refreda més de pressa: no canvies la temperatura de l’aire, però el mous i puges la h.",
+"c": [
+"La **llei de refredament de Newton** diu que la calor que una superfície cedeix a un fluid és proporcional a la **superfície (A)** i a la **diferència de temperatura** entre la superfície i el fluid. El factor és el **coeficient de convecció (h)**.",
+"La h depèn sobretot de **com es mou el fluid**: aire quiet (convecció natural), 5–10 W/m²·K; aire amb ventilador, 10–100; aigua circulant per un tub, de 500 a 10.000. L’aigua treu molta més calor que l’aire.",
+"Per això un **fan-coil** dona molta més potència que un radiador de la mateixa mida: el ventilador puja la h de l’aire. I per això un fan-coil a velocitat baixa, o amb el filtre brut, dona menys potència.",
+"En un intercanviador hi ha una convecció a cada costat i una conducció a la paret. El **coeficient global U** les combina i queda limitat pel costat pitjor, que sol ser el de l’aire. Per això les bateries aigua-aire porten aletes: compensen amb superfície la h baixa de l’aire.",
+"La h també depèn del règim: amb flux turbulent és molt més alta que amb flux laminar."
+],
+"ex": "Un radiador amb 1,5 m² de superfície a 60 °C en una sala a 20 °C, amb h ≈ 6 W/m²·K: Q ≈ 6 × 1,5 × 40 = 360 W per convecció. A sobre hi ha la part que cedeix per radiació.",
+"err": [
+"Pensar que un ventilador «fa fred»: només puja la h.",
+"Oblidar que la brutícia i la calç fan baixar la transmissió.",
+"Comparar emissors només per superfície, sense mirar si la convecció és natural o forçada."
+],
+"rec": [
+"Q = h · A · ΔT.",
+"Moure el fluid puja la h.",
+"L’aire té una h molt més baixa que l’aigua."
+],
+"font": "I. Newton (1701); valors orientatius de h de manuals de transmissió de calor (Incropera, Fundamentals of Heat and Mass Transfer)."
+},
+"es": {
+"t": "Ley de enfriamiento de Newton: la convección",
+"s": "Una superficie cede calor al aire o al agua que la toca en proporción a la superficie y a la diferencia de temperatura. Si el fluido se mueve, mucho más.",
+"idea": "Soplar la sopa la enfría más deprisa: no cambias la temperatura del aire, pero lo mueves y subes la h.",
+"c": [
+"La **ley de enfriamiento de Newton** dice que el calor que una superficie cede a un fluido es proporcional a la **superficie (A)** y a la **diferencia de temperatura** entre la superficie y el fluido. El factor es el **coeficiente de convección (h)**.",
+"La h depende sobre todo de **cómo se mueve el fluido**: aire quieto (convección natural), 5–10 W/m²·K; aire con ventilador, 10–100; agua circulando por un tubo, de 500 a 10.000. El agua saca mucho más calor que el aire.",
+"Por eso un **fan-coil** da mucha más potencia que un radiador del mismo tamaño: el ventilador sube la h del aire. Y por eso un fan-coil a velocidad baja, o con el filtro sucio, da menos potencia.",
+"En un intercambiador hay una convección a cada lado y una conducción en la pared. El **coeficiente global U** las combina y queda limitado por el lado peor, que suele ser el del aire. Por eso las baterías agua-aire llevan aletas: compensan con superficie la h baja del aire.",
+"La h también depende del régimen: con flujo turbulento es mucho más alta que con flujo laminar."
+],
+"ex": "Un radiador con 1,5 m² de superficie a 60 °C en una sala a 20 °C, con h ≈ 6 W/m²·K: Q ≈ 6 × 1,5 × 40 = 360 W por convección. Además está la parte que cede por radiación.",
+"err": [
+"Pensar que un ventilador «hace frío»: solo sube la h.",
+"Olvidar que la suciedad y la cal hacen bajar la transmisión.",
+"Comparar emisores solo por superficie, sin mirar si la convección es natural o forzada."
+],
+"rec": [
+"Q = h · A · ΔT.",
+"Mover el fluido sube la h.",
+"El aire tiene una h mucho más baja que el agua."
+],
+"font": "I. Newton (1701); valores orientativos de h de manuales de transmisión de calor (Incropera, Fundamentals of Heat and Mass Transfer)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Per què un fan-coil dona més potència que un radiador de mida semblant?",
+"o": [
+"Perquè l’aigua hi va més calenta",
+"Perquè el ventilador puja la h de l’aire",
+"Perquè el seu metall condueix millor",
+"Perquè té més aigua a dins"
+],
+"e": "Llei de Newton: Q = h · A · ΔT. Amb aire forçat, la h és molt més alta que amb convecció natural."
+},
+"es": {
+"q": "¿Por qué un fan-coil da más potencia que un radiador de tamaño parecido?",
+"o": [
+"Porque el agua va más caliente",
+"Porque el ventilador sube la h del aire",
+"Porque su metal conduce mejor",
+"Porque tiene más agua dentro"
+],
+"e": "Ley de Newton: Q = h · A · ΔT. Con aire forzado, la h es mucho más alta que con convección natural."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "En una bateria aigua-aire, quin costat limita la transmissió de calor?",
+"o": [
+"El de l’aigua",
+"El de l’aire",
+"La paret metàl·lica",
+"Cap: són iguals"
+],
+"e": "L’aire té una h molt més baixa; per això la bateria porta aletes al costat de l’aire."
+},
+"es": {
+"q": "En una batería agua-aire, ¿qué lado limita la transmisión de calor?",
+"o": [
+"El del agua",
+"El del aire",
+"La pared metálica",
+"Ninguno: son iguales"
+],
+"e": "El aire tiene una h mucho más baja; por eso la batería lleva aletas en el lado del aire."
+}
+}
+]
+},
+{
+"id": "tc7",
+"lvl": "t",
+"ex": 1,
+"fx": "Q = ε · σ · A · (T₁⁴ − T₂⁴)   ·   σ = 5,67 · 10⁻⁸",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"tc1",
+"u4"
+],
+"ca": {
+"t": "Llei de Stefan-Boltzmann: la radiació",
+"s": "Tota superfície emet radiació infraroja, i molt més com més calenta és: l’energia va amb la quarta potència de la temperatura absoluta.",
+"idea": "Notes la calor d’una foguera a la cara encara que l’aire sigui fred: és radiació, i no necessita aire per arribar-te.",
+"c": [
+"Tota superfície emet **radiació infraroja** segons la seva temperatura. La **llei de Stefan-Boltzmann** diu que l’energia emesa creix amb la **quarta potència de la temperatura absoluta**, en kelvin.",
+"Entre dues superfícies que es veuen, l’intercanvi net és aproximadament ε · σ · A · (T₁⁴ − T₂⁴). La **σ** és una constant universal i l’**emissivitat (ε)** diu com d’ideal és la superfície: pintura, maó o vidre ≈ 0,9; metall polit, 0,05–0,1.",
+"Com que va amb la quarta potència, la radiació pesa més com més calenta és la superfície. Un terra radiant a 27 °C ja cedeix més o menys la meitat de la calor per radiació; una flama o un tub de fums molt calent, la major part.",
+"Les superfícies **metàl·liques brillants** emeten i absorbeixen poc: per això alguns aïllaments porten acabat d’alumini i els captadors solars tenen recobriments selectius, que absorbeixen molt el sol i emeten poc.",
+"La radiació explica per què la **temperatura de les parets** compta per al confort (la temperatura operativa) i, juntament amb la convecció natural, per què la potència d’un radiador creix més de pressa que el ΔT (l’exponent 1,3)."
+],
+"ex": "1 m² de terra radiant a 27 °C davant de parets a 20 °C, amb ε = 0,9: Q = 0,9 × 5,67 · 10⁻⁸ × (300,15⁴ − 293,15⁴) ≈ 37 W. A més hi ha la part de convecció.",
+"err": [
+"Fer servir °C a la fórmula: la quarta potència exigeix kelvin.",
+"Pensar que la radiació necessita aire per viatjar.",
+"Oblidar l’efecte de les parets fredes en el confort."
+],
+"rec": [
+"Q = ε · σ · A · (T₁⁴ − T₂⁴).",
+"Temperatures sempre en kelvin.",
+"Superfícies brillants: poca emissió."
+],
+"font": "J. Stefan (1879) i L. Boltzmann (1884); valor de σ segons CODATA."
+},
+"es": {
+"t": "Ley de Stefan-Boltzmann: la radiación",
+"s": "Toda superficie emite radiación infrarroja, y mucho más cuanto más caliente está: la energía va con la cuarta potencia de la temperatura absoluta.",
+"idea": "Notas el calor de una hoguera en la cara aunque el aire esté frío: es radiación, y no necesita aire para llegarte.",
+"c": [
+"Toda superficie emite **radiación infrarroja** según su temperatura. La **ley de Stefan-Boltzmann** dice que la energía emitida crece con la **cuarta potencia de la temperatura absoluta**, en kelvin.",
+"Entre dos superficies que se ven, el intercambio neto es aproximadamente ε · σ · A · (T₁⁴ − T₂⁴). La **σ** es una constante universal y la **emisividad (ε)** dice lo ideal que es la superficie: pintura, ladrillo o vidrio ≈ 0,9; metal pulido, 0,05–0,1.",
+"Como va con la cuarta potencia, la radiación pesa más cuanto más caliente está la superficie. Un suelo radiante a 27 °C ya cede más o menos la mitad del calor por radiación; una llama o un tubo de humos muy caliente, la mayor parte.",
+"Las superficies **metálicas brillantes** emiten y absorben poco: por eso algunos aislamientos llevan acabado de aluminio y los captadores solares tienen recubrimientos selectivos, que absorben mucho el sol y emiten poco.",
+"La radiación explica por qué la **temperatura de las paredes** cuenta para el confort (la temperatura operativa) y, junto con la convección natural, por qué la potencia de un radiador crece más deprisa que el ΔT (el exponente 1,3)."
+],
+"ex": "1 m² de suelo radiante a 27 °C frente a paredes a 20 °C, con ε = 0,9: Q = 0,9 × 5,67 · 10⁻⁸ × (300,15⁴ − 293,15⁴) ≈ 37 W. Además está la parte de convección.",
+"err": [
+"Usar °C en la fórmula: la cuarta potencia exige kelvin.",
+"Pensar que la radiación necesita aire para viajar.",
+"Olvidar el efecto de las paredes frías en el confort."
+],
+"rec": [
+"Q = ε · σ · A · (T₁⁴ − T₂⁴).",
+"Temperaturas siempre en kelvin.",
+"Superficies brillantes: poca emisión."
+],
+"font": "J. Stefan (1879) y L. Boltzmann (1884); valor de σ según CODATA."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "A la llei de Stefan-Boltzmann, en quines unitats va la temperatura?",
+"o": [
+"°C",
+"K",
+"°F",
+"Qualsevol, si és una diferència"
+],
+"e": "Va elevada a la quarta: cal la temperatura absoluta, en kelvin."
+},
+"es": {
+"q": "En la ley de Stefan-Boltzmann, ¿en qué unidades va la temperatura?",
+"o": [
+"°C",
+"K",
+"°F",
+"Cualquiera, si es una diferencia"
+],
+"e": "Va elevada a la cuarta: hace falta la temperatura absoluta, en kelvin."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Per què alguns aïllaments de canonada porten acabat d’alumini brillant?",
+"o": [
+"L’alumini aïlla més que l’escuma",
+"Té emissivitat baixa i radia poc",
+"Dura més que el PVC al sol",
+"Ho exigeix la llei de Fourier"
+],
+"e": "Un metall brillant té una emissivitat molt baixa: perd poca calor per radiació."
+},
+"es": {
+"q": "¿Por qué algunos aislamientos de tubería llevan acabado de aluminio brillante?",
+"o": [
+"El aluminio aísla más que la espuma",
+"Tiene emisividad baja y radia poco",
+"Dura más que el PVC al sol",
+"Lo exige la ley de Fourier"
+],
+"e": "Un metal brillante tiene una emisividad muy baja: pierde poco calor por radiación."
+}
+},
+{
+"a": 3,
+"ca": {
+"q": "Si la temperatura absoluta d’una superfície es dobla, l’energia que emet es multiplica per…",
+"o": [
+"2",
+"4",
+"8",
+"16"
+],
+"e": "Va amb la quarta potència: 2⁴ = 16."
+},
+"es": {
+"q": "Si la temperatura absoluta de una superficie se duplica, la energía que emite se multiplica por…",
+"o": [
+"2",
+"4",
+"8",
+"16"
+],
+"e": "Va con la cuarta potencia: 2⁴ = 16."
+}
+}
+]
+},
+{
+"id": "el9",
+"lvl": "t",
+"ex": 1,
+"fx": "Nus: Σ I entrants = Σ I sortints   ·   Malla: Σ V fonts = Σ V caigudes",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"el1"
+],
+"ca": {
+"t": "Lleis de Kirchhoff: sèrie i paral·lel",
+"s": "El corrent que entra en un punt n’ha de sortir, i la tensió d’una font es reparteix entre el que alimenta. Amb això s’entenen els circuits en sèrie i en paral·lel.",
+"idea": "El corrent és com l’aigua: el que entra en una te surt pels altres costats, i en un circuit tancat la pressió que dona la bomba es gasta tota en les pèrdues.",
+"c": [
+"La **primera llei de Kirchhoff** (dels nusos): tot el corrent que arriba a un punt n’ha de sortir. És la conservació de la càrrega, igual que la continuïtat ho és de l’aigua en una te.",
+"La **segona llei** (de les malles): en un circuit tancat, la tensió que donen les fonts és igual a la suma de les caigudes de tensió dels elements.",
+"**En sèrie** (un darrere l’altre) passa el **mateix corrent** per tots els elements i les tensions se sumen. **En paral·lel** tots tenen la **mateixa tensió** i els corrents se sumen.",
+"Un **llaç de 4–20 mA** és un circuit en sèrie: el mateix corrent passa pel transmissor, pel cable i per l’entrada del controlador. Es pot llegir com a tensió amb una resistència: 20 mA × 250 Ω = 5 V.",
+"Els **actuadors d’un transformador** de 24 V estan en paral·lel: tots reben 24 V i el transformador ha de donar la suma dels corrents. Hidràulica i electricitat s’assemblen: bombes en sèrie sumen alçades com piles en sèrie sumen tensions."
+],
+"ex": "Tres actuadors de 24 V AC de 5 VA cadascun, en paral·lel: cadascun consumeix 5 / 24 ≈ 0,21 A, i el transformador n’ha de donar uns 0,63 A (15 VA), més marge.",
+"err": [
+"Connectar en sèrie equips que necessiten tota la tensió.",
+"Dimensionar el transformador amb el consum d’un sol actuador.",
+"Posar dues entrades de 4–20 mA en paral·lel: el corrent es reparteix i les lectures surten falses."
+],
+"rec": [
+"Nus: el que entra surt.",
+"Sèrie: mateix corrent. Paral·lel: mateixa tensió.",
+"Un llaç de 4–20 mA és un circuit en sèrie."
+],
+"font": "G. Kirchhoff (1845); IEC 60381-1 (senyals analògics de corrent per a control de processos)."
+},
+"es": {
+"t": "Leyes de Kirchhoff: serie y paralelo",
+"s": "La corriente que entra en un punto tiene que salir, y la tensión de una fuente se reparte entre lo que alimenta. Con esto se entienden los circuitos en serie y en paralelo.",
+"idea": "La corriente es como el agua: lo que entra en una te sale por los otros lados, y en un circuito cerrado la presión que da la bomba se gasta toda en las pérdidas.",
+"c": [
+"La **primera ley de Kirchhoff** (de los nudos): toda la corriente que llega a un punto tiene que salir. Es la conservación de la carga, igual que la continuidad lo es del agua en una te.",
+"La **segunda ley** (de las mallas): en un circuito cerrado, la tensión que dan las fuentes es igual a la suma de las caídas de tensión de los elementos.",
+"**En serie** (uno detrás de otro) pasa la **misma corriente** por todos los elementos y las tensiones se suman. **En paralelo** todos tienen la **misma tensión** y las corrientes se suman.",
+"Un **lazo de 4–20 mA** es un circuito en serie: la misma corriente pasa por el transmisor, por el cable y por la entrada del controlador. Se puede leer como tensión con una resistencia: 20 mA × 250 Ω = 5 V.",
+"Los **actuadores de un transformador** de 24 V están en paralelo: todos reciben 24 V y el transformador tiene que dar la suma de las corrientes. Hidráulica y electricidad se parecen: bombas en serie suman alturas como pilas en serie suman tensiones."
+],
+"ex": "Tres actuadores de 24 V AC de 5 VA cada uno, en paralelo: cada uno consume 5 / 24 ≈ 0,21 A, y el transformador tiene que dar unos 0,63 A (15 VA), más margen.",
+"err": [
+"Conectar en serie equipos que necesitan toda la tensión.",
+"Dimensionar el transformador con el consumo de un solo actuador.",
+"Poner dos entradas de 4–20 mA en paralelo: la corriente se reparte y las lecturas salen falsas."
+],
+"rec": [
+"Nudo: lo que entra sale.",
+"Serie: misma corriente. Paralelo: misma tensión.",
+"Un lazo de 4–20 mA es un circuito en serie."
+],
+"font": "G. Kirchhoff (1845); IEC 60381-1 (señales analógicas de corriente para control de procesos)."
+},
+"q": [
+{
+"a": 2,
+"ca": {
+"q": "En un llaç de 4–20 mA amb transmissor, cable i controlador, on és més gran el corrent?",
+"o": [
+"Al transmissor",
+"Al controlador",
+"És igual a tots els punts",
+"Al cable"
+],
+"e": "És un circuit en sèrie: pel nus no es perd corrent, i el mateix corrent passa per tots els elements."
+},
+"es": {
+"q": "En un lazo de 4–20 mA con transmisor, cable y controlador, ¿dónde es mayor la corriente?",
+"o": [
+"En el transmisor",
+"En el controlador",
+"Es igual en todos los puntos",
+"En el cable"
+],
+"e": "Es un circuito en serie: no se pierde corriente, y la misma corriente pasa por todos los elementos."
+}
+},
+{
+"a": 2,
+"ca": {
+"q": "Quatre actuadors de 0,25 A en paral·lel. Quant corrent ha de donar el transformador?",
+"o": [
+"0,25 A",
+"0,5 A",
+"1 A",
+"4 A"
+],
+"e": "En paral·lel els corrents se sumen: 4 × 0,25 = 1 A."
+},
+"es": {
+"q": "Cuatro actuadores de 0,25 A en paralelo. ¿Cuánta corriente tiene que dar el transformador?",
+"o": [
+"0,25 A",
+"0,5 A",
+"1 A",
+"4 A"
+],
+"e": "En paralelo las corrientes se suman: 4 × 0,25 = 1 A."
+}
+}
+]
+},
+{
+"id": "el8",
+"lvl": "b",
+"ex": 1,
+"fx": "P = I² · R   ·   R cable = ρ · L / S",
+"fig": "",
+"sim": "",
+"vid": "",
+"pre": [
+"el1",
+"el2"
+],
+"ca": {
+"t": "Efecte Joule: per què s’escalfen els cables",
+"s": "Tot corrent que passa per una resistència en fa calor, i molta més com més corrent: va amb el quadrat. Per això es dimensionen els cables.",
+"idea": "El corrent que passa per un cable és com l’aigua que frega un tub: una part de l’energia es perd en forma de calor.",
+"c": [
+"Quan el corrent travessa una resistència, una part de l’energia elèctrica es converteix en calor. És l’**efecte Joule**: P = I² · R.",
+"Com que va amb el **quadrat del corrent**, doblar el corrent quadruplica l’escalfament. Per això els cables es dimensionen segons el corrent i els magnetotèrmics tallen quan n’hi passa massa.",
+"La resistència d’un cable és R = ρ · L / S: com més llarg i més prim, més resistència. Per al coure ρ ≈ 0,0175 Ω·mm²/m. En una línia llarga aquesta resistència també fa **caiguda de tensió**: l’equip rep menys volts dels que surten del quadre.",
+"L’efecte Joule també és útil: les **resistències elèctriques** d’escalfadors d’ACS, els cables calefactors antigel i els fusibles funcionen així. Converteixen el 100 % de l’electricitat en calor, però una bomba de calor en dona 3 o 4 vegades més per cada kWh.",
+"Una connexió fluixa té més resistència de contacte i s’escalfa: és una causa típica de borns cremats."
+],
+"ex": "Una línia de 20 m (40 m d’anada i tornada) amb cable d’1,5 mm²: R = 0,0175 × 40 / 1,5 ≈ 0,47 Ω. Amb 10 A es perden 10² × 0,47 ≈ 47 W en calor i cauen uns 4,7 V, un 2 % de 230 V.",
+"err": [
+"Allargar una línia sense revisar la secció del cable.",
+"Deixar borns mal estrets: s’escalfen i es cremen.",
+"Creure que una resistència és la manera més eficient d’escalfar perquè fa el 100 %."
+],
+"rec": [
+"P = I² · R.",
+"Doble corrent, quatre vegades la calor.",
+"Cable llarg: més resistència i més caiguda de tensió."
+],
+"font": "J. P. Joule (1841); REBT, ITC-BT-19 (seccions i caiguda de tensió en instal·lacions interiors)."
+},
+"es": {
+"t": "Efecto Joule: por qué se calientan los cables",
+"s": "Toda corriente que pasa por una resistencia produce calor, y mucho más cuanta más corriente: va con el cuadrado. Por eso se dimensionan los cables.",
+"idea": "La corriente que pasa por un cable es como el agua que roza un tubo: una parte de la energía se pierde en forma de calor.",
+"c": [
+"Cuando la corriente atraviesa una resistencia, una parte de la energía eléctrica se convierte en calor. Es el **efecto Joule**: P = I² · R.",
+"Como va con el **cuadrado de la corriente**, duplicar la corriente cuadruplica el calentamiento. Por eso los cables se dimensionan según la corriente y los magnetotérmicos cortan cuando pasa demasiada.",
+"La resistencia de un cable es R = ρ · L / S: cuanto más largo y más fino, más resistencia. Para el cobre ρ ≈ 0,0175 Ω·mm²/m. En una línea larga esta resistencia también produce **caída de tensión**: el equipo recibe menos voltios de los que salen del cuadro.",
+"El efecto Joule también es útil: las **resistencias eléctricas** de termos de ACS, los cables calefactores antihielo y los fusibles funcionan así. Convierten el 100 % de la electricidad en calor, pero una bomba de calor da 3 o 4 veces más por cada kWh.",
+"Una conexión floja tiene más resistencia de contacto y se calienta: es una causa típica de bornes quemados."
+],
+"ex": "Una línea de 20 m (40 m de ida y vuelta) con cable de 1,5 mm²: R = 0,0175 × 40 / 1,5 ≈ 0,47 Ω. Con 10 A se pierden 10² × 0,47 ≈ 47 W en calor y caen unos 4,7 V, un 2 % de 230 V.",
+"err": [
+"Alargar una línea sin revisar la sección del cable.",
+"Dejar bornes mal apretados: se calientan y se queman.",
+"Creer que una resistencia es la forma más eficiente de calentar porque hace el 100 %."
+],
+"rec": [
+"P = I² · R.",
+"Doble corriente, cuatro veces el calor.",
+"Cable largo: más resistencia y más caída de tensión."
+],
+"font": "J. P. Joule (1841); REBT, ITC-BT-19 (secciones y caída de tensión en instalaciones interiores)."
+},
+"q": [
+{
+"a": 1,
+"ca": {
+"q": "Si el corrent que passa per un cable es dobla, la calor que s’hi genera…",
+"o": [
+"es dobla",
+"es multiplica per quatre",
+"es manté igual",
+"es divideix per dos"
+],
+"e": "Efecte Joule: P = I² · R. Doble corrent, quatre vegades la calor."
+},
+"es": {
+"q": "Si la corriente que pasa por un cable se duplica, el calor que se genera…",
+"o": [
+"se duplica",
+"se multiplica por cuatro",
+"se mantiene igual",
+"se divide por dos"
+],
+"e": "Efecto Joule: P = I² · R. Doble corriente, cuatro veces el calor."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Quina resistència té un cable de coure de 100 m i 2,5 mm² (ρ = 0,0175 Ω·mm²/m)?",
+"o": [
+"0,07 Ω",
+"0,7 Ω",
+"7 Ω",
+"1,75 Ω"
+],
+"e": "R = 0,0175 × 100 / 2,5 = 0,7 Ω."
+},
+"es": {
+"q": "¿Qué resistencia tiene un cable de cobre de 100 m y 2,5 mm² (ρ = 0,0175 Ω·mm²/m)?",
+"o": [
+"0,07 Ω",
+"0,7 Ω",
+"7 Ω",
+"1,75 Ω"
+],
+"e": "R = 0,0175 × 100 / 2,5 = 0,7 Ω."
+}
+}
+]
+}
+],
+"glossari": [
+{
+"m": "a02",
+"f": "q4",
+"ca": [
+"Principi zero de la termodinàmica",
+"Si dos cossos estan en equilibri tèrmic amb un tercer, ho estan entre ells. Permet mesurar temperatures amb un termòmetre o una sonda."
+],
+"es": [
+"Principio cero de la termodinámica",
+"Si dos cuerpos están en equilibrio térmico con un tercero, lo están entre ellos. Permite medir temperaturas con un termómetro o una sonda."
+]
+},
+{
+"m": "a02",
+"f": "q4",
+"ca": [
+"Primer principi de la termodinàmica",
+"L’energia no es crea ni es destrueix, només es transforma. Base de tots els balanços d’energia."
+],
+"es": [
+"Primer principio de la termodinámica",
+"La energía no se crea ni se destruye, solo se transforma. Base de todos los balances de energía."
+]
+},
+{
+"m": "a02",
+"f": "q4",
+"ca": [
+"Segon principi de la termodinàmica",
+"La calor passa sola del cos calent al fred; per fer-la anar al revés cal aportar treball."
+],
+"es": [
+"Segundo principio de la termodinámica",
+"El calor pasa solo del cuerpo caliente al frío; para hacerlo ir al revés hay que aportar trabajo."
+]
+},
+{
+"m": "a02",
+"f": "q6",
+"ca": [
+"COP de Carnot",
+"COP màxim teòric d’una bomba de calor: T₁ / (T₁ − T₂), amb temperatures en kelvin."
+],
+"es": [
+"COP de Carnot",
+"COP máximo teórico de una bomba de calor: T₁ / (T₁ − T₂), con temperaturas en kelvin."
+]
+},
+{
+"m": "a02",
+"f": "q8",
+"ca": [
+"Dilatació tèrmica",
+"Augment de longitud o de volum d’un material en escalfar-se."
+],
+"es": [
+"Dilatación térmica",
+"Aumento de longitud o de volumen de un material al calentarse."
+]
+},
+{
+"m": "a02",
+"f": "q7",
+"ca": [
+"Llei de Boyle-Mariotte",
+"A temperatura constant, la pressió absoluta per el volum d’un gas es manté: P₁ · V₁ = P₂ · V₂."
+],
+"es": [
+"Ley de Boyle-Mariotte",
+"A temperatura constante, la presión absoluta por el volumen de un gas se mantiene: P₁ · V₁ = P₂ · V₂."
+]
+},
+{
+"m": "a02",
+"f": "q7",
+"ca": [
+"Llei dels gasos ideals",
+"P · V = n · R · T: relaciona pressió, volum i temperatura d’un gas, en valors absoluts."
+],
+"es": [
+"Ley de los gases ideales",
+"P · V = n · R · T: relaciona presión, volumen y temperatura de un gas, en valores absolutos."
+]
+},
+{
+"m": "a02",
+"f": "q3",
+"ca": [
+"Pressió de vapor",
+"Pressió a la qual un líquid bull a una temperatura donada. Si la pressió baixa per sota d’aquest valor, l’aigua bull: és la causa de la cavitació."
+],
+"es": [
+"Presión de vapor",
+"Presión a la que un líquido hierve a una temperatura dada. Si la presión baja por debajo de ese valor, el agua hierve: es la causa de la cavitación."
+]
+},
+{
+"m": "a03",
+"f": "f1",
+"ca": [
+"Principi de Pascal",
+"Una pressió aplicada a un fluid en repòs es transmet igual a tots els seus punts."
+],
+"es": [
+"Principio de Pascal",
+"Una presión aplicada a un fluido en reposo se transmite igual a todos sus puntos."
+]
+},
+{
+"m": "a03",
+"f": "f1",
+"ca": [
+"Principi fonamental de la hidrostàtica",
+"En un fluid en repòs, la pressió creix amb la profunditat: P = ρ · g · h. Només compta la diferència d’alçada."
+],
+"es": [
+"Principio fundamental de la hidrostática",
+"En un fluido en reposo, la presión crece con la profundidad: P = ρ · g · h. Solo cuenta la diferencia de altura."
+]
+},
+{
+"m": "a03",
+"f": "f2",
+"ca": [
+"Conservació de la massa",
+"La massa no es crea ni es perd: tot el cabal que entra en un tub o en un nus n’ha de sortir."
+],
+"es": [
+"Conservación de la masa",
+"La masa no se crea ni se pierde: todo el caudal que entra en un tubo o en un nudo tiene que salir."
+]
+},
+{
+"m": "a03",
+"f": "f6",
+"ca": [
+"Principi d’Arquimedes",
+"Un cos dins d’un fluid rep una empenta cap amunt igual al pes del fluid que desplaça. Explica per què l’aire calent puja."
+],
+"es": [
+"Principio de Arquímedes",
+"Un cuerpo dentro de un fluido recibe un empuje hacia arriba igual al peso del fluido que desplaza. Explica por qué el aire caliente sube."
+]
+},
+{
+"m": "a03",
+"f": "f6",
+"ca": [
+"Tiratge",
+"Depressió que fa pujar els fums per una xemeneia perquè són més calents i lleugers que l’aire exterior."
+],
+"es": [
+"Tiro",
+"Depresión que hace subir los humos por una chimenea porque son más calientes y ligeros que el aire exterior."
+]
+},
+{
+"m": "a03",
+"f": "f6",
+"ca": [
+"Termosifó",
+"Circulació natural d’aigua sense bomba, per diferència de densitat entre l’aigua calenta i la freda."
+],
+"es": [
+"Termosifón",
+"Circulación natural de agua sin bomba, por diferencia de densidad entre el agua caliente y la fría."
+]
+},
+{
+"m": "a03",
+"f": "f7",
+"ca": [
+"Darcy-Weisbach",
+"Equació de la pèrdua de càrrega en un tub: Δp = f · (L / D) · ρ · v² / 2."
+],
+"es": [
+"Darcy-Weisbach",
+"Ecuación de la pérdida de carga en un tubo: Δp = f · (L / D) · ρ · v² / 2."
+]
+},
+{
+"m": "a03",
+"f": "f7",
+"ca": [
+"Factor de fricció",
+"Coeficient f de Darcy-Weisbach. Depèn del nombre de Reynolds i de la rugositat del tub; en HVAC, 0,02–0,04."
+],
+"es": [
+"Factor de fricción",
+"Coeficiente f de Darcy-Weisbach. Depende del número de Reynolds y de la rugosidad del tubo; en HVAC, 0,02–0,04."
+]
+},
+{
+"m": "a04",
+"f": "tc5",
+"ca": [
+"Llei de Fourier",
+"La calor per conducció és proporcional a la conductivitat, la superfície i la diferència de temperatura, i inversa al gruix: Q = λ · A · ΔT / e."
+],
+"es": [
+"Ley de Fourier",
+"El calor por conducción es proporcional a la conductividad, la superficie y la diferencia de temperatura, e inverso al espesor: Q = λ · A · ΔT / e."
+]
+},
+{
+"m": "a04",
+"f": "tc5",
+"ca": [
+"Resistència tèrmica",
+"R = e / λ: com costa a la calor travessar una capa. Les capes en sèrie sumen resistències."
+],
+"es": [
+"Resistencia térmica",
+"R = e / λ: lo que le cuesta al calor atravesar una capa. Las capas en serie suman resistencias."
+]
+},
+{
+"m": "a04",
+"f": "tc6",
+"ca": [
+"Llei de refredament de Newton",
+"La calor que una superfície cedeix a un fluid és Q = h · A · ΔT."
+],
+"es": [
+"Ley de enfriamiento de Newton",
+"El calor que una superficie cede a un fluido es Q = h · A · ΔT."
+]
+},
+{
+"m": "a04",
+"f": "tc6",
+"ca": [
+"Coeficient de convecció",
+"h, en W/m²·K: com de bé un fluid treu calor d’una superfície. Puja molt si el fluid es mou."
+],
+"es": [
+"Coeficiente de convección",
+"h, en W/m²·K: lo bien que un fluido saca calor de una superficie. Sube mucho si el fluido se mueve."
+]
+},
+{
+"m": "a04",
+"f": "tc7",
+"ca": [
+"Llei de Stefan-Boltzmann",
+"L’energia que radia una superfície creix amb la quarta potència de la temperatura absoluta: Q = ε · σ · A · T⁴."
+],
+"es": [
+"Ley de Stefan-Boltzmann",
+"La energía que radia una superficie crece con la cuarta potencia de la temperatura absoluta: Q = ε · σ · A · T⁴."
+]
+},
+{
+"m": "a04",
+"f": "tc7",
+"ca": [
+"Emissivitat",
+"ε, entre 0 i 1: com d’ideal és una superfície emetent radiació. Pintura ≈ 0,9; metall polit < 0,1."
+],
+"es": [
+"Emisividad",
+"ε, entre 0 y 1: lo ideal que es una superficie emitiendo radiación. Pintura ≈ 0,9; metal pulido < 0,1."
+]
+},
+{
+"m": "a05",
+"f": "el8",
+"ca": [
+"Efecte Joule",
+"Calor que fa el corrent en passar per una resistència: P = I² · R."
+],
+"es": [
+"Efecto Joule",
+"Calor que produce la corriente al pasar por una resistencia: P = I² · R."
+]
+},
+{
+"m": "a05",
+"f": "el9",
+"ca": [
+"Lleis de Kirchhoff",
+"El corrent que entra en un nus en surt, i en una malla les tensions de les fonts igualen les caigudes."
+],
+"es": [
+"Leyes de Kirchhoff",
+"La corriente que entra en un nudo sale, y en una malla las tensiones de las fuentes igualan las caídas."
+]
+},
+{
+"m": "a05",
+"f": "el7",
+"ca": [
+"Inducció electromagnètica",
+"Un camp magnètic que varia genera tensió en un conductor (llei de Faraday). Fa girar els motors i funcionar els transformadors."
+],
+"es": [
+"Inducción electromagnética",
+"Un campo magnético que varía genera tensión en un conductor (ley de Faraday). Hace girar los motores y funcionar los transformadores."
+]
+}
+]
+}

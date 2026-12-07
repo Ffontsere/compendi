@@ -160,5 +160,33 @@
       'Δp₂ = Δp₁ · (Q₂ / Q₁)² = ' + d1 + ' · ' + n(f) + '² = ' + fmt(d2, 1) + ' kPa.', 'Δp₂ = Δp₁ · (Q₂ / Q₁)² = ' + d1 + ' · ' + n(f) + '² = ' + fmt(d2, 1) + ' kPa.');
   } };
 
+  G.carnot = { l: 'q6', f: function () {
+    var ti = pick([35, 40, 45, 50, 55]), te = pick([-5, 0, 2, 7, 10]), T1 = ti + 273.15, c = T1 / (ti - te);
+    return mk('Quin és el COP màxim teòric (Carnot) d’una bomba de calor amb impulsió a ' + ti + ' °C i exterior a ' + te + ' °C?',
+      '¿Cuál es el COP máximo teórico (Carnot) de una bomba de calor con impulsión a ' + ti + ' °C y exterior a ' + te + ' °C?',
+      c, [ti / (ti - te), (te + 273.15) / (ti - te), c / 2], 1, '',
+      'COP màx = T₁ / (T₁ − T₂) = ' + fmt(T1, 2) + ' / ' + (ti - te) + ' = ' + fmt(c, 1) + '. Temperatures en kelvin.', 'COP máx = T₁ / (T₁ − T₂) = ' + fmt(T1, 2) + ' / ' + (ti - te) + ' = ' + fmt(c, 1) + '. Temperaturas en kelvin.');
+  } };
+  G.dilata = { l: 'q8', f: function () {
+    var m = pick([['acer', 'acero', 0.012], ['coure', 'cobre', 0.017]]), L = pick([10, 15, 20, 25, 30, 40, 50]), t2 = pick([50, 60, 70, 80]), dT = t2 - 10, d = m[2] * L * dT;
+    return mk('Quant s’allarga un tub de ' + m[0] + ' de ' + L + ' m que passa de 10 °C a ' + t2 + ' °C (α = ' + n(m[2]) + ' mm/m·K)?',
+      '¿Cuánto se alarga un tubo de ' + m[1] + ' de ' + L + ' m que pasa de 10 °C a ' + t2 + ' °C (α = ' + n(m[2]) + ' mm/m·K)?',
+      d, [d * 10, m[2] * L * t2, d / 10], 1, 'mm',
+      'ΔL = α · L · ΔT = ' + n(m[2]) + ' × ' + L + ' × ' + dT + ' = ' + fmt(d, 1) + ' mm.', 'ΔL = α · L · ΔT = ' + n(m[2]) + ' × ' + L + ' × ' + dT + ' = ' + fmt(d, 1) + ' mm.');
+  } };
+  G.fourier = { l: 'tc5', f: function () {
+    var A = pick([1, 2, 5, 10]), e = pick([20, 30, 40, 50, 80, 100]), lam = pick([0.035, 0.04]), dT = pick([10, 15, 20, 25, 30]), Q = lam * A * dT / (e / 1000);
+    return mk('Quanta calor passa per ' + A + ' m² d’aïllant de ' + e + ' mm i λ = ' + n(lam) + ' W/m·K amb ' + dT + ' K de diferència?',
+      '¿Cuánto calor pasa por ' + A + ' m² de aislante de ' + e + ' mm y λ = ' + n(lam) + ' W/m·K con ' + dT + ' K de diferencia?',
+      Q, [lam * A * dT / e, Q * 10, lam * A * dT * (e / 1000)], 1, 'W',
+      'Q = λ · A · ΔT / e = ' + n(lam) + ' × ' + A + ' × ' + dT + ' / ' + n(e / 1000) + ' = ' + fmt(Q, 1) + ' W. El gruix va en metres.', 'Q = λ · A · ΔT / e = ' + n(lam) + ' × ' + A + ' × ' + dT + ' / ' + n(e / 1000) + ' = ' + fmt(Q, 1) + ' W. El espesor va en metros.');
+  } };
+  G.joule = { l: 'el8', f: function () {
+    var L = pick([20, 30, 40, 60, 80]), S = pick([1.5, 2.5, 4]), I = pick([5, 8, 10, 16]), R = 0.0175 * L / S, P = I * I * R;
+    return mk('Un cable de coure de ' + L + ' m en total (anada i tornada) i ' + n(S) + ' mm² porta ' + I + ' A. Quanta calor s’hi perd (ρ = 0,0175 Ω·mm²/m)?',
+      'Un cable de cobre de ' + L + ' m en total (ida y vuelta) y ' + n(S) + ' mm² lleva ' + I + ' A. ¿Cuánto calor se pierde (ρ = 0,0175 Ω·mm²/m)?',
+      P, [I * R, P * 2, P / 2], 1, 'W',
+      'R = 0,0175 × ' + L + ' / ' + n(S) + ' = ' + fmt(R, 3) + ' Ω; P = I² · R = ' + I + '² × ' + fmt(R, 3) + ' = ' + fmt(P, 1) + ' W.', 'R = 0,0175 × ' + L + ' / ' + n(S) + ' = ' + fmt(R, 3) + ' Ω; P = I² · R = ' + I + '² × ' + fmt(R, 3) + ' = ' + fmt(P, 1) + ' W.');
+  } };
   window.GEN = { list: G, make: function (id) { return G[id] ? G[id].f() : null; } };
 })();
