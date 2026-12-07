@@ -1,0 +1,292 @@
+{
+ "calor": {
+  "p": [
+   "La calor guardada depèn de quanta aigua hi ha i de quants graus està per sobre de la referència. Per això 100 litres tebis guarden més energia que 1 litre molt calent.",
+   "El calor guardado depende de cuánta agua hay y de cuántos grados está por encima de la referencia. Por eso 100 litros tibios guardan más energía que 1 litro muy caliente."
+  ],
+  "v": [
+   [
+    "Q",
+    "calor (energia) guardada",
+    "calor (energía) guardado",
+    "kWh o kJ"
+   ],
+   [
+    "m",
+    "massa d’aigua (1 litre ≈ 1 kg)",
+    "masa de agua (1 litro ≈ 1 kg)",
+    "kg"
+   ],
+   [
+    "c",
+    "calor específica (aigua 4,18)",
+    "calor específico (agua 4,18)",
+    "kJ/kg·K"
+   ],
+   [
+    "ΔT",
+    "graus per sobre de la referència (aquí, 20 °C)",
+    "grados por encima de la referencia (aquí, 20 °C)",
+    "K"
+   ]
+  ]
+ },
+ "continuitat": {
+  "p": [
+   "L’aigua que entra en un tub és la mateixa que en surt. Si el tub s’estreny, ha d’anar més ràpida perquè hi passi el mateix cabal.",
+   "El agua que entra en un tubo es la misma que sale. Si el tubo se estrecha, tiene que ir más rápida para que pase el mismo caudal."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal (el mateix a tot el tub)",
+    "caudal (el mismo en todo el tubo)",
+    "m³/s"
+   ],
+   [
+    "v",
+    "velocitat de l’aigua",
+    "velocidad del agua",
+    "m/s"
+   ],
+   [
+    "A",
+    "secció interior del tub",
+    "sección interior del tubo",
+    "m²"
+   ]
+  ]
+ },
+ "ohm": {
+  "p": [
+   "Com en un circuit d’aigua: la tensió empeny, el corrent és el que circula i la resistència el frena. Més resistència amb la mateixa tensió, menys corrent.",
+   "Como en un circuito de agua: la tensión empuja, la corriente es lo que circula y la resistencia la frena. Más resistencia con la misma tensión, menos corriente."
+  ],
+  "v": [
+   [
+    "V",
+    "tensió (com la pressió de la bomba)",
+    "tensión (como la presión de la bomba)",
+    "V"
+   ],
+   [
+    "R",
+    "resistència (com un estrenyiment)",
+    "resistencia (como un estrechamiento)",
+    "Ω"
+   ],
+   [
+    "I",
+    "corrent (com el cabal)",
+    "corriente (como el caudal)",
+    "A"
+   ]
+  ]
+ },
+ "kv": {
+  "p": [
+   "La pèrdua a la vàlvula és la diferència de pressió entre l’entrada i la sortida. Amb aquesta pèrdua i el Kv saps quanta aigua hi passa.",
+   "La pérdida en la válvula es la diferencia de presión entre la entrada y la salida. Con esa pérdida y el Kv sabes cuánta agua pasa."
+  ],
+  "v": [
+   [
+    "Q",
+    "cabal que passa per la vàlvula",
+    "caudal que pasa por la válvula",
+    "m³/h"
+   ],
+   [
+    "Kv",
+    "cabal que passa amb 1 bar de pèrdua",
+    "caudal que pasa con 1 bar de pérdida",
+    "m³/h"
+   ],
+   [
+    "Δp",
+    "pèrdua de pressió a la vàlvula",
+    "pérdida de presión en la válvula",
+    "bar"
+   ],
+   [
+    "p₁, p₂",
+    "pressió a l’entrada i a la sortida",
+    "presión en la entrada y en la salida",
+    "bar"
+   ]
+  ]
+ },
+ "comptador": {
+  "p": [
+   "El comptador d’energia multiplica l’aigua que passa per la diferència de temperatura entre l’anada i la tornada.",
+   "El contador de energía multiplica el agua que pasa por la diferencia de temperatura entre la ida y la vuelta."
+  ],
+  "v": [
+   [
+    "E",
+    "energia comptada",
+    "energía contada",
+    "kWh"
+   ],
+   [
+    "V",
+    "volum d’aigua que ha passat",
+    "volumen de agua que ha pasado",
+    "m³"
+   ],
+   [
+    "ΔT",
+    "impulsió − retorn",
+    "impulsión − retorno",
+    "K"
+   ],
+   [
+    "k",
+    "coeficient de l’aigua (≈ 1,16)",
+    "coeficiente del agua (≈ 1,16)",
+    "kWh/m³·K"
+   ]
+  ]
+ },
+ "energia": {
+  "p": [
+   "La potència és la força de cada moment; l’energia és l’àrea de sota la corba, és a dir, la potència multiplicada per les hores que dura.",
+   "La potencia es la fuerza de cada momento; la energía es el área bajo la curva, es decir, la potencia multiplicada por las horas que dura."
+  ],
+  "v": [
+   [
+    "kWh",
+    "energia: el total consumit",
+    "energía: el total consumido",
+    ""
+   ],
+   [
+    "kW",
+    "potència: el ritme de consum",
+    "potencia: el ritmo de consumo",
+    ""
+   ],
+   [
+    "hores",
+    "temps de funcionament",
+    "tiempo de funcionamiento",
+    "h",
+    "horas"
+   ]
+  ]
+ },
+ "pressio": {
+  "p": [
+   "El manòmetre marca la pressió per sobre de l’atmosfèrica. La pressió absoluta li suma l’atmosfera, que és 1 bar aproximadament.",
+   "El manómetro marca la presión por encima de la atmosférica. La presión absoluta le suma la atmósfera, que es aproximadamente 1 bar."
+  ],
+  "v": [
+   [
+    "absoluta",
+    "pressió respecte del buit",
+    "presión respecto al vacío",
+    "bar"
+   ],
+   [
+    "relativa",
+    "el que marca el manòmetre",
+    "lo que marca el manómetro",
+    "bar"
+   ],
+   [
+    "atmosfera",
+    "pressió de l’aire (≈ 1 bar)",
+    "presión del aire (≈ 1 bar)",
+    "bar",
+    "atmósfera"
+   ],
+   [
+    "mca",
+    "metres de columna d’aigua",
+    "metros de columna de agua",
+    ""
+   ],
+   [
+    "psi",
+    "lliura per polzada quadrada",
+    "libra por pulgada cuadrada",
+    ""
+   ]
+  ]
+ },
+ "separador": {
+  "p": [
+   "Si els dos circuits mouen el mateix cabal, no es barregen. Si un en mou més, la diferència passa pel separador i barreja aigua calenta amb freda.",
+   "Si los dos circuitos mueven el mismo caudal, no se mezclan. Si uno mueve más, la diferencia pasa por el separador y mezcla agua caliente con fría."
+  ],
+  "v": [
+   [
+    "Qp",
+    "cabal del primari (generació)",
+    "caudal del primario (generación)",
+    "m³/h"
+   ],
+   [
+    "Qs",
+    "cabal del secundari (consum)",
+    "caudal del secundario (consumo)",
+    "m³/h"
+   ]
+  ]
+ },
+ "autoritat": {
+  "p": [
+   "Com més autoritat, més recta és la corba i més bé regula la vàlvula. Amb poca autoritat gairebé tot el cabal passa amb la vàlvula poc oberta.",
+   "Cuanta más autoridad, más recta es la curva y mejor regula la válvula. Con poca autoridad casi todo el caudal pasa con la válvula poco abierta."
+  ],
+  "v": [
+   [
+    "a",
+    "autoritat = Δp vàlvula oberta / (Δp vàlvula oberta + Δp resta del circuit)",
+    "autoridad = Δp válvula abierta / (Δp válvula abierta + Δp resto del circuito)",
+    "—"
+   ],
+   [
+    "cabal",
+    "percentatge del cabal màxim",
+    "porcentaje del caudal máximo",
+    "%",
+    "caudal"
+   ],
+   [
+    "obertura",
+    "percentatge de la carrera de la vàlvula",
+    "porcentaje de la carrera de la válvula",
+    "%",
+    "apertura"
+   ]
+  ]
+ },
+ "polsos": {
+  "p": [
+   "Cada pols val una quantitat fixa d’aigua. Compta els polsos i multiplica per la constant per tenir el volum.",
+   "Cada pulso vale una cantidad fija de agua. Cuenta los pulsos y multiplica por la constante para tener el volumen."
+  ],
+  "v": [
+   [
+    "10",
+    "nombre de polsos comptats",
+    "número de pulsos contados",
+    "—"
+   ],
+   [
+    "10 l/pols",
+    "constant de pols del comptador",
+    "constante de pulso del contador",
+    "l/pols",
+    "10 l/pulso",
+    "l/pulso"
+   ],
+   [
+    "100 l",
+    "volum que ha passat",
+    "volumen que ha pasado",
+    "l"
+   ]
+  ]
+ }
+}

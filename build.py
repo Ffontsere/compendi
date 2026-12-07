@@ -88,6 +88,14 @@ for k, L in lessons.items():
 used = {L['vid'] for L in lessons.values() if L['vid']}
 vids = {k: v for k, v in vids.items() if k in used}
 
+# esquemes amb fórmula: src/figlleg.json {figura: {p: [explicació planera ca, es], v: llegenda}}
+figl = J(S('figlleg.json'))
+usedfigs = {L['fig'] for L in lessons.values() if L['fig']}
+for k, x in figl.items():
+    if k not in usedfigs: errs.append(f'figlleg: figura {k} no la fa servir cap lliçó')
+    if len(x.get('p', [])) != 2 or not all(x['p']): errs.append(f'figlleg {k}: falta l’explicació planera')
+    for r in x.get('v', []):
+        if not 4 <= len(r) <= 6 or not all(r[:3]): errs.append(f'figlleg {k}: llegenda mal formada {r}')
 if errs:
     print('\n'.join(errs)); sys.exit(1)
 
@@ -102,7 +110,7 @@ if warn: print('AVISOS (' + str(len(warn)) + '):\n  ' + '\n  '.join(warn))
 
 os.makedirs(os.path.join(B, 'data'), exist_ok=True)
 out = {'v': 3, 'cursos': car['cursos'], 'assig': car['assig'], 'order': order,
-       'lessons': lessons, 'glossari': gl, 'videos': vids}
+       'lessons': lessons, 'glossari': gl, 'videos': vids, 'figleg': figl}
 json.dump(out, open(os.path.join(B, 'data', 'manual.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 nq = sum(len(L['q']) for L in lessons.values())
 figs = sorted({L['fig'] for L in lessons.values() if L['fig']})
