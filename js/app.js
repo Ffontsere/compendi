@@ -14,7 +14,7 @@
       anT: 'Analitza una consulta tècnica', anLead: 'Enganxa el correu del client (i adjunts si cal). T\u2019explico els conceptes que necessites, faig els càlculs, et dic què falta i et redacto la resposta.',
       anMail: 'Correu o consulta', anPh: 'Enganxa aquí el text del correu…', anFiles: 'Adjunts (opcional)', anFilesH: 'PDF (fitxes tècniques, esquemes, amidaments) o fotos. Màxim 8 MB cadascun.',
       anNotes: 'Notes per a la resposta (opcional)', anNotesPh: 'p. ex. oferir PICV Pettinaroli, demanar plànol…', anLang: 'Idioma', anAuto: 'El del correu', anGo: 'Analitza',
-      anHist: 'Consultes anteriors', anPriv: 'Les consultes es guarden només en aquest aparell (no es sincronitzen).', anEmpty: 'Enganxa un correu o adjunta un fitxer.', anWait: 'Analitzant la consulta (pot trigar uns 30 segons)…',
+      anHist: 'Consultes anteriors', anPriv: 'Les consultes (text del correu i anàlisi, sense els adjunts) se sincronitzen amb el teu progrés si tens la sincronització activada. Se’n guarden les 25 últimes.', anEmpty: 'Enganxa un correu o adjunta un fitxer.', anWait: 'Analitzant la consulta (pot trigar uns 30 segons)…',
       anRes: 'Anàlisi', anSum: 'Què demana', anConc: 'Conceptes que necessites', anFocus: 'Afegeix aquestes lliçons al meu pla', anCalc: 'Càlculs', anMiss: 'Dades que falten (pregunta-les)', anWarn: 'Alertes i coses a verificar',
       anReply: 'Proposta de resposta', anEdit: 'Revisa-la: els [PENDENT] són dades que has de completar tu.', anCopy: 'Copia', anMailto: 'Obre al correu', anRefPh: 'Canvi a la resposta: més curta, més formal, en anglès…', anRef: 'Refés', anFocused: 'Afegides al teu pla d\u2019estudi',
       focusT: 'Per reforçar', sig: 'Signatura per a les respostes', sigH: 'p. ex. Francesc Fontserè · Responsable Tècnic', remFocus: 'Treu',
@@ -34,7 +34,7 @@
       goLesson: 'Vés a la lliçó nova', backHome: 'Torna a l’inici', nextQ: 'Següent', finish: 'Acaba', examRes: 'Resultat de l’examen', retry: 'Torna-ho a provar',
       examPass: 'Aprovada! Has guanyat els crèdits d’aquesta assignatura.', examFail: 'Encara no. Cal un 70 %. Repassa les lliçons i torna-ho a provar.',
       setLang: 'Idioma', setLevel: 'Nivell del contingut', lvlAll: 'Tot (bàsic i tècnic)', lvlBasic: 'Només bàsic',
-      sync: 'Sincronització mòbil ↔ PC', syncCode: 'Nom del teu progrés', syncCodeH: 'El mateix nom al mòbil i al PC. Per exemple: francesc', syncTok: 'Clau del servidor (AUTH_TOKEN de lkn-proxy)', syncTokH: 'La mateixa que fas servir al Pipeline. Es guarda només en aquest aparell.',
+      sync: 'Sincronització mòbil ↔ PC', syncCode: 'Nom del teu progrés', syncCodeH: 'El mateix nom al mòbil i al PC. Per exemple: francesc. Se sincronitzen el progrés, les notes, les preguntes pròpies, les preferides i les consultes de correu (sense adjunts).', syncTok: 'Clau del servidor (AUTH_TOKEN de lkn-proxy)', syncTokH: 'La mateixa que fas servir al Pipeline. Es guarda només en aquest aparell.',
       syncNow: 'Sincronitza ara', syncOk: 'Sincronitzat', syncErr: 'No s’ha pogut sincronitzar', syncOff: 'Sense sincronitzar', lastSync: 'Última sincronització',
       backup: 'Còpia de seguretat', exp: 'Exporta el progrés', imp: 'Importa el progrés', reset: 'Esborra tot el progrés', resetQ: 'Segur que vols esborrar tot el progrés d’aquest aparell?',
       install: 'Instal·la l’app', installH: 'Al mòbil: menú del navegador → «Afegeix a la pantalla d’inici». Al PC (Chrome/Edge): icona d’instal·lar a la barra d’adreces.',
@@ -50,7 +50,7 @@
       anT: 'Analiza una consulta técnica', anLead: 'Pega el correo del cliente (y adjuntos si hace falta). Te explico los conceptos que necesitas, hago los cálculos, te digo qué falta y te redacto la respuesta.',
       anMail: 'Correo o consulta', anPh: 'Pega aquí el texto del correo…', anFiles: 'Adjuntos (opcional)', anFilesH: 'PDF (fichas técnicas, esquemas, mediciones) o fotos. Máximo 8 MB cada uno.',
       anNotes: 'Notas para la respuesta (opcional)', anNotesPh: 'p. ej. ofrecer PICV Pettinaroli, pedir plano…', anLang: 'Idioma', anAuto: 'El del correo', anGo: 'Analiza',
-      anHist: 'Consultas anteriores', anPriv: 'Las consultas se guardan solo en este aparato (no se sincronizan).', anEmpty: 'Pega un correo o adjunta un archivo.', anWait: 'Analizando la consulta (puede tardar unos 30 segundos)…',
+      anHist: 'Consultas anteriores', anPriv: 'Las consultas (texto del correo y análisis, sin los adjuntos) se sincronizan con tu progreso si tienes la sincronización activada. Se guardan las 25 últimas.', anEmpty: 'Pega un correo o adjunta un archivo.', anWait: 'Analizando la consulta (puede tardar unos 30 segundos)…',
       anRes: 'Análisis', anSum: 'Qué pide', anConc: 'Conceptos que necesitas', anFocus: 'Añade estas lecciones a mi plan', anCalc: 'Cálculos', anMiss: 'Datos que faltan (pregúntalos)', anWarn: 'Alertas y cosas a verificar',
       anReply: 'Propuesta de respuesta', anEdit: 'Revísala: los [PENDENT] son datos que debes completar tú.', anCopy: 'Copia', anMailto: 'Abre en el correo', anRefPh: 'Cambio en la respuesta: más corta, más formal, en inglés…', anRef: 'Rehaz', anFocused: 'Añadidas a tu plan de estudio',
       focusT: 'Para reforzar', sig: 'Firma para las respuestas', sigH: 'p. ej. Francesc Fontserè · Responsable Técnico', remFocus: 'Quita',
@@ -968,7 +968,22 @@
   // ---------- CONSULTA (analitza un correu) ----------
   var CS_KEY = 'lkn-manual-cases', CASE = null, FILES = [];
   function loadCases() { try { return JSON.parse(localStorage.getItem(CS_KEY)) || []; } catch (e) { return []; } }
-  function saveCases(a) { try { localStorage.setItem(CS_KEY, JSON.stringify(a.slice(0, 25))); } catch (e) {} }
+  function saveCases(a) { try { localStorage.setItem(CS_KEY, JSON.stringify(a.slice(0, CS_MAX))); } catch (e) {} }
+  // sincronia de consultes: cada consulta s'identifica pel ts de creació; guanya la modificació més recent (m).
+  // Al núvol el correu es retalla a CS_MAIL caràcters (t:1); si l'altra còpia és la sencera, es conserva el text sencer.
+  var CS_MAX = 25, CS_MAIL = 12000;
+  function casesOut() { return loadCases().slice(0, CS_MAX).map(function (c) { var m = c.mail || ''; return m.length > CS_MAIL ? Object.assign({}, c, { mail: m.slice(0, CS_MAIL) + '\n[…]', t: 1 }) : c; }); }
+  function mergeCases(x, y) {
+    var by = {};
+    (x || []).forEach(function (c) { if (c && c.ts) by[c.ts] = c; });
+    (y || []).forEach(function (c) {
+      if (!c || !c.ts || !c.r) return; var o = by[c.ts];
+      if (!o) { by[c.ts] = c; return; }
+      if ((c.m || c.ts) > (o.m || o.ts)) by[c.ts] = c.t && !o.t ? Object.assign({}, c, { mail: o.mail, t: 0 }) : c;
+      else if (o.t && !c.t && (c.m || c.ts) === (o.m || o.ts)) by[c.ts] = c;
+    });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, CS_MAX);
+  }
   function consultSys() {
     var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');
     var fx = (window.FORMULES ? window.FORMULES.list : []).map(function (f) { return '- ' + f.n[0] + ': ' + f.f; }).join('\n');
@@ -1025,7 +1040,7 @@
         return callAPI(consultSys(), [{ role: 'user', content: blocks.concat([{ type: 'text', text: txt }]) }], 16000);
       }).then(function (out) {
         var r = parseJSON(out), c = { ts: Date.now(), mail: mail, r: r };
-        CASE = c; var a = loadCases(); a.unshift(c); saveCases(a); renderCase(c);
+        CASE = c; var a = loadCases(); a.unshift(c); saveCases(a); save(); renderCase(c);
         $('#cres').scrollIntoView({ behavior: 'smooth' });
       }).catch(function (e) { $('#cres').innerHTML = '<div class="card" style="border-left-color:var(--imp)">' + (/tallada|cortada/.test(e.message) ? esc(e.message) : esc(tx('chatErr')) + '<br><small class="muted">' + esc(e.message) + '</small>') + '</div>'; })
         .then(function () { btn.disabled = false; });
@@ -1073,7 +1088,7 @@
       }).catch(function (e) { out.innerHTML = '<p class="muted">' + esc(tx('chatErr')) + ' <small>' + esc(e.message) + '</small></p>'; }).then(function () { b.disabled = false; });
     };
     var fb = $('#cfocus'); if (fb) fb.onclick = function () { ST.focus = { ids: lids, t: r.assumpte || '', ts: Date.now() }; save(); toast(tx('anFocused')); };
-    function persist() { rs.assumpte = $('#rsub').value; rs.cos = $('#rbody').value; r.resposta = rs; var a = loadCases(); var i = a.findIndex(function (x) { return x.ts === c.ts; }); if (i >= 0) { a[i] = c; saveCases(a); } }
+    function persist() { rs.assumpte = $('#rsub').value; rs.cos = $('#rbody').value; r.resposta = rs; c.m = Date.now(); var a = loadCases(); var i = a.findIndex(function (x) { return x.ts === c.ts; }); if (i >= 0) { a[i] = c; saveCases(a); save(); } }
     $('#rsub').onchange = persist; $('#rbody').onchange = persist;
     $('#rcopy').onclick = function () { var tt = $('#rbody').value; (navigator.clipboard ? navigator.clipboard.writeText(tt) : Promise.reject()).then(function () { toast(tx('copy')); }).catch(function () { $('#rbody').select(); document.execCommand('copy'); toast(tx('copy')); }); };
     $('#rmail').onclick = function (e) { e.preventDefault(); location.href = 'mailto:?subject=' + encodeURIComponent($('#rsub').value) + '&body=' + encodeURIComponent($('#rbody').value); };
@@ -1096,10 +1111,11 @@
     if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
     ['custom', 'notes', 'vids', 'favs'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
     if (b.weekly && (!r.weekly || (b.weekly.ts || 0) > (r.weekly.ts || 0))) r.weekly = b.weekly;
+    r.cases = mergeCases(a.cases || loadCases(), b.cases);
     return r;
   }
-  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.favs = m.favs || {}; ST.weekly = m.weekly || null; ensureGen(); }
-  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, favs: ST.favs || {}, weekly: ST.weekly || null, ts: Date.now() }; }
+  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.favs = m.favs || {}; ST.weekly = m.weekly || null; if (m.cases) saveCases(m.cases); ensureGen(); }
+  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, favs: ST.favs || {}, weekly: ST.weekly || null, cases: casesOut(), ts: Date.now() }; }
   function sync(verbose) {
     var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
     var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };
