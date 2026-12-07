@@ -335,6 +335,13 @@ h1{font-weight:600;letter-spacing:-.005em}
 .fx small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;color:var(--text3);margin-bottom:4px}
 .fx i{font-style:italic}
 .fcard .fx{font-size:18px}
+.fxl{width:100%;border-collapse:collapse;margin:8px 0 2px;font-family:"IBM Plex Sans",sans-serif;font-size:13.5px;line-height:1.4;color:var(--text);font-variant-numeric:tabular-nums}
+.fxl caption{text-align:left;font-size:12px;font-weight:600;color:var(--text3);padding:0 0 2px}
+.fxl td{padding:3px 6px 3px 0;border-top:1px solid var(--border);vertical-align:baseline}
+.fxl td.s{font-family:var(--serif);font-size:16px;white-space:nowrap;padding-right:12px;width:1%}
+.fxl td.u{color:var(--text3);white-space:nowrap;text-align:right;padding-right:0;width:1%}
+.fx .fxl{margin-top:10px}
+.fxl td.s.w{white-space:normal;width:32%;font-size:15px}
 /* marca */
 .brand .mk{width:32px;height:32px;background:none;border-radius:0;display:block;flex:none}.brand .mk svg{display:block;width:100%;height:100%}.brand .bt{font-family:var(--serif);font-weight:600;font-size:16.5px;font-kerning:none}
 /* sense kerning: Source Serif enganxa massa el punt volat de «l·l» */

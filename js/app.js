@@ -407,7 +407,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     });
     if (l.fig && figAt >= paras.length) h += figHtml(l.fig);
     h += '</div>';
-    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + '</div>';
+    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + legHtml(l.fxv) + '</div>';
     if (T.ex) h += '<div class="box"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
     if (l.sim) h += '<div id="sim"></div>';
     if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + vMeta(l.vid) + tx('vnote') + ' ' + vSeenBox(l.vid) + ' <a href="#videos">' + tx('vlib') + '</a></div>';
@@ -436,6 +436,12 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       gnext(); $('#gnew').onclick = gnext;
     }
     $('#nt').onchange = function () { ST.notes = ST.notes || {}; ST.notes[id] = { t: this.value.trim(), ts: Date.now() }; save(); toast(tx('saved')); };
+  }
+  function legHtml(v) {
+    // llegenda de la fórmula: símbol, significat i unitat
+    if (!v || !v.length) return '';
+    var li = ST.lang === 'es' ? 1 : 0;
+    return '<table class="fxl"><caption>' + (li ? 'Donde' : 'On') + '</caption>' + v.map(function (x) { return '<tr><td class="s' + (x[0].length > 8 ? ' w' : '') + '">' + (/^\p{L}$/u.test(x[0]) ? '<i>' + esc(x[0]) + '</i>' : fxHtml(x[0])) + '</td><td>' + esc(x[1 + li]) + '</td><td class="u">' + esc(x[3] || '') + '</td></tr>'; }).join('') + '</table>';
   }
   function fxHtml(f) {
     // compon la fórmula com en un llibre: lletres soles (variables) en cursiva
@@ -533,7 +539,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     h += '<div class="sec-t">' + T('Equivalències', 'Equivalencias') + '</div>' + tbl([T('Magnitud', 'Magnitud'), T('Equivalència', 'Equivalencia')], [
       [T('Pressió', 'Presión'), '1 bar = 100 kPa ≈ 10,2 mca ≈ 14,5 psi'], [T('Potència', 'Potencia'), '1 kW ≈ 860 kcal/h ≈ 3.412 BTU/h; 1 TR ≈ 3,517 kW'],
       [T('Cabal', 'Caudal'), '1 m³/h = 1.000 l/h = 16,67 l/min = 0,278 l/s'], [T('Energia', 'Energía'), '1 kWh = 3,6 MJ ≈ 860 kcal'],
-      [T('Aigua', 'Agua'), 'P (kW) = 1,163 · Q (m³/h) · ΔT (K)'], [T('Aire', 'Aire'), 'P (W) ≈ 0,34 · V (m³/h) · ΔT (K)']]);
+      [T('Aigua', 'Agua'), 'P (kW) = 1,163 · Q (m³/h) · ΔT (K)'], [T('Aire', 'Aire'), 'P (W) ≈ 0,34 · V (m³/h) · ΔT (K)']]) +
+      '<p class="muted" style="font-size:13px;margin:4px 0 0">' + T('On P és la potència, Q el cabal d’aigua, V el cabal d’aire i ΔT el salt de temperatura (impulsió − retorn a l’aigua; entrada − sortida a l’aire).', 'Donde P es la potencia, Q el caudal de agua, V el caudal de aire y ΔT el salto de temperatura (impulsión − retorno en el agua; entrada − salida en el aire).') + '</p>';
     var pipes = [[15, 16.1], [20, 21.7], [25, 27.3], [32, 36.0], [40, 41.9], [50, 53.1], [65, 68.9], [80, 80.9], [100, 105.3]];
     h += '<div class="sec-t">' + T('Tub d’acer (EN 10255 sèrie mitjana): cabal i potència', 'Tubo de acero (EN 10255 serie media): caudal y potencia') + '</div>' + tbl(['DN', T('Ø int. (mm)', 'Ø int. (mm)'), 'm³/h<br>0,5 m/s', 'm³/h<br>1 m/s', 'm³/h<br>1,5 m/s', 'kW<br>ΔT 10', 'kW<br>ΔT 20'],
       pipes.map(function (p) { var A = Math.PI * Math.pow(p[1] / 1000, 2) / 4 * 3600; return ['DN' + p[0], nf(p[1], 1), nf(A * 0.5, 2), nf(A, 2), nf(A * 1.5, 2), nf(A * 1.163 * 10, 0), nf(A * 1.163 * 20, 0)]; })) +
@@ -651,7 +658,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var blocks = [{ type: 'text', text: base, cache_control: { type: 'ephemeral' } }];
     if (chatCtx && D.lessons[chatCtx]) {
       var l = D.lessons[chatCtx], T = L(l);
-      blocks.push({ type: 'text', text: 'The user is reading this lesson (' + chatCtx + '):\nTITLE: ' + T.t + '\n' + T.s + '\nIDEA: ' + T.idea + '\n' + (T.c || []).join('\n') + (l.fx ? '\nFORMULA: ' + l.fx : '') + (T.ex ? '\nEXAMPLE: ' + T.ex : '') + '\nCOMMON ERRORS: ' + (T.err || []).join(' | '), cache_control: { type: 'ephemeral' } });
+      blocks.push({ type: 'text', text: 'The user is reading this lesson (' + chatCtx + '):\nTITLE: ' + T.t + '\n' + T.s + '\nIDEA: ' + T.idea + '\n' + (T.c || []).join('\n') + (l.fx ? '\nFORMULA: ' + l.fx + (l.fxv ? ' (' + l.fxv.map(function (x) { return x[0] + ': ' + x[1] + (x[3] ? ', ' + x[3] : ''); }).join('; ') + ')' : '') : '') + (T.ex ? '\nEXAMPLE: ' + T.ex : '') + '\nCOMMON ERRORS: ' + (T.err || []).join(' | '), cache_control: { type: 'ephemeral' } });
     }
     return blocks;
   }
@@ -950,7 +957,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
         var les = D.lessons[f.l], s = norm(f.n.join(' ') + ' ' + f.f + ' ' + f.v.map(function (x) { return x.join(' '); }).join(' ') + ' ' + f.ex.join(' '));
         h += '<div class="fcard" data-cat="' + c[0] + '" data-s="' + esc(s) + '"><div class="row"><b style="flex:1">' + esc(f.n[li]) + '</b>' + (f.sim ? '<a class="btn sec sm" href="#l/' + f.l + '/sim">' + (es ? 'Calcula' : 'Calcula') + '</a>' : '') + '</div>' +
           '<div class="fx">' + fxHtml(f.f) + '</div>' +
-          (f.v.length ? '<table class="vt">' + f.v.map(function (x) { return '<tr><td class="mono">' + esc(x[0]) + '</td><td>' + esc(x[1 + li]) + '</td><td class="mono muted">' + esc(x[3] || '') + '</td></tr>'; }).join('') + '</table>' : '') +
+          legHtml(f.v) +
           '<p class="fex"><span class="muted">' + (es ? 'Ejemplo' : 'Exemple') + ':</span> ' + esc(f.ex[li]) + '</p>' + (les ? '<a class="flink" href="#l/' + f.l + '">' + tx('gOpen') + ': ' + esc(L(les).t) + '</a>' : '') + '</div>';
       });
     });
