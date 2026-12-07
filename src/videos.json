@@ -1,0 +1,24 @@
+{
+"_": "Metadades dels vídeos de YouTube de les lliçons (títol original i canal, comprovats amb oEmbed). Data de revisió a 'rev'.",
+"rev": "2026-12-07",
+"v": {
+"SMPhh8gT_1E": {"t": "What is a kWh - kilowatt hour + calculations", "a": "The Engineering Mindset", "lg": "en"},
+"lMqoKLli0Y4": {"t": "Refrigerants: how they work in HVAC systems", "a": "The Engineering Mindset", "lg": "en"},
+"mc979OhitAg": {"t": "How electricity works - working principle", "a": "The Engineering Mindset", "lg": "en"},
+"4oRT7PoXSS0": {"t": "How three phase electricity works - the basics explained", "a": "The Engineering Mindset", "lg": "en"},
+"N7TZ4gm3aUg": {"t": "How does an induction motor work (3 phase AC motor)", "a": "The Engineering Mindset", "lg": "en"},
+"lDeuIQ4VeWk": {"t": "How a boiler, fan coil unit, air handling unit and pump work together", "a": "The Engineering Mindset", "lg": "en"},
+"nAM5xU_KfzU": {"t": "PICV explained - pressure independent control valves", "a": "The Engineering Mindset", "lg": "en"},
+"G53tTKoakcY": {"t": "How a heat pump works", "a": "The Engineering Mindset", "lg": "en"},
+"0rzQhSXVq60": {"t": "Chiller basics - how they work", "a": "The Engineering Mindset", "lg": "en"},
+"b4IVoVP2eeo": {"t": "How to read a psychrometric chart (webinar)", "a": "HVAC TV", "lg": "en"},
+"L0DJgedGpPQ": {"t": "RS-485 basics", "a": "RSP Supply", "lg": "en"},
+"txi2p5_OjKU": {"t": "What is Modbus and how does it work?", "a": "RealPars", "lg": "en"},
+"br3gkrXTmdY": {"t": "Plate heat exchanger: how it works", "a": "The Engineering Mindset", "lg": "en"},
+"TxqPAPg4nb4": {"t": "Centrifugal pump: how does it work", "a": "The Engineering Mindset", "lg": "en"},
+"KCiv8IAUkh8": {"t": "How air handling units work (AHU)", "a": "The Engineering Mindset", "lg": "en"},
+"MqM-U8bftCI": {"t": "Fan coil unit (FCU)", "a": "The Engineering Mindset", "lg": "en"},
+"oRr3q3IraRU": {"t": "How a condensing boiler works", "a": "MEP Academy", "lg": "en"},
+"fv6dLTEvl74": {"t": "PID controller explained", "a": "RealPars", "lg": "en"}
+}
+}

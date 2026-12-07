@@ -70,6 +70,13 @@ for g in allg:
     if f and f not in lessons: errs.append(f'glossari {t}: lliçó {f}'); f = ''
     gl.append({'f': f, 'a': lessons[f]['a'] if f else '', 'ca': g['ca'], 'es': g['es']})
 
+# vídeos: cada vídeo d'una lliçó ha de tenir metadades a src/videos.json
+vids = J(S('videos.json'))['v']
+for k, L in lessons.items():
+    if L['vid'] and L['vid'] not in vids: errs.append(f'{k}: vídeo {L["vid"]} sense metadades a src/videos.json')
+used = {L['vid'] for L in lessons.values() if L['vid']}
+vids = {k: v for k, v in vids.items() if k in used}
+
 if errs:
     print('\n'.join(errs)); sys.exit(1)
 
@@ -84,11 +91,11 @@ if warn: print('AVISOS (' + str(len(warn)) + '):\n  ' + '\n  '.join(warn))
 
 os.makedirs(os.path.join(B, 'data'), exist_ok=True)
 out = {'v': 3, 'cursos': car['cursos'], 'assig': car['assig'], 'order': order,
-       'lessons': lessons, 'glossari': gl}
+       'lessons': lessons, 'glossari': gl, 'videos': vids}
 json.dump(out, open(os.path.join(B, 'data', 'manual.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 nq = sum(len(L['q']) for L in lessons.values())
 figs = sorted({L['fig'] for L in lessons.values() if L['fig']})
 sims = sorted({L['sim'] for L in lessons.values() if L['sim']})
-print(f'OK: {len(car["cursos"])} cursos, {len(car["assig"])} assignatures, {len(lessons)} lliçons, {nq} preguntes, {len(gl)} termes')
+print(f'OK: {len(car["cursos"])} cursos, {len(car["assig"])} assignatures, {len(lessons)} lliçons, {nq} preguntes, {len(gl)} termes, {len(vids)} vídeos')
 print('figs', len(figs), ' '.join(figs))
 print('sims', len(sims), ' '.join(sims))

@@ -24,7 +24,7 @@
       next: 'Següent lliçó recomanada', yourCourses: 'La teva carrera', subject: 'Assignatura', course: 'Curs', lesson: 'Lliçó', lessons: 'lliçons',
       exam: 'Examen', examGo: 'Fes l’examen', passed: 'Aprovada', pending: 'Pendent', basic: 'Bàsic', tech: 'Tècnic',
       idea: 'La idea en una frase', formula: 'Fórmula clau', example: 'Exemple pràctic', errors: 'Errors habituals', recap: 'Per recordar', source: 'Font i valors de referència',
-      needs: 'Abans convé saber:', usedIn: 'Ho faràs servir a:', video: 'Mira el vídeo', vnote: 'Vídeo extern de YouTube. Es carrega només si el toques.',
+      needs: 'Abans convé saber:', usedIn: 'Ho faràs servir a:', video: 'Mira el vídeo', vnote: 'Vídeo extern de YouTube, en anglès. Es carrega només si el toques.', vlib: 'Videoteca', vseen: 'Vist',
       check: 'Comprova-ho', q: 'Pregunta', of: 'de', correct: 'Correcte', wrong: 'No és correcte', markDone: 'Marca com a apresa', isDone: 'Lliçó apresa',
       prev: 'Anterior', nextL: 'Següent', askBtn: 'No ho entenc: pregunta', simpler: 'Explica-m’ho més fàcil', exampleBtn: 'Posa-hi un exemple d’obra',
       gTitle: 'Glossari', gAll: 'Tots', gOpen: 'Obre la lliçó', gAsk: 'Pregunta', results: 'Resultats', noRes: 'No hi ha resultats. Prova amb una altra paraula o fes-ho servir com a pregunta.',
@@ -60,7 +60,7 @@
       next: 'Siguiente lección recomendada', yourCourses: 'Tu carrera', subject: 'Asignatura', course: 'Curso', lesson: 'Lección', lessons: 'lecciones',
       exam: 'Examen', examGo: 'Haz el examen', passed: 'Aprobada', pending: 'Pendiente', basic: 'Básico', tech: 'Técnico',
       idea: 'La idea en una frase', formula: 'Fórmula clave', example: 'Ejemplo práctico', errors: 'Errores habituales', recap: 'Para recordar', source: 'Fuente y valores de referencia',
-      needs: 'Antes conviene saber:', usedIn: 'Lo usarás en:', video: 'Mira el vídeo', vnote: 'Vídeo externo de YouTube. Solo se carga si lo tocas.',
+      needs: 'Antes conviene saber:', usedIn: 'Lo usarás en:', video: 'Mira el vídeo', vnote: 'Vídeo externo de YouTube, en inglés. Solo se carga si lo tocas.', vlib: 'Videoteca', vseen: 'Visto',
       check: 'Compruébalo', q: 'Pregunta', of: 'de', correct: 'Correcto', wrong: 'No es correcto', markDone: 'Marcar como aprendida', isDone: 'Lección aprendida',
       prev: 'Anterior', nextL: 'Siguiente', askBtn: 'No lo entiendo: pregunta', simpler: 'Explícamelo más fácil', exampleBtn: 'Pon un ejemplo de obra',
       gTitle: 'Glosario', gAll: 'Todos', gOpen: 'Abre la lección', gAsk: 'Pregunta', results: 'Resultados', noRes: 'No hay resultados. Prueba con otra palabra o úsalo como pregunta.',
@@ -85,7 +85,7 @@
 
   // ---------- estat ----------
   var D = null, ST = load(), TERMS = [], USED = {};
-  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, custom: {}, notes: {}, weekly: null, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
+  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, custom: {}, notes: {}, vids: {}, weekly: null, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.les) return Object.assign(blank(), s); } catch (e) {} return blank(); }
   var saveT = null;
   function save(noSync) {
@@ -240,6 +240,7 @@
     $('#q').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { if (v.trim().length >= 2) location.hash = '#cerca/' + encodeURIComponent(v.trim()); }, 260); });
     $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { this.blur(); location.hash = '#cerca/' + encodeURIComponent(this.value.trim()); } });
     document.addEventListener('click', onDocClick);
+    document.addEventListener('change', function (e) { var c = e.target; if (c.matches && c.matches('[data-vseen]')) { setSeen(c.dataset.vseen, c.checked); if (vRefresh && $('#vl')) vRefresh(); } });
   }
   function chrome(cur) {
     $('#h-sub').textContent = tx('sub'); $('#q').placeholder = tx('search'); $('#lang').textContent = ST.lang === 'ca' ? 'ES' : 'CA';
@@ -273,6 +274,7 @@
       else if (p[0] === 'pregunta') { vAsk(v); cur = 'consulta'; }
       else if (p[0] === 'consulta') vConsulta(v);
       else if (p[0] === 'formules') { vFormules(v); cur = 'glossari'; }
+      else if (p[0] === 'videos') { vVideos(v, p[1]); cur = 'glossari'; }
       else if (p[0] === 'ajustos') vSettings(v);
       else vToday(v);
     } catch (e) { console.error(e); v.innerHTML = '<div class="card">Error: ' + esc(e.message) + '</div>'; }
@@ -291,6 +293,7 @@
     if (nx) h += '<li><span class="n">1</span><span>' + (es ? 'lección nueva: ' : 'lliçó nova: ') + '<a href="#l/' + nx + '">' + esc(L(D.lessons[nx]).t) + '</a></span></li>';
     var nAll = Object.keys(ST.cards).filter(qValid).length, wk = ST.weekly && ST.weekly.ts ? Math.floor((Date.now() - ST.weekly.ts) / 864e5) : null;
     if (nAll >= 20 && (wk == null || wk >= 7)) h += '<li><span class="n">20</span><span><a href="#general">' + (es ? 'Repaso general de la semana' : 'Repàs general de la setmana') + '</a> <span class="muted">' + (wk == null ? (es ? '(todavía no lo has hecho)' : '(encara no l’has fet)') : (es ? '(último: hace ' + wk + ' días)' : '(l’últim: fa ' + wk + ' dies)')) + '</span></span></li>';
+    if (wk == null || wk >= 7) h += vSuggestLi();
     h += '</ul><div class="row"><a class="btn" href="' + (td ? '#lliure' : due || !nx ? '#repas' : '#l/' + nx) + '">' + esc(td ? tx('reviewAll') : (due ? tx('start') : tx('goLesson'))) + '</a>' + (last ? '<a class="btn sec" href="#l/' + last + '">' + tx('cont') + ': ' + esc(L(D.lessons[last]).t) + '</a>' : '') + '</div></section>';
     if (ST.focus && ST.focus.ids && ST.focus.ids.length) {
       h += '<div class="sec-t">' + tx('focusT') + ': ' + esc(ST.focus.t) + ' <a href="#" id="rmf" style="text-transform:none;letter-spacing:0">' + tx('remFocus') + '</a></div><table class="tbl" style="margin-bottom:12px">' + ST.focus.ids.filter(function (id) { return D.lessons[id]; }).map(function (id) { return '<tr><td><a href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a></td><td class="num">' + (isDone(id) ? '✓' : '') + '</td></tr>'; }).join('') + '</table>';
@@ -363,7 +366,7 @@
     if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + '</div>';
     if (T.ex) h += '<div class="box"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
     if (l.sim) h += '<div id="sim"></div>';
-    if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + tx('vnote') + '</div>';
+    if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + vMeta(l.vid) + tx('vnote') + ' ' + vSeenBox(l.vid) + ' <a href="#videos">' + tx('vlib') + '</a></div>';
     if (T.err && T.err.length) h += '<div class="box err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
     if (T.rec && T.rec.length) h += '<div class="box rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     // preguntes de comprovació
@@ -441,6 +444,7 @@
     function end() {
       var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; if (!free) ST.days[dk].s = 1; if (general && keys.length) ST.weekly = { ts: Date.now(), ok: okN, n: keys.length }; save();
       var h = '<div class="card done-box"><div class="big">' + (keys.length ? okN + '/' + keys.length : '✓') + '</div><p>' + esc(keys.length ? tx('sessScore') : tx('sessNone')) + '</p><p class="muted">' + streak() + ' ' + tx('streak') + '</p></div>';
+      if (general) h += vSuggestBox();
       if (nx && !free) {
         var l = D.lessons[nx];
         h += '<div class="sec-t">' + tx('sessNew') + '</div><a class="card link" href="#l/' + nx + '"><b>' + esc(L(l).t) + '</b><div class="muted">' + esc(L(l).s) + '</div></a><a class="btn big" href="#l/' + nx + '">' + tx('goLesson') + '</a>';
@@ -704,6 +708,12 @@
       openChat(CUR, m === 'simpler' ? (ST.lang === 'es' ? 'Explícame «' + ttl + '» más fácil, como a alguien que empieza, con una analogía.' : 'Explica’m «' + ttl + '» més fàcil, com a algú que comença, amb una analogia.') : m === 'example' ? (ST.lang === 'es' ? 'Pon un ejemplo real de obra sobre «' + ttl + '», con números.' : 'Posa un exemple real d’obra sobre «' + ttl + '», amb números.') : null);
       return;
     }
+    var vp = t.closest('[data-vplay]'); if (vp) {
+      var row = vp.closest('.vrow'), ex = row && row.nextElementSibling;
+      if (ex && ex.classList.contains('vid')) { ex.remove(); return; }
+      var pl = document.createElement('div'); pl.className = 'vid'; pl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vp.dataset.vplay) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>';
+      row.parentNode.insertBefore(pl, row.nextSibling); return;
+    }
     var vd = t.closest('.vid'); if (vd && !vd.querySelector('iframe')) {
       vd.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vd.dataset.v) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>'; return;
     }
@@ -818,8 +828,71 @@
   }
   window.MT_DIM = dimCalc;
 
+  // ---------- VIDEOTECA ----------
+  function vInfo(id) { return (D.videos || {})[id] || { t: id, a: '' }; }
+  function isSeen(id) { return !!(ST.vids && ST.vids[id] && ST.vids[id].s); }
+  function vMeta(id) { var m = vInfo(id); return '«' + esc(m.t) + '»' + (m.a ? ', ' + esc(m.a) : '') + '. '; }
+  function vSeenBox(id) { return '<label class="vseen"><input type="checkbox" data-vseen="' + esc(id) + '"' + (isSeen(id) ? ' checked' : '') + '> ' + tx('vseen') + '</label>'; }
+  function setSeen(id, on) { ST.vids = ST.vids || {}; ST.vids[id] = { s: on ? 1 : 0, ts: Date.now() }; save(); $$('[data-vseen="' + CSS.escape(id) + '"]').forEach(function (c) { c.checked = on; var r = c.closest('.vrow'); if (r) r.classList.toggle('seen', on); }); }
+  // vídeos de les lliçons fetes: primer els que no has vist, després els vistos fa més temps; rota cada setmana
+  function vSuggest() {
+    var seen = {}, c = D.order.filter(function (id) { var l = D.lessons[id]; if (!l.vid || !visible(id) || !isDone(id) || seen[l.vid]) return false; seen[l.vid] = 1; return true; });
+    if (!c.length) return null;
+    function ts(id) { var x = ST.vids && ST.vids[D.lessons[id].vid]; return x && x.s ? x.ts || 1 : 0; }
+    c.sort(function (a, b) { return ts(a) - ts(b); });
+    var t0 = ts(c[0]), pool = c.filter(function (id) { return t0 === 0 ? ts(id) === 0 : true; }).slice(0, t0 === 0 ? undefined : 3);
+    return pool[Math.floor(dayNum() / 7) % pool.length];
+  }
+  function vSuggestLi() {
+    var id = vSuggest(), es = ST.lang === 'es'; if (!id) return ''; var l = D.lessons[id];
+    return '<li><span class="n">1</span><span>' + (es ? 'vídeo para repasar: ' : 'vídeo per repassar: ') + '<a href="#videos/' + esc(l.vid) + '">' + esc(vInfo(l.vid).t) + '</a> <span class="muted">(' + esc(L(l).t) + ')</span></span></li>';
+  }
+  function vSuggestBox() {
+    var id = vSuggest(), es = ST.lang === 'es'; if (!id) return ''; var l = D.lessons[id];
+    return '<div class="sec-t">' + (es ? 'Vídeo para repasar esta semana' : 'Vídeo per repassar aquesta setmana') + '</div><div class="vrow' + (isSeen(l.vid) ? ' seen' : '') + '">' + vThumb(l.vid) + '<div class="vb"><b>' + esc(vInfo(l.vid).t) + '</b><div class="m">' + esc(vInfo(l.vid).a) + '</div><div class="m"><a href="#l/' + id + '">' + esc(L(l).t) + '</a></div><div class="m">' + vSeenBox(l.vid) + '</div></div></div>';
+  }
+  function vThumb(vid) { return '<button class="vthumb" data-vplay="' + esc(vid) + '" aria-label="' + tx('video') + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(vid) + '/mqdefault.jpg"><span>' + IC.play + '</span></button>'; }
+  var vFilter = '', vMode = '', vRefresh = null;
+  function vVideos(v, open) {
+    var es = ST.lang === 'es', all = {}, h = glossTabs('v') + '<h1>' + tx('vlib') + '</h1>';
+    D.order.forEach(function (id) { var l = D.lessons[id]; if (l.vid && visible(id)) all[l.vid] = 1; });
+    var ids = Object.keys(all), nSeen = ids.filter(isSeen).length;
+    h += '<p class="lead">' + ids.length + ' ' + (es ? 'vídeos de las lecciones, por curso y asignatura. Están en inglés: en YouTube puedes activar los subtítulos traducidos. «Visto» se sincroniza con tu progreso.' : 'vídeos de les lliçons, per curs i assignatura. Són en anglès: a YouTube pots activar els subtítols traduïts. «Vist» se sincronitza amb el teu progrés.') + '</p>';
+    h += '<div class="field" style="margin-bottom:8px"><input id="vf" type="search" placeholder="' + (es ? 'Busca: bomba, PICV, Modbus…' : 'Cerca: bomba, PICV, Modbus…') + '" value="' + esc(vFilter) + '"></div>';
+    h += '<div class="filters"><button class="chip" data-vm="">' + tx('all') + '</button><button class="chip" data-vm="p">' + (es ? 'Pendientes' : 'Pendents') + '</button><button class="chip" data-vm="s">' + (es ? 'Vistos' : 'Vistos') + '</button><span class="muted" id="vcount" style="font-size:13px;align-self:center;margin-left:6px">' + nSeen + ' ' + (es ? 'de' : 'de') + ' ' + ids.length + ' ' + (es ? 'vistos' : 'vistos') + '</span></div><div id="vl">';
+    D.cursos.forEach(function (c) {
+      var as = D.assig.filter(function (a) { return a.c === c.id && a.l.some(function (id) { return visible(id) && D.lessons[id].vid; }); });
+      if (!as.length) return;
+      h += '<div class="sec-t vgrp">' + tx('course') + ' ' + c.n + '. ' + esc(L(c).t) + '</div>';
+      as.forEach(function (a) {
+        h += '<div class="vas"><a href="#a/' + a.id + '">' + esc(L(a).t) + '</a></div>';
+        a.l.forEach(function (id) {
+          var l = D.lessons[id]; if (!l.vid || !visible(id)) return; var m = vInfo(l.vid);
+          var s = norm(m.t + ' ' + m.a + ' ' + l.ca.t + ' ' + l.es.t + ' ' + a.ca.t + ' ' + a.es.t + ' ' + c.ca.t + ' ' + c.es.t);
+          h += '<div class="vrow' + (isSeen(l.vid) ? ' seen' : '') + '" id="v-' + esc(l.vid) + '-' + id + '" data-vid="' + esc(l.vid) + '" data-s="' + esc(s) + '">' + vThumb(l.vid) +
+            '<div class="vb"><b>' + esc(m.t) + '</b><div class="m">' + esc(m.a) + '</div><div class="m">' + tx('lesson') + ': <a href="#l/' + id + '">' + esc(L(l).t) + '</a>' + (isDone(id) ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</div><div class="m">' + vSeenBox(l.vid) + '</div></div></div>';
+        });
+      });
+    });
+    v.innerHTML = h + '</div><p class="muted" id="vnone" hidden>' + tx('noRes') + '</p>';
+    function filt() {
+      vFilter = $('#vf').value; var q = norm(vFilter.trim()), any = false;
+      $$('.chip[data-vm]', v).forEach(function (b) { b.classList.toggle('on', b.dataset.vm === vMode); });
+      $$('.vrow', v).forEach(function (r) { var sn = isSeen(r.dataset.vid); r.hidden = (q && r.dataset.s.indexOf(q) < 0) || (vMode === 'p' && sn) || (vMode === 's' && !sn); if (!r.hidden) any = true; });
+      $$('.vas', v).forEach(function (x) { var n = x.nextElementSibling, ok = false; while (n && n.classList.contains('vrow')) { if (!n.hidden) ok = true; n = n.nextElementSibling; } x.hidden = !ok; });
+      $$('.vgrp', v).forEach(function (x) { var n = x.nextElementSibling, ok = false; while (n && !n.classList.contains('vgrp')) { if (n.classList.contains('vrow') && !n.hidden) ok = true; n = n.nextElementSibling; } x.hidden = !ok; });
+      $('#vnone').hidden = any;
+      var k = Object.keys(all); $('#vcount').textContent = k.filter(isSeen).length + ' de ' + k.length + ' ' + (es ? 'vistos' : 'vistos');
+    }
+    $('#vf').oninput = filt;
+    $$('.chip[data-vm]', v).forEach(function (b) { b.onclick = function () { vMode = b.dataset.vm; filt(); }; });
+    vRefresh = filt;
+    if (open) { vFilter = ''; vMode = ''; $('#vf').value = ''; }
+    filt();
+    if (open) { var r = $('.vrow[data-vid="' + CSS.escape(open) + '"]', v); if (r) { r.classList.add('hl'); setTimeout(function () { window.scrollTo({ top: r.getBoundingClientRect().top + scrollY - 110 }); }, 30); } }
+  }
   function glossTabs(cur) {
-    return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a><a href="#fitxa" class="' + (cur === 'x' ? 'on' : '') + '">' + (ST.lang === 'es' ? 'Ficha de campo' : 'Fitxa de camp') + '</a></div>';
+    return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a><a href="#fitxa" class="' + (cur === 'x' ? 'on' : '') + '">' + (ST.lang === 'es' ? 'Ficha de campo' : 'Fitxa de camp') + '</a><a href="#videos" class="' + (cur === 'v' ? 'on' : '') + '">' + tx('vlib') + '</a></div>';
   }
   function vFormules(v) {
     var F = window.FORMULES, es = ST.lang === 'es', li = es ? 1 : 0;
@@ -978,12 +1051,12 @@
     Object.keys(b.exams || {}).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
     Object.keys(b.days || {}).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
     if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
-    ['custom', 'notes'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
+    ['custom', 'notes', 'vids'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
     if (b.weekly && (!r.weekly || (b.weekly.ts || 0) > (r.weekly.ts || 0))) r.weekly = b.weekly;
     return r;
   }
-  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.weekly = m.weekly || null; ensureGen(); }
-  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, weekly: ST.weekly || null, ts: Date.now() }; }
+  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.weekly = m.weekly || null; ensureGen(); }
+  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, weekly: ST.weekly || null, ts: Date.now() }; }
   function sync(verbose) {
     var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
     var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };
@@ -1046,6 +1119,6 @@
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && D && ST.sync.code && ST.sync.token) sync(false); });
   }
-  window.MT = { state: function () { return ST; }, data: function () { return D; }, merge: merge, inline: inline };
+  window.MT = { state: function () { return ST; }, data: function () { return D; }, merge: merge, inline: inline, payload: payload };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
