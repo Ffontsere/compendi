@@ -1,5 +1,5 @@
 /* Compendi d'Enginyeria Tèrmica · service worker */
-var V = 'compendi-v6';
+var V = 'compendi-v7';
 var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/app.js', 'data/manual.json', 'manifest.json', 'js/formules.js', 'icons/icon-192.png'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== V; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });

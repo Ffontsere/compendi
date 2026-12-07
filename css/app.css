@@ -349,3 +349,7 @@ h1{font-weight:600;letter-spacing:-.005em}
 .brand .mk{font-family:var(--serif);font-size:20px;font-weight:600;width:30px;height:30px;letter-spacing:0;line-height:1}
 /* sense kerning: Source Serif enganxa massa el punt volat de «l·l» */
 .lesson,.fx,.fcard,.box,.msg{font-kerning:none}
+/* càlculs de la consulta: sense desbordar al mòbil */
+#cres .vt{table-layout:fixed}
+#cres .vt td:first-child{width:auto;white-space:normal}
+#cres .vt td{overflow-wrap:anywhere}

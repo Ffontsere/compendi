@@ -651,7 +651,7 @@
       '"alertes": [risks, regulation points, things to verify with the manufacturer], "resposta": {"assumpte": reply subject, "cos": full reply email body}}\n' +
       'Rules: 3-6 concepts, ordered from basic to advanced, only those really needed to answer. Do the useful calculations with real numbers from the enquiry. ' +
       'NEVER invent product codes, prices, stock, delivery dates or manufacturer data: write [PENDENT: ...] placeholders instead. If data is missing, the reply must politely ask for it and may give a provisional orientation stating assumptions. ' +
-      'The reply: professional, friendly, concise, structured with short paragraphs or a short list, in the SAME language as the enquiry unless told otherwise; end with a closing and the signature given (or just the closing). ' +
+      'The reply is PLAIN TEXT for an email client: no markdown, no asterisks or #; use simple numbered lines if needed. The reply: professional, friendly, concise, structured with short paragraphs or a short list, in the SAME language as the enquiry unless told otherwise; end with a closing and the signature given (or just the closing). ' +
       'All other fields (resum, conceptes, calculs, falta, alertes) must be written in ' + (ST.lang === 'es' ? 'Spanish' : 'Catalan') + ', plain language.\n\nINDEX OF LESSONS (id: title):\n' + idx + '\n\nFORMULAS AVAILABLE:\n' + fx;
     return [{ type: 'text', text: base, cache_control: { type: 'ephemeral' } }];
   }
@@ -713,7 +713,7 @@
         return '<div class="conc"><b>' + esc(k.nom) + '</b> <span class="muted">— ' + esc(k.perque || '') + '</span><p>' + inline(k.explicacio || '', {}) + '</p>' + (les ? '<a class="flink" href="#l/' + k.llico + '">' + tx('gOpen') + ': ' + esc(L(les).t) + (isDone(k.llico) ? ' ✓' : '') + '</a>' : '') + '</div>';
       }).join('') + (lids.length ? '<button class="btn sec sm" id="cfocus" style="margin-top:6px">' + tx('anFocus') + ' (' + lids.length + ')</button>' : '') + '</div>';
     }
-    if ((r.calculs || []).length) h += '<div class="box" style="border-left-color:var(--warn)"><h3>' + tx('anCalc') + '</h3><table class="vt">' + r.calculs.map(function (k) { return '<tr><td><b>' + esc(k.que) + '</b><div class="mono" style="font-size:13px">' + esc(k.formula || '') + '</div>' + (k.suposits ? '<div class="muted" style="font-size:12.5px">' + esc(k.suposits) + '</div>' : '') + '</td><td class="mono" style="white-space:nowrap;text-align:right"><b>' + esc(k.resultat || '') + '</b></td></tr>'; }).join('') + '</table></div>';
+    if ((r.calculs || []).length) h += '<div class="box" style="border-left-color:var(--warn)"><h3>' + tx('anCalc') + '</h3><table class="vt">' + r.calculs.map(function (k) { return '<tr><td><b>' + esc(k.que) + '</b><div class="mono" style="font-size:13px">' + esc(k.formula || '') + '</div>' + (k.suposits ? '<div class="muted" style="font-size:12.5px">' + esc(k.suposits) + '</div>' : '') + '</td><td class="mono" style="text-align:right;min-width:90px"><b>' + esc(k.resultat || '') + '</b></td></tr>'; }).join('') + '</table></div>';
     if ((r.falta || []).length) h += '<div class="box" style="border-left-color:var(--ret)"><h3>' + tx('anMiss') + '</h3>' + list(r.falta) + '</div>';
     if ((r.alertes || []).length) h += '<div class="box err"><h3>' + tx('anWarn') + '</h3>' + list(r.alertes) + '</div>';
     var rs = r.resposta || {};
