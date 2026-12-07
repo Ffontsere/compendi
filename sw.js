@@ -1,5 +1,5 @@
 /* Compendi d'Enginyeria Tèrmica · service worker */
-var V = 'compendi-v10';
+var V = 'compendi-v11';
 var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/formules.js', 'js/gen.js', 'js/diag.js', 'js/app.js', 'data/manual.json', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {

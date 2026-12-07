@@ -71,8 +71,9 @@
   F.legionella = function () {
     var b = '', x0 = 40, w = 380, y = 90;
     function X(v) { return x0 + v / 80 * w; }
-    var zones = [[0, 20, '#dfe8ef', T('latent', 'latente')], [20, 25, '#f3e7c9', ''], [25, 45, '#f4b9b4', T('es multiplica', 'se multiplica')], [45, 55, '#f3e7c9', T('poc', 'poco')], [55, 70, '#cfe9dc', T('mor', 'muere')], [70, 80, '#9fd7bb', T('xoc', 'choque')]];
+    var zones = [[0, 20, '#dfe8ef', T('latent', 'latente')], [20, 35, '#f4b9b4', ''], [35, 37, '#e07a70', ''], [37, 50, '#f4b9b4', ''], [50, 60, '#f3e7c9', T('poc', 'poco')], [60, 70, '#cfe9dc', T('mor', 'muere')], [70, 80, '#9fd7bb', T('xoc', 'choque')]];
     zones.forEach(function (z) { b += '<rect x="' + X(z[0]) + '" y="' + y + '" width="' + (X(z[1]) - X(z[0])) + '" height="40" fill="' + z[2] + '"/>' + (z[3] ? t((X(z[0]) + X(z[1])) / 2, y + 25, z[3], { s: 12, w: 700 }) : ''); });
+    b += t(X(27.5), y + 25, T('es multiplica', 'se multiplica'), { s: 11, w: 700 }) + t(X(36), y - 6, T('òptim 35–37°', 'óptimo 35–37°'), { s: 10.5 });
     [0, 20, 40, 50, 60, 70, 80].forEach(function (v) { b += L(X(v), y + 40, X(v), y + 48, C.ink, 1) + t(X(v), y + 62, v + '°', { s: 11, mono: 1 }); });
     b += A(X(60), 60, X(60), 86, 'teal', 2) + t(X(60), 50, T('acumulació ≥ 60 °C', 'acumulación ≥ 60 °C'), { s: 12, w: 700, c: C.teal });
     b += A(X(50), 200, X(50), 156, 'teal', 2) + t(X(50), 216, T('xarxa i retorn ≥ 50 °C', 'red y retorno ≥ 50 °C'), { s: 12, w: 700, c: C.teal });
