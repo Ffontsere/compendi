@@ -80,7 +80,7 @@ h3{font-size:15px;margin:16px 0 8px}
 .ring b{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px}
 
 /* Avui */
-@media (max-width:520px){.week{display:flex;gap:5px;margin-top:4px}
+.week{display:flex;gap:5px;margin-top:4px}
 .week i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
 .week i.on{background:#7fe0c6}
 
@@ -403,3 +403,24 @@ h1{font-weight:600;letter-spacing:-.005em}
 .vseen input{margin:0;accent-color:var(--lkn-teal)}
 .vnote .vseen{margin-left:4px}
 @media (max-width:520px){.vthumb{width:108px}.vb b{font-size:14px}}
+
+/* Eines */
+.hset{display:grid;place-items:center;padding:0;width:34px;color:#fff;text-decoration:none}
+.hset svg{width:18px;height:18px}
+.hset.on{background:var(--lkn-teal);border-color:var(--lkn-teal)}
+.tconv{margin:0 0 6px}
+details.tool{background:#fff;border:1px solid var(--border);border-radius:4px;margin:0 0 6px}
+details.tool summary{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 13px;cursor:pointer;list-style:none;font-weight:600;font-size:15px}
+details.tool summary::-webkit-details-marker{display:none}
+details.tool summary .tn{flex:1}
+details.tool summary::before{content:"";width:7px;height:7px;border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);transform:rotate(-45deg);margin-right:4px;flex:none}
+details.tool[open] summary::before{transform:rotate(45deg)}
+details.tool[open] summary{border-bottom:1px solid #eef0f2}
+details.tool .tb{padding:8px 10px 0}
+details.tool .tb .sim{margin:0;border:0;padding:0}
+details.tool .tb .sim-h{display:none}
+details.tool .tl{margin:4px 13px 10px;font-size:13.5px;color:var(--text2)}
+.fav{background:none;border:0;padding:8px;cursor:pointer;color:var(--text3);fill:none;display:grid;place-items:center;border-radius:4px}
+.fav.on{color:var(--warn);fill:var(--warn)}
+.fav:hover{background:var(--bg-col)}
+.tbl.tools td:last-child{font-size:13.5px}

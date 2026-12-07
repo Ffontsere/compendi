@@ -18,7 +18,7 @@
       anRes: 'Anàlisi', anSum: 'Què demana', anConc: 'Conceptes que necessites', anFocus: 'Afegeix aquestes lliçons al meu pla', anCalc: 'Càlculs', anMiss: 'Dades que falten (pregunta-les)', anWarn: 'Alertes i coses a verificar',
       anReply: 'Proposta de resposta', anEdit: 'Revisa-la: els [PENDENT] són dades que has de completar tu.', anCopy: 'Copia', anMailto: 'Obre al correu', anRefPh: 'Canvi a la resposta: més curta, més formal, en anglès…', anRef: 'Refés', anFocused: 'Afegides al teu pla d\u2019estudi',
       focusT: 'Per reforçar', sig: 'Signatura per a les respostes', sigH: 'p. ex. Francesc Fontserè · Responsable Tècnic', remFocus: 'Treu',
-      sub: 'Compendi d’Enginyeria Tèrmica', today: 'Avui', career: 'Carrera', gloss: 'Glossari', ask: 'Pregunta', settings: 'Ajustos', search: 'Cerca un concepte…',
+      sub: 'Compendi d’Enginyeria Tèrmica', today: 'Avui', career: 'Carrera', gloss: 'Glossari', ask: 'Pregunta', settings: 'Ajustos', tools: 'Eines', search: 'Cerca un concepte…',
       hello: 'Bon dia', heroP: 'Sessió d’uns 15 minuts: repàs de preguntes i una lliçó nova.', start: 'Comença la sessió d’avui', cont: 'Continua',
       doneToday: 'Sessió d’avui feta. Si vols, pots seguir aprenent.', streak: 'dies seguits', lessonsDone: 'lliçons', credits: 'crèdits', due: 'per repassar',
       next: 'Següent lliçó recomanada', yourCourses: 'La teva carrera', subject: 'Assignatura', course: 'Curs', lesson: 'Lliçó', lessons: 'lliçons',
@@ -54,7 +54,7 @@
       anRes: 'Análisis', anSum: 'Qué pide', anConc: 'Conceptos que necesitas', anFocus: 'Añade estas lecciones a mi plan', anCalc: 'Cálculos', anMiss: 'Datos que faltan (pregúntalos)', anWarn: 'Alertas y cosas a verificar',
       anReply: 'Propuesta de respuesta', anEdit: 'Revísala: los [PENDENT] son datos que debes completar tú.', anCopy: 'Copia', anMailto: 'Abre en el correo', anRefPh: 'Cambio en la respuesta: más corta, más formal, en inglés…', anRef: 'Rehaz', anFocused: 'Añadidas a tu plan de estudio',
       focusT: 'Para reforzar', sig: 'Firma para las respuestas', sigH: 'p. ej. Francesc Fontserè · Responsable Técnico', remFocus: 'Quita',
-      sub: 'Compendio de Ingeniería Térmica', today: 'Hoy', career: 'Carrera', gloss: 'Glosario', ask: 'Pregunta', settings: 'Ajustes', search: 'Busca un concepto…',
+      sub: 'Compendio de Ingeniería Térmica', today: 'Hoy', career: 'Carrera', gloss: 'Glosario', ask: 'Pregunta', settings: 'Ajustes', tools: 'Herramientas', search: 'Busca un concepto…',
       hello: 'Buenos días', heroP: 'Sesión de unos 15 minutos: repaso de preguntas y una lección nueva.', start: 'Empieza la sesión de hoy', cont: 'Continúa',
       doneToday: 'Sesión de hoy hecha. Si quieres, puedes seguir aprendiendo.', streak: 'días seguidos', lessonsDone: 'lecciones', credits: 'créditos', due: 'por repasar',
       next: 'Siguiente lección recomendada', yourCourses: 'Tu carrera', subject: 'Asignatura', course: 'Curso', lesson: 'Lección', lessons: 'lecciones',
@@ -85,7 +85,7 @@
 
   // ---------- estat ----------
   var D = null, ST = load(), TERMS = [], USED = {};
-  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, custom: {}, notes: {}, vids: {}, weekly: null, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
+  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, custom: {}, notes: {}, vids: {}, favs: {}, weekly: null, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.les) return Object.assign(blank(), s); } catch (e) {} return blank(); }
   var saveT = null;
   function save(noSync) {
@@ -224,16 +224,18 @@
     career: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg>',
     gloss: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg>',
     ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.6-2.3 2-2.3 3.2M12 16.5h.01"/></svg>',
+    tools: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h2M16 11v7"/></svg>',
+    star: '<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
     settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
     play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>'
   };
-  var NAV = [['avui', 'today'], ['carrera', 'career'], ['consulta', 'consult'], ['glossari', 'gloss'], ['ajustos', 'settings']];
+  var NAV = [['avui', 'today'], ['carrera', 'career'], ['eines', 'tools'], ['consulta', 'consult'], ['glossari', 'gloss']];
   function shell() {
     document.body.innerHTML =
       '<header class="hdr"><a class="brand" href="#avui"><span class="mk">§</span><span class="bt" id="h-sub"></span></a>' +
       '<div class="hsearch">' + IC.search + '<input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>' +
-      '<nav class="tabs" id="tabs"></nav><button class="hbtn" id="lang" title="Idioma / Idioma"></button></header>' +
+      '<nav class="tabs" id="tabs"></nav><button class="hbtn" id="lang" title="Idioma / Idioma"></button><a class="hbtn hset" id="hset" href="#ajustos">' + IC.settings + '</a></header>' +
       '<main id="v"></main><nav class="bnav" id="bnav"></nav>';
     $('#lang').onclick = function () { ST.lang = ST.lang === 'ca' ? 'es' : 'ca'; save(true); route(); };
     var qt = null;
@@ -247,6 +249,7 @@
     document.documentElement.lang = ST.lang;
     var h = NAV.map(function (n) { return '<a href="#' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + tx(n[1]) + '</a>'; }).join('');
     $('#tabs').innerHTML = h;
+    var hs = $('#hset'); hs.title = tx('settings'); hs.setAttribute('aria-label', tx('settings')); hs.classList.toggle('on', cur === 'ajustos');
     $('#bnav').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + IC[n[1]] + '<span>' + tx(n[1]) + '</span></a>'; }).join('');
   }
 
@@ -276,11 +279,51 @@
       else if (p[0] === 'formules') { vFormules(v); cur = 'glossari'; }
       else if (p[0] === 'videos') { vVideos(v, p[1]); cur = 'glossari'; }
       else if (p[0] === 'ajustos') vSettings(v);
+      else if (p[0] === 'eines') vTools(v, p[1]);
       else vToday(v);
     } catch (e) { console.error(e); v.innerHTML = '<div class="card">Error: ' + esc(e.message) + '</div>'; }
     chrome(cur);
     if (p[0] !== 'cerca') $('#q').value = '';
     window.scrollTo(0, 0);
+  }
+
+  // ---------- EINES ----------
+  // conversor obert a dalt, calculadores preferides obertes, la resta plegades i eines de camp
+  function isFav(id) { return !!(ST.favs && ST.favs[id] && ST.favs[id].on); }
+  function vTools(v, open) {
+    var es = ST.lang === 'es', li = es ? 1 : 0, NM = SIM.names || {};
+    var les = {}; D.order.forEach(function (id) { var l = D.lessons[id]; if (l && l.sim && !les[l.sim]) les[l.sim] = id; });
+    function nm(id) { return NM[id] ? NM[id][li] : id; }
+    var ids = SIM.list().filter(function (id) { return id !== 'unitats'; }).sort(function (a, b) { return nm(a).localeCompare(nm(b), ST.lang); });
+    var fav = ids.filter(isFav), rest = ids.filter(function (id) { return !isFav(id); });
+    function item(id) {
+      var f = isFav(id), op = f || id === open;
+      return '<details class="tool" data-sim="' + id + '"' + (op ? ' open' : '') + ' id="t-' + id + '"><summary><span class="tn">' + esc(nm(id)) + '</span>' +
+        '<button class="fav' + (f ? ' on' : '') + '" data-fav="' + id + '" title="' + (f ? (es ? 'Quitar de preferidas' : 'Treu de preferides') : (es ? 'Marcar como preferida' : 'Marca com a preferida')) + '" aria-pressed="' + f + '">' + IC.star + '</button></summary>' +
+        '<div class="tb"></div>' + (les[id] ? '<p class="tl">' + (es ? 'Lo explica: ' : 'Ho explica: ') + '<a href="#l/' + les[id] + '">' + esc(L(D.lessons[les[id]]).t) + '</a></p>' : '') + '</details>';
+    }
+    var h = '<h1>' + tx('tools') + '</h1><div id="t-unitats" class="tconv"></div>';
+    h += '<div class="sec-t">' + (es ? 'Calculadoras preferidas' : 'Calculadores preferides') + '</div>' +
+      (fav.length ? fav.map(item).join('') : '<p class="muted ftn">' + (es ? 'Marca con la estrella las que más uses: saldrán aquí, abiertas.' : 'Marca amb l’estrella les que facis servir més: sortiran aquí, obertes.') + '</p>');
+    h += '<div class="sec-t">' + (fav.length ? (es ? 'Otras calculadoras' : 'Altres calculadores') : (es ? 'Calculadoras' : 'Calculadores')) + '</div>' + rest.map(item).join('');
+    h += '<div class="sec-t">' + (es ? 'En la instalación' : 'A la instal·lació') + '</div><table class="tbl tools">' + [
+      ['#dimensiona', es ? 'Dimensiona un circuito' : 'Dimensiona un circuit', es ? 'De la potencia a la bomba y la válvula' : 'De la potència a la bomba i la vàlvula'],
+      ['#diag', es ? 'Diagnóstico de averías' : 'Diagnòstic d’avaries', es ? 'Qué comprobar, en orden' : 'Què comprovar, en ordre'],
+      ['#fitxa', es ? 'Ficha de campo' : 'Fitxa de camp', es ? 'Valores de referencia, para imprimir' : 'Valors de referència, per imprimir'],
+      ['#formules', es ? 'Formulario' : 'Formulari', es ? 'Todas las fórmulas con ejemplo' : 'Totes les fórmules amb exemple']
+    ].map(function (r) { return '<tr><td><a href="' + r[0] + '"><b>' + esc(r[1]) + '</b></a></td><td class="keep">' + esc(r[2]) + '</td></tr>'; }).join('') + '</table>';
+    v.innerHTML = h;
+    SIM.mount('unitats', $('#t-unitats'), ST.lang);
+    function mountIn(d) { var b = $('.tb', d); if (d.open && !b.firstChild) SIM.mount(d.dataset.sim, b, ST.lang); }
+    $$('details.tool', v).forEach(function (d) { mountIn(d); d.addEventListener('toggle', function () { mountIn(d); }); });
+    $$('[data-fav]', v).forEach(function (b) {
+      b.onclick = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var id = b.dataset.fav; ST.favs = ST.favs || {}; ST.favs[id] = { on: !isFav(id), ts: Date.now() }; save();
+        var y = window.scrollY; vTools(v); window.scrollTo(0, y);
+      };
+    });
+    if (open && $('#t-' + open)) setTimeout(function () { $('#t-' + open).scrollIntoView(); }, 60);
   }
 
   // ---------- AVUI ----------
@@ -1051,12 +1094,12 @@
     Object.keys(b.exams || {}).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
     Object.keys(b.days || {}).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
     if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
-    ['custom', 'notes', 'vids'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
+    ['custom', 'notes', 'vids', 'favs'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
     if (b.weekly && (!r.weekly || (b.weekly.ts || 0) > (r.weekly.ts || 0))) r.weekly = b.weekly;
     return r;
   }
-  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.weekly = m.weekly || null; ensureGen(); }
-  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, weekly: ST.weekly || null, ts: Date.now() }; }
+  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.favs = m.favs || {}; ST.weekly = m.weekly || null; ensureGen(); }
+  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, favs: ST.favs || {}, weekly: ST.weekly || null, ts: Date.now() }; }
   function sync(verbose) {
     var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
     var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };

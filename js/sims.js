@@ -284,5 +284,15 @@
 
   SIM.mount = function (id, el, lang) { SIM.lang = lang || 'ca'; FIG.lang = SIM.lang; if (S[id]) S[id](el); };
   SIM.list = function () { return Object.keys(S); };
+  // noms de cada calculadora (per a la pestanya Eines)
+  SIM.names = {
+    unitats: ['Conversor d’unitats', 'Conversor de unidades'], potencia: ['Potència, cabal i salt tèrmic', 'Potencia, caudal y salto térmico'],
+    kv: ['Kv d’una vàlvula', 'Kv de una válvula'], bomba: ['Bomba i instal·lació', 'Bomba e instalación'], afinitat: ['Lleis d’afinitat', 'Leyes de afinidad'],
+    autoritat: ['Autoritat de vàlvula', 'Autoridad de válvula'], vas: ['Vas d’expansió', 'Vaso de expansión'], velocitat: ['Velocitat i pèrdua en una canonada', 'Velocidad y pérdida en una tubería'],
+    lmtd: ['Intercanviador: LMTD i aproximació', 'Intercambiador: LMTD y aproximación'], ohm: ['Calculadora elèctrica', 'Calculadora eléctrica'],
+    polsos: ['De polsos a volum o energia', 'De pulsos a volumen o energía'], radiador: ['Potència real d’un radiador', 'Potencia real de un radiador'],
+    rosada: ['Punt de rosada', 'Punto de rocío'], corba: ['Corba de calefacció', 'Curva de calefacción'], float: ['Dos registres Modbus', 'Dos registros Modbus'],
+    ip: ['Comprovador de xarxa IP', 'Comprobador de red IP'], acs: ['Potència d’ACS instantània', 'Potencia de ACS instantánea']
+  };
   window.SIM = SIM;
 })();
