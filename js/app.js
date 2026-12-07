@@ -85,7 +85,7 @@
 
   // ---------- estat ----------
   var D = null, ST = load(), TERMS = [], USED = {};
-  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
+  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, custom: {}, notes: {}, weekly: null, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
   function load() { try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.les) return Object.assign(blank(), s); } catch (e) {} return blank(); }
   var saveT = null;
   function save(noSync) {
@@ -115,9 +115,38 @@
   }
   function credits() { return D.assig.reduce(function (s, a) { return s + (aStats(a).pass ? CREDITS : 0); }, 0); }
   function nextLesson() { var f = ST.focus && ST.focus.ids ? ST.focus.ids.find(function (id) { return D.lessons[id] && !isDone(id); }) : null; return f || D.order.find(function (id) { return visible(id) && !isDone(id); }); }
+  // ---------- preguntes: de lliçó (lid.i), de càlcul generat (g.id) o d'un cas real (u.id) ----------
+  var QC = {};
+  function qKind(k) { return k.indexOf('g.') === 0 ? 'g' : k.indexOf('u.') === 0 ? 'u' : 'l'; }
+  function qCustom(k) { var c = (ST.custom || {})[k.slice(2)]; return c && !c.del ? c : null; }
+  function qLesson(k) { var t = qKind(k); if (t === 'g') { var g = window.GEN && GEN.list[k.slice(2)]; return g ? g.l : ''; } if (t === 'u') { var c = qCustom(k); return c && D.lessons[c.lid] ? c.lid : ''; } return k.split('.')[0]; }
+  function qValid(k) {
+    var t = qKind(k);
+    if (t === 'g') { var g = window.GEN && GEN.list[k.slice(2)]; return !!(g && D.lessons[g.l] && visible(g.l)); }
+    if (t === 'u') return !!qCustom(k);
+    var lid = k.split('.')[0]; return !!(D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]);
+  }
+  function qGet(k, fresh) {
+    var t = qKind(k);
+    if (t === 'g') { if (fresh || !QC[k]) QC[k] = GEN.make(k.slice(2)); return QC[k]; }
+    if (t === 'u') { var c = qCustom(k), x = { q: c.q, o: c.o, e: c.e }; return { a: c.a, ca: x, es: x }; }
+    return D.lessons[k.split('.')[0]].q[+k.split('.')[1]];
+  }
+  function qTitle(k) {
+    var t = qKind(k), lid = qLesson(k), es = ST.lang === 'es', base = lid && D.lessons[lid] ? L(D.lessons[lid]).t : '';
+    if (t === 'u') { var c = qCustom(k); return (es ? 'Caso real' : 'Cas real') + (c && c.src ? ': ' + c.src : base ? ': ' + base : ''); }
+    return t === 'g' ? (es ? 'Cálculo' : 'Càlcul') + ': ' + base : base;
+  }
+  function newCard() { return { b: 1, due: dayNum() + 1, n: 0, ok: 0, ts: Date.now() }; }
+  // les preguntes de càlcul entren al repàs quan la lliçó està apresa
+  function ensureGen() {
+    if (!window.GEN || !D) return false; var ch = false;
+    Object.keys(GEN.list).forEach(function (id) { var k = 'g.' + id; if (!ST.cards[k] && isDone(GEN.list[id].l)) { ST.cards[k] = newCard(); ch = true; } });
+    return ch;
+  }
   function dueCards() {
     var today = dayNum();
-    return Object.keys(ST.cards).filter(function (k) { var c = ST.cards[k]; var lid = k.split('.')[0]; return c.due <= today && D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]; })
+    return Object.keys(ST.cards).filter(function (k) { return ST.cards[k].due <= today && qValid(k); })
       .sort(function (a, b) { return ST.cards[a].due - ST.cards[b].due || ST.cards[a].b - ST.cards[b].b; });
   }
   // mode: 'exam' no toca el calendari de repàs; 'free' només fa baixar de caixa si falles
@@ -143,8 +172,8 @@
     ST.les[id] = ST.les[id] || {}; ST.les[id].done = Date.now();
     var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; ST.days[dk].l++;
     // les preguntes de la lliçó entren al repàs
-    D.lessons[id].q.forEach(function (_, i) { var k = id + '.' + i; if (!ST.cards[k]) ST.cards[k] = { b: 1, due: dayNum() + 1, n: 0, ok: 0, ts: Date.now() }; });
-    save();
+    D.lessons[id].q.forEach(function (_, i) { var k = id + '.' + i; if (!ST.cards[k]) ST.cards[k] = newCard(); });
+    ensureGen(); save();
   }
 
   // ---------- glossari: enllaç automàtic ----------
@@ -233,7 +262,9 @@
       else if (p[0] === 'a') { vSubject(v, p[1]); cur = 'carrera'; }
       else if (p[0] === 'l') { vLesson(v, p[1]); cur = 'carrera'; if (p[2] === 'sim') { chrome(cur); setTimeout(function () { var e = $('#sim'); if (e) e.scrollIntoView(); }, 60); return; } }
       else if (p[0] === 'ex') { vExam(v, p[1]); cur = 'carrera'; }
-      else if (p[0] === 'repas' || p[0] === 'lliure') { vSession(v, p[0] === 'lliure'); cur = 'avui'; }
+      else if (p[0] === 'repas' || p[0] === 'lliure' || p[0] === 'general') { vSession(v, p[0] === 'repas' ? '' : p[0]); cur = 'avui'; }
+      else if (p[0] === 'progres') { vProgress(v); cur = 'avui'; }
+      else if (p[0] === 'fitxa') { vFitxa(v); cur = 'glossari'; }
       else if (p[0] === 'glossari') vGloss(v, p[1]);
       else if (p[0] === 'g') { vGloss(v, null, +p[1]); cur = 'glossari'; }
       else if (p[0] === 'cerca') { vSearch(v, p.slice(1).join('/')); cur = ''; }
@@ -256,11 +287,13 @@
     var h = '<section class="today"><h1>' + tx('sessT') + (td ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</h1><ul class="todo">';
     h += '<li><span class="n">' + Math.min(due, SESSION_Q) + '</span><span>' + (es ? 'preguntas de repaso' : 'preguntes de repàs') + (due > SESSION_Q ? ' <span class="muted">(' + due + ' ' + (es ? 'pendientes en total' : 'pendents en total') + ')</span>' : '') + '</span></li>';
     if (nx) h += '<li><span class="n">1</span><span>' + (es ? 'lección nueva: ' : 'lliçó nova: ') + '<a href="#l/' + nx + '">' + esc(L(D.lessons[nx]).t) + '</a></span></li>';
+    var nAll = Object.keys(ST.cards).filter(qValid).length, wk = ST.weekly && ST.weekly.ts ? Math.floor((Date.now() - ST.weekly.ts) / 864e5) : null;
+    if (nAll >= 20 && (wk == null || wk >= 7)) h += '<li><span class="n">20</span><span><a href="#general">' + (es ? 'Repaso general de la semana' : 'Repàs general de la setmana') + '</a> <span class="muted">' + (wk == null ? (es ? '(todavía no lo has hecho)' : '(encara no l’has fet)') : (es ? '(último: hace ' + wk + ' días)' : '(l’últim: fa ' + wk + ' dies)')) + '</span></span></li>';
     h += '</ul><div class="row"><a class="btn" href="' + (td ? '#lliure' : due || !nx ? '#repas' : '#l/' + nx) + '">' + esc(td ? tx('reviewAll') : (due ? tx('start') : tx('goLesson'))) + '</a>' + (last ? '<a class="btn sec" href="#l/' + last + '">' + tx('cont') + ': ' + esc(L(D.lessons[last]).t) + '</a>' : '') + '</div></section>';
     if (ST.focus && ST.focus.ids && ST.focus.ids.length) {
       h += '<div class="sec-t">' + tx('focusT') + ': ' + esc(ST.focus.t) + ' <a href="#" id="rmf" style="text-transform:none;letter-spacing:0">' + tx('remFocus') + '</a></div><table class="tbl" style="margin-bottom:12px">' + ST.focus.ids.filter(function (id) { return D.lessons[id]; }).map(function (id) { return '<tr><td><a href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a></td><td class="num">' + (isDone(id) ? '✓' : '') + '</td></tr>'; }).join('') + '</table>';
     }
-    h += '<div class="kpis"><span>' + (es ? 'Racha' : 'Ratxa') + ' <b>' + streak() + '</b> ' + (es ? 'días' : 'dies') + '</span><span>' + tx('lessonsDone') + ' <b>' + dn + '/' + vis.length + '</b></span><span>' + tx('credits') + ' <b>' + credits() + '/120</b></span><span>' + (es ? 'preguntas vistas' : 'preguntes vistes') + ' <b>' + Object.keys(ST.cards).length + '</b></span></div>';
+    h += '<div class="kpis"><span>' + (es ? 'Racha' : 'Ratxa') + ' <b>' + streak() + '</b> ' + (es ? 'días' : 'dies') + '</span><span>' + tx('lessonsDone') + ' <b>' + dn + '/' + vis.length + '</b></span><span>' + tx('credits') + ' <b>' + credits() + '/120</b></span><span>' + (es ? 'preguntas vistas' : 'preguntes vistes') + ' <b>' + Object.keys(ST.cards).length + '</b></span><span><a href="#progres">' + (es ? 'Puntos débiles' : 'Punts febles') + '</a></span></div>';
     h += '<div class="sec-t">' + tx('progress') + '</div><table class="tbl">';
     D.cursos.forEach(function (c) {
       var as = D.assig.filter(function (a) { return a.c === c.id; }), n = 0, d = 0, pass = 0;
@@ -333,6 +366,10 @@
     if (T.rec && T.rec.length) h += '<div class="box rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     // preguntes de comprovació
     if (l.q.length) { h += '<h2>' + tx('check') + '</h2>'; l.q.forEach(function (q, i) { h += quizHtml(id, i, l.q.length); }); }
+    var gens = window.GEN ? Object.keys(GEN.list).filter(function (g) { return GEN.list[g].l === id; }) : [];
+    if (gens.length) h += '<h2>' + (ST.lang === 'es' ? 'Practica el cálculo' : 'Practica el càlcul') + '</h2><p class="muted" style="margin-top:0">' + (ST.lang === 'es' ? 'Cada vez salen números nuevos. Cuando la lección está aprendida, estas preguntas también entran en el repaso.' : 'Cada vegada surten números nous. Quan la lliçó està apresa, aquestes preguntes també entren al repàs.') + '</p><div id="gq"></div><button class="btn sec sm" id="gnew">' + (ST.lang === 'es' ? 'Otro cálculo' : 'Un altre càlcul') + '</button>';
+    var nt = (ST.notes || {})[id], ntt = nt && !nt.del ? nt.t : '';
+    h += '<details class="notes"' + (ntt ? ' open' : '') + '><summary>' + (ST.lang === 'es' ? 'Mis notas' : 'Les meves notes') + '</summary><textarea id="nt" rows="4" placeholder="' + (ST.lang === 'es' ? 'Casos de obra, referencias de fabricante, dudas…' : 'Casos d’obra, referències de fabricant, dubtes…') + '">' + esc(ntt) + '</textarea><small class="muted">' + (ST.lang === 'es' ? 'Se guardan al salir del campo y se sincronizan.' : 'Es desen en sortir del camp i se sincronitzen.') + '</small></details>';
     var after = D.order.filter(function (x) { return visible(x) && (D.lessons[x].pre || []).indexOf(id) >= 0; });
     if (after.length) h += '<div class="pre" style="margin-top:14px"><span class="muted">' + tx('usedIn') + '</span>' + after.map(function (p) { return '<a href="#l/' + p + '">' + esc(L(D.lessons[p]).t) + '</a>'; }).join('') + '</div>';
     if (T.font) h += '<div class="box src"><h3>' + tx('source') + '</h3>' + inline(T.font) + '</div>';
@@ -343,7 +380,13 @@
     v.innerHTML = h;
     if (l.sim && window.SIM) SIM.mount(l.sim, $('#sim'), ST.lang);
     var mk = $('#mk'); if (mk) mk.onclick = function () { markDone(id); toast(tx('isDone')); vLesson(v, id); };
-    bindQuiz(v, function (key, ok) { grade(key, ok); save(); var all = $$('.quiz', v).every(function (q) { return q.dataset.answered; }); if (all && !isDone(id)) { markDone(id); var b = $('#mk'); if (b) b.outerHTML = '<span class="tag ok">✓ ' + tx('isDone') + '</span>'; } });
+    bindQuiz(v, function (key, ok) { grade(key, ok); save(); var all = $$('.quiz', v).filter(function (q) { return !q.closest('#gq'); }).every(function (q) { return q.dataset.answered; }); if (all && !isDone(id)) { markDone(id); var b = $('#mk'); if (b) b.outerHTML = '<span class="tag ok">✓ ' + tx('isDone') + '</span>'; } });
+    if (gens.length) {
+      var gi = 0, gq = $('#gq');
+      var gnext = function () { var k = 'g.' + gens[gi++ % gens.length]; gq.innerHTML = quizK(k, ST.lang === 'es' ? 'Cálculo' : 'Càlcul'); bindQuiz(gq, function (kk, ok) { grade(kk, ok, 'free'); save(); }); };
+      gnext(); $('#gnew').onclick = gnext;
+    }
+    $('#nt').onchange = function () { ST.notes = ST.notes || {}; ST.notes[id] = { t: this.value.trim(), ts: Date.now() }; save(); toast(tx('saved')); };
   }
   function fxHtml(f) {
     // compon la fórmula com en un llibre: lletres soles (variables) en cursiva
@@ -355,9 +398,10 @@
     var r = FIG.render(fid, ST.lang); if (!r || !r.svg) return '';
     return '<figure class="fig">' + r.svg + (r.cap ? '<figcaption>' + esc(r.cap) + '</figcaption>' : '') + '</figure>';
   }
-  function quizHtml(lid, i, tot, label) {
-    var q = D.lessons[lid].q[i], Q = L(q), order = shuffle(Q.o.map(function (_, k) { return k; }));
-    return '<div class="quiz" data-k="' + lid + '.' + i + '"><div class="qn">' + (label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)) + '</div><div class="qq">' + inline(Q.q) + '</div>' +
+  function quizHtml(lid, i, tot, label) { return quizK(lid + '.' + i, label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)); }
+  function quizK(key, label) {
+    var q = qGet(key, true), Q = L(q), order = shuffle(Q.o.map(function (_, k) { return k; }));
+    return '<div class="quiz" data-k="' + esc(key) + '"><div class="qn">' + label + '</div><div class="qq">' + inline(Q.q) + '</div>' +
       order.map(function (k) { return '<button class="opt" data-o="' + k + '">' + inline(Q.o[k]) + '</button>'; }).join('') + '<div class="fb"></div></div>';
   }
   function bindQuiz(root, onAns) {
@@ -365,7 +409,7 @@
       $$('.opt', qz).forEach(function (b) {
         b.onclick = function () {
           if (qz.dataset.answered) return;
-          var k = qz.dataset.k, lid = k.split('.')[0], q = D.lessons[lid].q[+k.split('.')[1]], ok = +b.dataset.o === q.a;
+          var k = qz.dataset.k, q = qGet(k), ok = +b.dataset.o === q.a;
           qz.dataset.answered = ok ? 'ok' : 'ko';
           $$('.opt', qz).forEach(function (o) { o.disabled = true; if (+o.dataset.o === q.a) o.classList.add('ok'); });
           if (!ok) b.classList.add('ko');
@@ -377,21 +421,23 @@
   }
 
   // ---------- SESSIÓ DIÀRIA ----------
-  function vSession(v, free) {
-    var keys = free ? shuffle(Object.keys(ST.cards).filter(function (k) { var lid = k.split('.')[0]; return D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]; })).slice(0, SESSION_Q) : dueCards().slice(0, SESSION_Q);
+  function vSession(v, mode) {
+    var free = !!mode, general = mode === 'general', all = Object.keys(ST.cards).filter(qValid);
+    // general: 20 preguntes de tot el que has après, primer les de caixes baixes
+    var keys = general ? shuffle(shuffle(all).sort(function (a, b) { return ST.cards[a].b - ST.cards[b].b; }).slice(0, 20)) : free ? shuffle(all).slice(0, SESSION_Q) : dueCards().slice(0, SESSION_Q);
     var nx = nextLesson(), i = 0, okN = 0, wrong = [];
     function head(lbl) { return '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + tx('sessT') + '</span></div><div class="sess-top"><b>' + lbl + '</b><div class="bar"><i style="width:' + (keys.length ? i / keys.length * 100 : 100) + '%"></i></div><span class="mono muted" style="font-size:12px">' + Math.min(i + 1, keys.length) + '/' + keys.length + '</span></div>'; }
     function step() {
       if (i >= keys.length) return end();
-      var k = keys[i], lid = k.split('.')[0], qi = +k.split('.')[1], l = D.lessons[lid];
-      v.innerHTML = head(tx('sessRev')) + quizHtml(lid, qi, 0, esc(L(l).t)) + '<div class="row" id="nx" hidden><a class="btn sec sm" href="#l/' + lid + '">' + tx('revisit') + '</a><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
+      var k = keys[i], lid = qLesson(k);
+      v.innerHTML = head(general ? (ST.lang === 'es' ? 'Repaso general' : 'Repàs general') : tx('sessRev')) + quizK(k, esc(qTitle(k))) + '<div class="row" id="nx" hidden>' + (lid ? '<a class="btn sec sm" href="#l/' + lid + '">' + tx('revisit') + '</a>' : '') + '<span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
       bindQuiz(v, function (kk, ok) {
         grade(kk, ok, free ? 'free' : ''); save(); if (ok) okN++; else if (wrong.indexOf(kk) < 0 && !free) { wrong.push(kk); keys.push(kk); }
         $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; $('#go').focus();
       });
     }
     function end() {
-      var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; if (!free) ST.days[dk].s = 1; save();
+      var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; if (!free) ST.days[dk].s = 1; if (general && keys.length) ST.weekly = { ts: Date.now(), ok: okN, n: keys.length }; save();
       var h = '<div class="card done-box"><div class="big">' + (keys.length ? okN + '/' + keys.length : '✓') + '</div><p>' + esc(keys.length ? tx('sessScore') : tx('sessNone')) + '</p><p class="muted">' + streak() + ' ' + tx('streak') + '</p></div>';
       if (nx && !free) {
         var l = D.lessons[nx];
@@ -401,6 +447,69 @@
       v.innerHTML = '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + tx('sessEnd') + '</span></div>' + h;
     }
     step();
+  }
+
+  // ---------- PUNTS FEBLES ----------
+  function vProgress(v) {
+    var es = ST.lang === 'es', ttl = es ? 'Puntos débiles' : 'Punts febles', by = {};
+    Object.keys(ST.cards).forEach(function (k) {
+      if (!qValid(k)) return; var c = ST.cards[k], lid = qLesson(k), a = lid ? assigOf(lid) : null, id = a ? a.id : '_u';
+      by[id] = by[id] || { k: 0, n: 0, ok: 0 }; by[id].k++; by[id].n += c.n || 0; by[id].ok += c.ok || 0;
+    });
+    function row(link, name, x) { var p = x.n ? Math.round(x.ok / x.n * 100) : null; return '<tr><td>' + link + '</td><td class="num">' + x.k + '</td><td class="num">' + x.n + '</td><td class="pb"><div class="bar"><i style="width:' + (p || 0) + '%;background:' + (p == null ? 'var(--border)' : p >= 80 ? 'var(--lkn-teal)' : p >= 60 ? 'var(--warn)' : 'var(--imp)') + '"></i></div></td><td class="num keep">' + (p == null ? '—' : p + ' %') + '</td></tr>'; }
+    var h = '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + ttl + '</span></div><h1>' + ttl + '</h1><p class="lead">' + (es ? 'Aciertos de todas tus respuestas, por asignatura, y las preguntas que más fallas.' : 'Encerts de totes les teves respostes, per assignatura, i les preguntes que falles més.') + '</p>';
+    var rows = D.assig.filter(function (a) { return by[a.id]; }).map(function (a) { return row('<a href="#a/' + a.id + '">' + esc(L(a).t) + '</a>', '', by[a.id]); }).join('') + (by._u ? row(es ? 'Casos reales' : 'Casos reals', '', by._u) : '');
+    if (!rows) { v.innerHTML = h + '<div class="card">' + (es ? 'Todavía no hay respuestas. Haz alguna lección y el repaso.' : 'Encara no hi ha respostes. Fes alguna lliçó i el repàs.') + '</div>'; return; }
+    h += '<table class="tbl"><tr><th>' + tx('subject') + '</th><th class="num">' + (es ? 'Preg.' : 'Preg.') + '</th><th class="num">' + (es ? 'Resp.' : 'Resp.') + '</th><th></th><th class="num">' + (es ? 'Aciertos' : 'Encerts') + '</th></tr>' + rows + '</table>';
+    var worst = Object.keys(ST.cards).filter(function (k) { var c = ST.cards[k]; return qValid(k) && c.n >= 2 && c.ok < c.n; })
+      .sort(function (a, b) { var x = ST.cards[a], y = ST.cards[b]; return x.ok / x.n - y.ok / y.n || y.n - x.n; }).slice(0, 10);
+    h += '<div class="sec-t">' + (es ? 'Las que más fallas' : 'Les que falles més') + '</div>';
+    if (!worst.length) h += '<p class="muted">' + (es ? 'Ninguna pregunta fallada más de una vez. Bien.' : 'Cap pregunta fallada més d’una vegada. Bé.') + '</p>';
+    else h += '<table class="tbl">' + worst.map(function (k) {
+      var c = ST.cards[k], lid = qLesson(k), t = qKind(k) === 'g' ? qTitle(k) : L(qGet(k)).q;
+      return '<tr><td>' + esc(t) + (lid ? '<div><a href="#l/' + lid + '" style="font-size:13px">' + esc(L(D.lessons[lid]).t) + '</a></div>' : '') + '</td><td class="num">' + c.ok + '/' + c.n + '</td></tr>';
+    }).join('') + '</table>';
+    h += '<div class="row" style="margin-top:12px"><a class="btn" href="#general">' + (es ? 'Repaso general (20 preguntas)' : 'Repàs general (20 preguntes)') + '</a></div>';
+    v.innerHTML = h;
+  }
+
+  // ---------- FITXA DE CAMP ----------
+  function vFitxa(v) {
+    var es = ST.lang === 'es';
+    function nf(x, d) { return new Intl.NumberFormat(es ? 'es-ES' : 'ca-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: true }).format(x); }
+    function T(ca, s) { return es ? s : ca; }
+    function tbl(head, rows) { return '<table class="ft"><tr>' + head.map(function (x, i) { return '<th' + (i && head.length > 2 ? ' class="num"' : '') + '>' + x + '</th>'; }).join('') + '</tr>' + rows.map(function (r) { return '<tr>' + r.map(function (x, i) { return '<td' + (i && head.length > 2 ? ' class="num"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; }
+    var h = glossTabs('x') + '<h1>' + T('Fitxa de camp', 'Ficha de campo') + '</h1><p class="lead">' + T('Taules de consulta ràpida per a obra. Funciona sense connexió i es pot imprimir. Valors orientatius: comprova sempre el catàleg del fabricant.', 'Tablas de consulta rápida para obra. Funciona sin conexión y se puede imprimir. Valores orientativos: comprueba siempre el catálogo del fabricante.') + '</p><div class="row noprint" style="margin-bottom:8px"><button class="btn sec sm" id="fprint">' + T('Imprimeix', 'Imprime') + '</button></div>';
+    h += '<div class="sec-t">' + T('Equivalències', 'Equivalencias') + '</div>' + tbl([T('Magnitud', 'Magnitud'), T('Equivalència', 'Equivalencia')], [
+      [T('Pressió', 'Presión'), '1 bar = 100 kPa ≈ 10,2 mca ≈ 14,5 psi'], [T('Potència', 'Potencia'), '1 kW ≈ 860 kcal/h ≈ 3.412 BTU/h; 1 TR ≈ 3,517 kW'],
+      [T('Cabal', 'Caudal'), '1 m³/h = 1.000 l/h = 16,67 l/min = 0,278 l/s'], [T('Energia', 'Energía'), '1 kWh = 3,6 MJ ≈ 860 kcal'],
+      [T('Aigua', 'Agua'), 'P (kW) = 1,163 · Q (m³/h) · ΔT (K)'], [T('Aire', 'Aire'), 'P (W) ≈ 0,34 · V (m³/h) · ΔT (K)']]);
+    var pipes = [[15, 16.1], [20, 21.7], [25, 27.3], [32, 36.0], [40, 41.9], [50, 53.1], [65, 68.9], [80, 80.9], [100, 105.3]];
+    h += '<div class="sec-t">' + T('Tub d’acer (EN 10255 sèrie mitjana): cabal i potència', 'Tubo de acero (EN 10255 serie media): caudal y potencia') + '</div>' + tbl(['DN', T('Ø int. (mm)', 'Ø int. (mm)'), 'm³/h<br>0,5 m/s', 'm³/h<br>1 m/s', 'm³/h<br>1,5 m/s', 'kW<br>ΔT 10', 'kW<br>ΔT 20'],
+      pipes.map(function (p) { var A = Math.PI * Math.pow(p[1] / 1000, 2) / 4 * 3600; return ['DN' + p[0], nf(p[1], 1), nf(A * 0.5, 2), nf(A, 2), nf(A * 1.5, 2), nf(A * 1.163 * 10, 0), nf(A * 1.163 * 20, 0)]; })) +
+      '<p class="muted ftn">' + T('Les columnes de kW són a 1 m/s. El multicapa i el coure tenen diàmetres interiors diferents: mira la taula del fabricant. Velocitats habituals: 0,5–1,5 m/s.', 'Las columnas de kW son a 1 m/s. El multicapa y el cobre tienen diámetros interiores distintos: mira la tabla del fabricante. Velocidades habituales: 0,5–1,5 m/s.') + '</p>';
+    var kvs = [0.63, 1, 1.6, 2.5, 4, 6.3, 10, 16, 25];
+    h += '<div class="sec-t">' + T('Kv: cabal segons la pèrdua de pressió', 'Kv: caudal según la pérdida de presión') + '</div>' + tbl(['Kv', 'Δp 5 kPa', 'Δp 10 kPa', 'Δp 20 kPa', 'Δp 30 kPa'],
+      kvs.map(function (k) { return [nf(k, 2)].concat([5, 10, 20, 30].map(function (d) { return nf(k * Math.sqrt(d / 100), 2) + ' m³/h'; })); })) + '<p class="muted ftn">Q = Kv · √Δp (Δp en bar)</p>';
+    h += '<div class="sec-t">' + T('Sondes de temperatura', 'Sondas de temperatura') + '</div>' + tbl([T('Sonda', 'Sonda'), '0 °C', '25 °C', '100 °C'], [
+      ['Pt100', '100 Ω', '109,7 Ω', '138,5 Ω'], ['Pt1000', '1.000 Ω', '1.097 Ω', '1.385 Ω'], ['NTC 10 kΩ', T('segons corba', 'según curva'), '10 kΩ', T('segons corba', 'según curva')]]) +
+      '<p class="muted ftn">' + T('Les NTC canvien de corba segons el fabricant (valor B): no barregis sondes i controladors de marques diferents sense comprovar-ho.', 'Las NTC cambian de curva según el fabricante (valor B): no mezcles sondas y controladores de marcas distintas sin comprobarlo.') + '</p>';
+    h += '<div class="sec-t">' + T('Comunicacions', 'Comunicaciones') + '</div>' + tbl([T('Tema', 'Tema'), T('Referència', 'Referencia')], [
+      ['RS-485', T('Bus en cadena, sense estrelles. Terminació de 120 Ω només als dos extrems. Fins a 32 càrregues unitàries per segment. A/B o D−/D+: alguns fabricants ho inverteixen; si no comunica, prova de creuar-los.', 'Bus en cadena, sin estrellas. Terminación de 120 Ω solo en los dos extremos. Hasta 32 cargas unitarias por segmento. A/B o D−/D+: algunos fabricantes lo invierten; si no comunica, prueba a cruzarlos.')],
+      ['Modbus RTU', T('Velocitat, paritat i bits d’stop iguals a tot el bus (habitual 9.600 o 19.200 bit/s). Adreces 1–247.', 'Velocidad, paridad y bits de stop iguales en todo el bus (habitual 9.600 o 19.200 bit/s). Direcciones 1–247.')],
+      [T('Funcions Modbus', 'Funciones Modbus'), T('01 bobines · 02 entrades discretes · 03 holding · 04 input · 05/06 escriure un · 15/16 escriure diversos', '01 bobinas · 02 entradas discretas · 03 holding · 04 input · 05/06 escribir uno · 15/16 escribir varios').replace(/ · /g, '; ')],
+      ['Modbus TCP', T('Port 502', 'Puerto 502')], ['BACnet/IP', T('UDP, port 47808', 'UDP, puerto 47808')], ['BACnet MS/TP', T('RS-485; adreces de mestre 0–127', 'RS-485; direcciones de maestro 0–127')],
+      ['M-Bus', T('Dos fils sense polaritat, alimentat pel mestre. Adreça primària 1–250.', 'Dos hilos sin polaridad, alimentado por el maestro. Dirección primaria 1–250.')]]);
+    h += '<div class="sec-t">' + T('Colors dels esquemes', 'Colores de los esquemas') + '</div>' + tbl([T('Color', 'Color'), T('Significat', 'Significado')], [
+      ['<span class="sw" style="background:#e0473f"></span>' + T('Vermell', 'Rojo'), T('Impulsió', 'Impulsión')], ['<span class="sw" style="background:#3a7fd0"></span>' + T('Blau', 'Azul'), T('Retorn', 'Retorno')],
+      ['<span class="sw" style="background:#1d9e75"></span>' + T('Verd', 'Verde'), T('Aigua freda sanitària (AFS)', 'Agua fría sanitaria (AFS)')], ['<span class="sw" style="background:#d98b1a"></span>' + T('Taronja', 'Naranja'), T('Aigua calenta sanitària (ACS)', 'Agua caliente sanitaria (ACS)')],
+      [T('Discontinu', 'Discontinuo'), T('Senyal de control', 'Señal de control')]]);
+    h += '<div class="sec-t">' + T('Regles ràpides (orientatives)', 'Reglas rápidas (orientativas)') + '</div>' + tbl([T('Què', 'Qué'), T('Regla', 'Regla')], [
+      [T('Pre-càrrega del vas', 'Precarga del vaso'), 'h / 10 + 0,3 bar'], [T('Pressió de columna', 'Presión de columna'), T('10 m d’aigua ≈ 1 bar', '10 m de agua ≈ 1 bar')],
+      [T('Pèrdua lineal de disseny', 'Pérdida lineal de diseño'), T('al voltant de 100–300 Pa/m', 'alrededor de 100–300 Pa/m')], [T('Condensació (gas natural)', 'Condensación (gas natural)'), T('retorn per sota d’uns 55 °C', 'retorno por debajo de unos 55 °C')],
+      [T('ACS instantània', 'ACS instantánea'), 'P (kW) ≈ l/min · ΔT · 0,07'], [T('Radiador fora de ΔT 50', 'Radiador fuera de ΔT 50'), 'P = P₅₀ · (ΔT / 50)<sup>1,3</sup>']]);
+    v.innerHTML = h;
+    $('#fprint').onclick = function () { window.print(); };
   }
 
   // ---------- EXAMEN ----------
@@ -458,7 +567,7 @@
     if (words.length) {
       D.order.forEach(function (id) {
         if (!visible(id)) return;
-        var l = D.lessons[id], T = L(l), title = norm(T.t), body = norm([T.s, T.idea, (T.c || []).join(' '), T.ex, (T.err || []).join(' '), (T.rec || []).join(' '), l.fx].join(' ')), sc = 0;
+        var l = D.lessons[id], T = L(l), title = norm(T.t), nn = (ST.notes || {})[id], body = norm([T.s, T.idea, (T.c || []).join(' '), T.ex, (T.err || []).join(' '), (T.rec || []).join(' '), l.fx, nn && !nn.del ? nn.t : ''].join(' ')), sc = 0;
         words.forEach(function (w) { if (title.indexOf(w) >= 0) sc += 10; var m = body.split(w).length - 1; sc += Math.min(m, 6); });
         if (title.indexOf(nq) >= 0) sc += 15;
         if (words.every(function (w) { return title.indexOf(w) >= 0 || body.indexOf(w) >= 0; })) sc += 5; else sc = 0;
@@ -611,7 +720,7 @@
   // ---------- FÓRMULES ----------
   var fCat = '';
   function glossTabs(cur) {
-    return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a></div>';
+    return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a><a href="#fitxa" class="' + (cur === 'x' ? 'on' : '') + '">' + (ST.lang === 'es' ? 'Ficha de campo' : 'Fitxa de camp') + '</a></div>';
   }
   function vFormules(v) {
     var F = window.FORMULES, es = ST.lang === 'es', li = es ? 1 : 0;
@@ -726,7 +835,28 @@
       '<div class="field"><textarea id="rbody" rows="14">' + esc(rs.cos || '') + '</textarea><small>' + esc(tx('anEdit')) + '</small></div>' +
       '<div class="row"><button class="btn sm" id="rcopy">' + tx('anCopy') + '</button><a class="btn sec sm" id="rmail" href="#">' + tx('anMailto') + '</a></div>' +
       '<div class="row" style="margin-top:10px"><input id="rref" class="inp" style="flex:1;min-width:180px" placeholder="' + esc(tx('anRefPh')) + '"><button class="btn sec sm" id="rgo">' + tx('anRef') + '</button></div></div>';
+    h += '<div class="box" style="border-left-color:var(--lkn-teal)"><h3>' + (es ? 'Para el repaso' : 'Per al repàs') + '</h3><p style="margin:0 0 8px">' + (es ? 'Convierte este caso en 2 o 3 preguntas para no olvidarlo. Las revisas antes de guardarlas.' : 'Converteix aquest cas en 2 o 3 preguntes per no oblidar-lo. Les revises abans de desar-les.') + '</p><button class="btn sec sm" id="cq">' + (es ? 'Crea preguntas del caso' : 'Crea preguntes del cas') + '</button><div id="cqr"></div></div>';
     host.innerHTML = h;
+    $('#cq').onclick = function () {
+      var b = this, out = $('#cqr'); b.disabled = true; out.innerHTML = '<p class="muted">' + (es ? 'Preparando preguntas…' : 'Preparant preguntes…') + '</p>';
+      var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');
+      var sys = [{ type: 'text', cache_control: { type: 'ephemeral' }, text: 'You write review questions for a technical manager at an HVAC distributor who is learning the trade. From the analysis of a real customer enquiry, write 2 or 3 multiple-choice questions that help remember the key technical points of this case (concepts, calculations, checks, missing data), so the same situation is recognised next time. Rules: write in ' + (es ? 'Spanish' : 'Catalan') + ', plain language; exactly 4 options of similar length, only one correct, wrong options plausible; "e" explains in 1-2 sentences why the answer is right; never ask about prices, product codes, stock or delivery dates and never invent them; "llico" is the most relevant lesson id from the INDEX or "". Return ONLY JSON, no fences: {"preguntes":[{"q":"","o":["","","",""],"a":0,"e":"","llico":""}]}\n\nINDEX OF LESSONS:\n' + idx }];
+      var data = { assumpte: r.assumpte, resum: r.resum, preguntes: r.preguntes, conceptes: r.conceptes, calculs: r.calculs, falta: r.falta, alertes: r.alertes };
+      callAPI(sys, [{ role: 'user', content: JSON.stringify(data) }], 3000).then(function (t) {
+        var qs = (parseJSON(t).preguntes || []).filter(function (q) { return q && typeof q.q === 'string' && Array.isArray(q.o) && q.o.length === 4 && q.a >= 0 && q.a < 4 && (q.a | 0) === q.a; });
+        if (!qs.length) throw new Error(es ? 'sin preguntas válidas' : 'cap pregunta vàlida');
+        out.innerHTML = qs.map(function (q, i) { return '<label class="cqi"><input type="checkbox" checked data-i="' + i + '"><span><b>' + esc(q.q) + '</b><ol type="A">' + q.o.map(function (o, j) { return '<li' + (j === q.a ? ' class="ok"' : '') + '>' + esc(o) + (j === q.a ? ' ✓' : '') + '</li>'; }).join('') + '</ol><span class="muted">' + esc(q.e || '') + '</span></span></label>'; }).join('') + '<button class="btn sm" id="cqs">' + (es ? 'Guarda las marcadas' : 'Desa les marcades') + '</button>';
+        $('#cqs').onclick = function () {
+          var n = 0; ST.custom = ST.custom || {};
+          $$('#cqr input[type=checkbox]').forEach(function (x) {
+            if (!x.checked) return; var q = qs[+x.dataset.i], id = Date.now().toString(36) + x.dataset.i;
+            ST.custom[id] = { ts: Date.now(), lid: D.lessons[q.llico] ? q.llico : '', q: q.q, o: q.o.map(String), a: q.a, e: q.e || '', src: r.assumpte || '' };
+            ST.cards['u.' + id] = newCard(); n++;
+          });
+          save(); out.innerHTML = '<p>' + n + ' ' + (es ? 'preguntas añadidas al repaso (desde mañana).' : 'preguntes afegides al repàs (a partir de demà).') + '</p>';
+        };
+      }).catch(function (e) { out.innerHTML = '<p class="muted">' + esc(tx('chatErr')) + ' <small>' + esc(e.message) + '</small></p>'; }).then(function () { b.disabled = false; });
+    };
     var fb = $('#cfocus'); if (fb) fb.onclick = function () { ST.focus = { ids: lids, t: r.assumpte || '', ts: Date.now() }; save(); toast(tx('anFocused')); };
     function persist() { rs.assumpte = $('#rsub').value; rs.cos = $('#rbody').value; r.resposta = rs; var a = loadCases(); var i = a.findIndex(function (x) { return x.ts === c.ts; }); if (i >= 0) { a[i] = c; saveCases(a); } }
     $('#rsub').onchange = persist; $('#rbody').onchange = persist;
@@ -749,9 +879,12 @@
     Object.keys(b.exams || {}).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
     Object.keys(b.days || {}).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
     if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
+    ['custom', 'notes'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
+    if (b.weekly && (!r.weekly || (b.weekly.ts || 0) > (r.weekly.ts || 0))) r.weekly = b.weekly;
     return r;
   }
-  function payload() { return { v: 1, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, ts: Date.now() }; }
+  function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.weekly = m.weekly || null; ensureGen(); }
+  function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, weekly: ST.weekly || null, ts: Date.now() }; }
   function sync(verbose) {
     var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
     var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };
@@ -759,7 +892,7 @@
       if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.text();
     }).then(function (t) {
       var remote = null; try { remote = t ? JSON.parse(t) : null; if (remote && typeof remote.value === 'string') remote = JSON.parse(remote.value); } catch (e) { remote = null; }
-      if (remote && remote.les) { var m = merge(ST, remote); ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; }
+      if (remote && remote.les) applyMerge(merge(ST, remote));
       return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify(payload()) });
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -774,6 +907,7 @@
       '<div class="sec-t">' + tx('sync') + '</div><div class="card"><div class="field">' + tx('syncCode') + '<input id="s-code" autocomplete="off" autocapitalize="none" value="' + esc(s.code) + '"><small>' + tx('syncCodeH') + '</small></div>' +
       '<div class="field">' + tx('syncTok') + '<input id="s-tok" type="password" autocomplete="off" value="' + esc(s.token) + '"><small>' + tx('syncTokH') + '</small></div>' +
       '<div class="row"><button class="btn" id="s-sync">' + tx('syncNow') + '</button><span class="muted" style="font-size:13px">' + (s.last ? tx('lastSync') + ': ' + new Date(s.last).toLocaleString(ST.lang === 'es' ? 'es-ES' : 'ca-ES') : tx('syncOff')) + (s.err ? ' · <span style="color:var(--imp)">' + esc(s.err) + '</span>' : '') + '</span></div></div>' +
+      customList() +
       '<div class="sec-t">' + tx('reminder') + '</div><div class="card" style="border-left-color:var(--warn)">' + esc(tx('reminderH')) + '</div>' +
       '<div class="sec-t">' + tx('install') + '</div><div class="card">' + esc(tx('installH')) + '<div id="inst" style="margin-top:8px"></div></div>' +
       '<div class="sec-t">' + tx('backup') + '</div><div class="card"><div class="row"><button class="btn sec sm" id="s-exp">' + tx('exp') + '</button><label class="btn sec sm">' + tx('imp') + '<input type="file" id="s-imp" accept=".json,application/json" hidden></label><span class="sp"></span><button class="btn sec sm" id="s-reset" style="color:var(--imp)">' + tx('reset') + '</button></div></div>' +
@@ -786,9 +920,16 @@
     $('#s-code').onchange = keep; $('#s-tok').onchange = keep;
     $('#s-sync').onclick = function () { keep(); this.disabled = true; var b = this; sync(true).then(function () { b.disabled = false; vSettings(v); chrome('ajustos'); }); };
     $('#s-exp').onclick = function () { var b = new Blob([JSON.stringify(payload(), null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'compendi-progres-' + dayKey() + '.json'; a.click(); };
-    $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); var m = merge(ST, j); ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
+    $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); applyMerge(merge(ST, j)); save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
+    $$('[data-delq]', v).forEach(function (b) { b.onclick = function () { var id = b.dataset.delq; ST.custom[id] = { del: 1, ts: Date.now() }; delete ST.cards['u.' + id]; save(); vSettings(v); }; });
     $('#s-reset').onclick = function () { if (confirm(tx('resetQ'))) { var keepS = ST.sync, lg = ST.lang; ST = blank(); ST.sync = keepS; ST.lang = lg; save(true); route(); } };
     if (DEFER) { $('#inst').innerHTML = '<button class="btn sm" id="s-inst">' + tx('install') + '</button>'; $('#s-inst').onclick = function () { DEFER.prompt(); DEFER = null; }; }
+  }
+  function customList() {
+    var es = ST.lang === 'es', ids = Object.keys(ST.custom || {}).filter(function (id) { return !ST.custom[id].del; });
+    var h = '<div class="sec-t">' + (es ? 'Mis preguntas de casos reales' : 'Les meves preguntes de casos reals') + '</div><div class="card">';
+    if (!ids.length) return h + '<p class="muted" style="margin:0">' + (es ? 'Todavía no hay ninguna. Créalas desde Consulta, después de analizar un correo.' : 'Encara no n’hi ha cap. Crea-les des de Consulta, després d’analitzar un correu.') + '</p></div>';
+    return h + '<table class="tbl">' + ids.map(function (id) { var c = ST.custom[id]; return '<tr><td>' + esc(c.q) + (c.src ? '<div class="muted" style="font-size:12.5px">' + esc(c.src) + '</div>' : '') + '</td><td class="num keep"><button class="btn sec sm" data-delq="' + esc(id) + '">' + (es ? 'Quita' : 'Treu') + '</button></td></tr>'; }).join('') + '</table></div>';
   }
   var DEFER = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DEFER = e; });
@@ -799,7 +940,7 @@
     $('#v').innerHTML = '<div class="card">…</div>';
     var p = window.MANUAL_DATA ? Promise.resolve(window.MANUAL_DATA) : fetch('data/manual.json').then(function (r) { return r.json(); });
     p.then(function (d) {
-      D = d; buildTerms();
+      D = d; buildTerms(); if (ensureGen()) save();
       window.addEventListener('hashchange', route); route();
       if (ST.sync.code && ST.sync.token) sync(false).then(function (ok) { if (ok) { var h = location.hash; if (/^#(avui)?$/.test(h) || h === '') route(); } });
     }).catch(function (e) { $('#v').innerHTML = '<div class="card">Error carregant el contingut: ' + esc(e.message) + '</div>'; });

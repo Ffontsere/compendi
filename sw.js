@@ -1,6 +1,6 @@
 /* Compendi d'Enginyeria Tèrmica · service worker */
-var V = 'compendi-v8';
-var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/formules.js', 'js/app.js', 'data/manual.json', 'manifest.json',
+var V = 'compendi-v9';
+var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/formules.js', 'js/gen.js', 'js/app.js', 'data/manual.json', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', function (e) {
   // cache: 'reload' perquè la versió nova no surti de la memòria HTTP del navegador
