@@ -257,6 +257,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   // ---------- encaminador ----------
   function route() {
     closePop();
+    if (window.VEU) VEU.stop();
     // en canviar de pantalla, es tanca qualsevol finestra oberta (xat)
     $$('.ov').forEach(function (o) { o.remove(); }); document.body.style.overflow = '';
     var h = decodeURIComponent(location.hash.slice(1) || 'avui'), p = h.split('/'), v = $('#v'), cur = p[0];
@@ -268,6 +269,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       else if (p[0] === 'l') { vLesson(v, p[1]); cur = 'carrera'; if (p[2] === 'sim') { chrome(cur); setTimeout(function () { var e = $('#sim'); if (e) e.scrollIntoView(); }, 60); return; } }
       else if (p[0] === 'ex') { vExam(v, p[1]); cur = 'carrera'; }
       else if (p[0] === 'repas' || p[0] === 'lliure' || p[0] === 'general') { vSession(v, p[0] === 'repas' ? '' : p[0]); cur = 'avui'; }
+      else if (p[0] === 'escolta') { vListen(v); cur = 'avui'; }
       else if (p[0] === 'progres') { vProgress(v); cur = 'avui'; }
       else if (p[0] === 'fitxa') { vFitxa(v); cur = 'glossari'; }
       else if (p[0] === 'diag') { vDiag(v, p[1]); cur = 'consulta'; }
@@ -338,7 +340,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var nAll = Object.keys(ST.cards).filter(qValid).length, wk = ST.weekly && ST.weekly.ts ? Math.floor((Date.now() - ST.weekly.ts) / 864e5) : null;
     if (nAll >= 20 && (wk == null || wk >= 7)) h += '<li><span class="n">20</span><span><a href="#general">' + (es ? 'Repaso general de la semana' : 'Repàs general de la setmana') + '</a> <span class="muted">' + (wk == null ? (es ? '(todavía no lo has hecho)' : '(encara no l’has fet)') : (es ? '(último: hace ' + wk + ' días)' : '(l’últim: fa ' + wk + ' dies)')) + '</span></span></li>';
     if (wk == null || wk >= 7) h += vSuggestLi();
-    h += '</ul><div class="row"><a class="btn" href="' + (td ? '#lliure' : due || !nx ? '#repas' : '#l/' + nx) + '">' + esc(td ? tx('reviewAll') : (due ? tx('start') : tx('goLesson'))) + '</a>' + (last ? '<a class="btn sec" href="#l/' + last + '">' + tx('cont') + ': ' + esc(L(D.lessons[last]).t) + '</a>' : '') + '</div></section>';
+    h += '</ul><div class="row"><a class="btn" href="' + (td ? '#lliure' : due || !nx ? '#repas' : '#l/' + nx) + '">' + esc(td ? tx('reviewAll') : (due ? tx('start') : tx('goLesson'))) + '</a>' + (last ? '<a class="btn sec" href="#l/' + last + '">' + tx('cont') + ': ' + esc(L(D.lessons[last]).t) + '</a>' : '') + (window.VEU && VEU.ok ? '<a class="btn sec" href="#escolta">' + VEU.ICON + (es ? 'Repaso en voz alta' : 'Repàs en veu alta') + '</a>' : '') + '</div></section>';
     if (ST.focus && ST.focus.ids && ST.focus.ids.length) {
       h += '<div class="sec-t">' + tx('focusT') + ': ' + esc(ST.focus.t) + ' <a href="#" id="rmf" style="text-transform:none;letter-spacing:0">' + tx('remFocus') + '</a></div><table class="tbl" style="margin-bottom:12px">' + ST.focus.ids.filter(function (id) { return D.lessons[id]; }).map(function (id) { return '<tr><td><a href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a></td><td class="num">' + (isDone(id) ? '✓' : '') + '</td></tr>'; }).join('') + '</table>';
     }
@@ -395,7 +397,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     CUR = id; ST.last = id; save(true);
     var a = assigOf(id), c = courseOf(a.id), T = L(l), used = {}, ord = D.order.filter(visible), ix = ord.indexOf(id);
     var h = '<article class="lesson"><div class="crumbs"><a href="#carrera">' + tx('course') + ' ' + c.n + '</a> › <a href="#a/' + a.id + '">' + esc(L(a).t) + '</a></div>' +
-      '<div class="row"><span class="tag ' + l.lvl + '">' + tx(l.lvl === 'b' ? 'basic' : 'tech') + '</span>' + (isDone(id) ? '<span class="tag ok">✓ ' + tx('isDone') + '</span>' : '') + '</div>' +
+      '<div class="row"><span class="tag ' + l.lvl + '">' + tx(l.lvl === 'b' ? 'basic' : 'tech') + '</span>' + (isDone(id) ? '<span class="tag ok">✓ ' + tx('isDone') + '</span>' : '') + (window.VEU && VEU.ok ? '<span class="sp"></span><button class="btn sec sm" id="listen">' + VEU.ICON + (ST.lang === 'es' ? 'Escucha' : 'Escolta') + '</button>' : '') + '</div>' +
       '<h1>' + esc(T.t) + '</h1><p class="lead">' + esc(T.s) + '</p>';
     if (l.pre && l.pre.length) h += '<div class="pre"><span class="muted">' + tx('needs') + '</span>' + l.pre.filter(function (p) { return D.lessons[p]; }).map(function (p) { return '<a href="#l/' + p + '" class="' + (isDone(p) ? 'ok' : '') + '">' + (isDone(p) ? '✓ ' : '') + esc(L(D.lessons[p]).t) + '</a>'; }).join('') + '</div>';
     if (T.idea) h += '<div class="idea"><b class="lab">' + tx('idea') + '</b>' + inline(T.idea) + '</div>';
@@ -408,11 +410,11 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if (l.fig && figAt >= paras.length) h += figHtml(l.fig);
     h += '</div>';
     if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + legHtml(l.fxv) + '</div>';
-    if (T.ex) h += '<div class="box"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
+    if (T.ex) h += '<div class="box" data-sp="ex"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
     if (l.sim) h += '<div id="sim"></div>';
     if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + vMeta(l.vid) + tx('vnote') + ' ' + vSeenBox(l.vid) + ' <a href="#videos">' + tx('vlib') + '</a></div>';
-    if (T.err && T.err.length) h += '<div class="box err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
-    if (T.rec && T.rec.length) h += '<div class="box rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
+    if (T.err && T.err.length) h += '<div class="box err" data-sp="err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
+    if (T.rec && T.rec.length) h += '<div class="box rec" data-sp="rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     // preguntes de comprovació
     if (l.q.length) { h += '<h2>' + tx('check') + '</h2>'; l.q.forEach(function (q, i) { h += quizHtml(id, i, l.q.length); }); }
     var gens = window.GEN ? Object.keys(GEN.list).filter(function (g) { return GEN.list[g].l === id; }) : [];
@@ -436,6 +438,93 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       gnext(); $('#gnew').onclick = gnext;
     }
     $('#nt').onchange = function () { ST.notes = ST.notes || {}; ST.notes[id] = { t: this.value.trim(), ts: Date.now() }; save(); toast(tx('saved')); };
+    var ls = $('#listen'); if (ls) ls.onclick = function () { listenLesson(id, v); };
+  }
+  // ---------- MODE VEU ----------
+  function sent(s) { s = String(s || '').trim(); return s && !/[.!?:;…]$/.test(s) ? s + '.' : s; }
+  // fórmula clau: es llegeix en paraules i, si el formulari en té les variables, diu què és cadascuna
+  function fxSpeech(id, fx) {
+    var es = ST.lang === 'es', li = es ? 2 : 1, seen = {}, vars = [];
+    // primer la llegenda de la lliçó (src/llegendes.json); si no n'hi ha, les variables del formulari
+    var lv = (D.lessons[id] || {}).fxv;
+    if (lv && lv.length) { seen = null; vars = lv.slice(); }
+    if (seen) (window.FORMULES ? FORMULES.list : []).forEach(function (f) {
+      if (f.l !== id) return;
+      (f.v || []).forEach(function (x) { if (!seen[x[0]] && fx.indexOf(x[0]) >= 0) { seen[x[0]] = 1; vars.push(x); } });
+    });
+    var t = sent(fx);
+    if (vars.length) t += ' ' + (es ? 'Donde ' : 'On ') + vars.map(function (x) { return x[0] + (es ? ' es ' : ' és ') + x[li] + (x[3] && x[3] !== '—' && x[3] !== '-' ? ', en ' + x[3] : ''); }).join('; ') + '.';
+    return t;
+  }
+  function listenLesson(id, v) {
+    var l = D.lessons[id], T = L(l), es = ST.lang === 'es', it = [], ps = $$('.body > p', v);
+    it.push({ t: sent(T.t) + ' ' + sent(T.s), lab: es ? 'Título' : 'Títol', el: $('h1', v) });
+    if (T.idea) it.push({ t: sent(tx('idea')) + ' ' + sent(T.idea), lab: tx('idea'), el: $('.idea', v) });
+    (T.c || []).forEach(function (p, i) { it.push({ t: sent(p), lab: (es ? 'Explicación ' : 'Explicació ') + (i + 1) + '/' + T.c.length, el: ps[i] }); });
+    if (l.fx) it.push({ t: sent(tx('formula')) + ' ' + fxSpeech(id, l.fx), lab: tx('formula'), el: $('.fx', v) });
+    if (T.ex) it.push({ t: sent(tx('example')) + ' ' + sent(T.ex), lab: tx('example'), el: $('[data-sp="ex"]', v) });
+    if (T.err && T.err.length) it.push({ t: sent(tx('errors')) + ' ' + T.err.map(sent).join(' '), lab: tx('errors'), el: $('[data-sp="err"]', v) });
+    if (T.rec && T.rec.length) it.push({ t: sent(tx('recap')) + ' ' + T.rec.map(sent).join(' '), lab: tx('recap'), el: $('[data-sp="rec"]', v) });
+    VEU.play(it, ST.lang, { title: T.t, onItem: function (i, x) { if (x.el && x.el.scrollIntoView) x.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+  }
+  function vListen(v) {
+    var es = ST.lang === 'es', c = VEU.cfg(), nm = es ? 'Repaso en voz alta' : 'Repàs en veu alta';
+    var h = '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + nm + '</span></div><h1>' + nm + '</h1>';
+    if (!VEU.ok) { v.innerHTML = h + '<div class="card">' + (es ? 'Este navegador no puede leer en voz alta.' : 'Aquest navegador no pot llegir en veu alta.') + '</div>'; return; }
+    // les preguntes de càlcul amb números variables no s'entenen bé de sentides: queden fora
+    var due = dueCards().filter(function (k) { return qKind(k) !== 'g'; }), all = Object.keys(ST.cards).filter(function (k) { return qValid(k) && qKind(k) !== 'g'; });
+    var subs = D.assig.map(function (a) { var ks = []; a.l.filter(visible).forEach(function (lid) { D.lessons[lid].q.forEach(function (_, i) { ks.push(lid + '.' + i); }); }); return { a: a, k: ks }; }).filter(function (x) { return x.k.length; });
+    h += '<p class="lead">' + (es ? 'Te leo la pregunta y las opciones, te dejo unos segundos para pensar y te digo la respuesta con la explicación. Pensado para el coche o la obra: no hace falta tocar la pantalla. No cambia las cajas del repaso.' : 'Et llegeixo la pregunta i les opcions, et deixo uns segons per pensar i et dic la resposta amb l’explicació. Pensat per al cotxe o l’obra: no cal tocar la pantalla. No canvia les caixes del repàs.') + '</p>';
+    h += '<div class="card"><div class="field">' + (es ? 'Preguntas' : 'Preguntes') + '<select id="lv-src">' +
+      (due.length ? '<option value="due">' + (es ? 'Las pendientes de hoy' : 'Les pendents d’avui') + ' (' + due.length + ')</option>' : '') +
+      (all.length ? '<option value="all">' + (es ? 'Todo lo que has aprendido' : 'Tot el que has après') + ' (' + all.length + ')</option>' : '') +
+      '<optgroup label="' + (es ? 'Una asignatura entera' : 'Una assignatura sencera') + '">' + subs.map(function (x) { return '<option value="a:' + x.a.id + '">' + esc(L(x.a).t) + ' (' + x.k.length + ')</option>'; }).join('') + '</optgroup></select></div>' +
+      '<div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="margin:0">' + (es ? 'Cuántas' : 'Quantes') + '<select id="lv-n"><option>10</option><option>20</option><option>30</option><option value="999">' + (es ? 'Todas' : 'Totes') + '</option></select></div>' +
+      '<div class="field" style="margin:0">' + (es ? 'Tiempo para pensar' : 'Temps per pensar') + '<select id="lv-w">' + [3, 5, 6, 8, 10, 15].map(function (s) { return '<option value="' + s + '"' + (+c.wait === s ? ' selected' : '') + '>' + s + ' s</option>'; }).join('') + '</select></div>' +
+      '<label class="chk"><input type="checkbox" id="lv-o"' + (c.opts !== false ? ' checked' : '') + '> ' + (es ? 'Leer las opciones' : 'Llegeix les opcions') + '</label></div>' +
+      '<div class="row" style="margin-top:12px"><button class="btn" id="lv-go">' + VEU.ICON + (es ? 'Empieza' : 'Comença') + '</button><span class="muted" style="font-size:13px">' + (es ? 'Voz y velocidad: ' : 'Veu i velocitat: ') + '<a href="#ajustos">' + tx('settings') + '</a></span></div></div>' +
+      '<p class="muted" style="font-size:13px">' + (es ? 'Mientras escuchas, la app mantiene la pantalla encendida. Si cambias de aplicación o bloqueas el móvil, el navegador puede parar la voz: vuelve y pulsa Continuar.' : 'Mentre escoltes, l’app manté la pantalla encesa. Si canvies d’aplicació o bloqueges el mòbil, el navegador pot aturar la veu: torna-hi i prem Continua.') + '</p>';
+    v.innerHTML = h;
+    $('#lv-w').onchange = function () { VEU.set('wait', +this.value); };
+    $('#lv-o').onchange = function () { VEU.set('opts', this.checked); };
+    $('#lv-go').onclick = function () {
+      var src = $('#lv-src').value, n = +$('#lv-n').value, keys;
+      if (src === 'due') keys = due.slice(0, n);
+      else if (src === 'all') keys = shuffle(all).slice(0, n);
+      else { var x = subs.find(function (y) { return 'a:' + y.a.id === src; }); keys = x ? x.k.slice(0, n) : []; }
+      if (keys.length) listenRun(v, keys, +$('#lv-w').value, $('#lv-o').checked);
+    };
+  }
+  function listenRun(v, keys, wait, opts) {
+    var es = ST.lang === 'es', n = keys.length, qs = keys.map(function (k) { return qGet(k, true); }), LET = 'ABCDEF', it = [], shown = -1, nm = es ? 'Repaso en voz alta' : 'Repàs en veu alta';
+    keys.forEach(function (k, i) {
+      var q = qs[i], Q = L(q), lab = 'Pregunta ' + (i + 1) + '/' + n;
+      it.push({ q: i, lab: lab, t: 'Pregunta ' + (i + 1) + ' de ' + n + '. ' + sent(Q.q) });
+      if (opts) it.push({ q: i, lab: lab, t: Q.o.map(function (o, j) { return LET[j] + ': ' + sent(o); }).join(' ') });
+      it.push({ q: i, lab: es ? 'Piensa…' : 'Pensa…', wait: wait * 1000, think: 1 });
+      it.push({ q: i, lab: (es ? 'Respuesta ' : 'Resposta ') + (i + 1) + '/' + n, reveal: 1, t: (es ? 'Respuesta: ' : 'Resposta: ') + (opts ? LET[q.a] + ', ' : '') + sent(Q.o[q.a]) + ' ' + sent(Q.e || '') });
+      it.push({ q: i, lab: lab, reveal: 1, wait: 1500 });
+    });
+    it.push({ q: n, lab: es ? 'Fin' : 'Fi', t: es ? 'Fin del repaso.' : 'Fi del repàs.' });
+    function show(i, reveal, think) {
+      if (i >= n) return;
+      var q = qs[i], Q = L(q);
+      if (i !== shown || !$('#lv-fb')) {
+        shown = i;
+        v.innerHTML = '<div class="crumbs"><a href="#escolta">' + nm + '</a> › <span>' + (i + 1) + '/' + n + '</span></div>' +
+          '<div class="sess-top"><b>' + esc(qTitle(keys[i])) + '</b><div class="bar"><i style="width:' + (i / n * 100) + '%"></i></div><span class="muted" style="font-size:12px">' + (i + 1) + '/' + n + '</span></div>' +
+          '<div class="quiz lv"><div class="qq">' + inline(Q.q) + '</div>' + Q.o.map(function (o, j) { return '<div class="opt" data-j="' + j + '"><b>' + LET[j] + '</b> ' + inline(o) + '</div>'; }).join('') + '<div class="fb" id="lv-fb"></div></div>';
+      }
+      $('#lv-fb').innerHTML = reveal ? '<div class="expl"><b>' + (es ? 'Respuesta' : 'Resposta') + ': ' + LET[q.a] + '.</b> ' + inline(Q.e || '') + '</div>' : think ? '<p class="muted">' + (es ? 'Piensa la respuesta…' : 'Pensa la resposta…') + '</p>' : '';
+      $$('.lv .opt', v).forEach(function (o) { o.classList.toggle('ok', !!reveal && +o.dataset.j === q.a); });
+    }
+    function end() {
+      v.innerHTML = '<div class="crumbs"><a href="#escolta">' + nm + '</a> › <span>' + tx('sessEnd') + '</span></div><div class="card done-box"><div class="big">' + n + '</div><p>' + (es ? 'preguntas escuchadas' : 'preguntes escoltades') + '</p></div>' +
+        '<div class="row"><button class="btn" id="lv-again">' + (es ? 'Otra vez' : 'Una altra vegada') + '</button><a class="btn sec" href="#escolta">' + (es ? 'Otras preguntas' : 'Altres preguntes') + '</a><a class="btn sec" href="#avui">' + tx('backHome') + '</a></div>';
+      $('#lv-again').onclick = function () { listenRun(v, keys, wait, opts); };
+    }
+    VEU.play(it, ST.lang, { title: nm, onItem: function (i, x) { show(x.q, x.reveal, x.think); }, onEnd: end, onStop: function () { if (location.hash === '#escolta' && $('#lv-fb')) end(); } });
+    show(0);
   }
   function legHtml(v) {
     // llegenda de la fórmula: símbol, significat i unitat
@@ -1157,6 +1246,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     v.innerHTML = '<h1>' + tx('settings') + '</h1>' +
       '<div class="card"><div class="field">' + tx('setLang') + '<select id="s-lang"><option value="ca">Català</option><option value="es">Castellano</option></select></div>' +
       '<div class="field">' + tx('sig') + '<input id="s-sig" value="' + esc(ST.sig || '') + '" placeholder="' + esc(tx('sigH')) + '"></div>' + '<div class="field" style="margin:0">' + tx('setLevel') + '<select id="s-lvl"><option value="0">' + tx('lvlAll') + '</option><option value="1">' + tx('lvlBasic') + '</option></select></div></div>' +
+      (window.VEU ? '<div class="sec-t">' + (ST.lang === 'es' ? 'Voz' : 'Veu') + '</div><div class="card" id="vcard"></div>' : '') +
       '<div class="sec-t">' + tx('sync') + '</div><div class="card"><div class="field">' + tx('syncCode') + '<input id="s-code" autocomplete="off" autocapitalize="none" value="' + esc(s.code) + '"><small>' + tx('syncCodeH') + '</small></div>' +
       '<div class="field">' + tx('syncTok') + '<input id="s-tok" type="password" autocomplete="off" value="' + esc(s.token) + '"><small>' + tx('syncTokH') + '</small></div>' +
       '<div class="row"><button class="btn" id="s-sync">' + tx('syncNow') + '</button><span class="muted" style="font-size:13px">' + (s.last ? tx('lastSync') + ': ' + new Date(s.last).toLocaleString(ST.lang === 'es' ? 'es-ES' : 'ca-ES') : tx('syncOff')) + (s.err ? ' · <span style="color:var(--imp)">' + esc(s.err) + '</span>' : '') + '</span></div></div>' +
@@ -1176,8 +1266,31 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); applyMerge(merge(ST, j)); save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
     $$('[data-delq]', v).forEach(function (b) { b.onclick = function () { var id = b.dataset.delq; ST.custom[id] = { del: 1, ts: Date.now() }; delete ST.cards['u.' + id]; save(); vSettings(v); }; });
     $('#s-reset').onclick = function () { if (confirm(tx('resetQ'))) { var keepS = ST.sync, lg = ST.lang; ST = blank(); ST.sync = keepS; ST.lang = lg; save(true); route(); } };
+    voiceCard();
     if (DEFER) { $('#inst').innerHTML = '<button class="btn sm" id="s-inst">' + tx('install') + '</button>'; $('#s-inst').onclick = function () { DEFER.prompt(); DEFER = null; }; }
   }
+  // veu: tria per idioma, velocitat i temps per pensar; es guarda només en aquest aparell
+  function voiceCard() {
+    var el = $('#vcard'); if (!el) return;
+    var es = ST.lang === 'es', c = VEU.cfg();
+    if (!VEU.ok) { el.innerHTML = es ? 'Este navegador no puede leer en voz alta.' : 'Aquest navegador no pot llegir en veu alta.'; return; }
+    function sel(lg, lab) {
+      var vs = VEU.voices(lg), auto = VEU.pick(lg);
+      return '<div class="field">' + lab + '<select data-vlg="' + lg + '"><option value="">' + (es ? 'Automática' : 'Automàtica') + (auto && !c[lg] ? ': ' + esc(auto.name) : '') + '</option>' +
+        vs.map(function (x) { return '<option value="' + esc(x.voiceURI) + '"' + (c[lg] === x.voiceURI ? ' selected' : '') + '>' + esc(x.name) + (x.localService ? '' : (es ? ' (en línea)' : ' (en línia)')) + '</option>'; }).join('') + '</select>' +
+        (vs.length ? '' : '<small style="color:var(--imp)">' + (lg === 'ca' ? (es ? 'Este aparato no tiene ninguna voz en catalán: la lectura sonará con acento o no sonará. En Android, instala el catalán en Ajustes > Sistema > Idiomas > Salida de texto a voz (Google). En Windows, el navegador Edge suele tener voces catalanas naturales.' : 'Aquest aparell no té cap veu catalana: la lectura sonarà amb accent o no sonarà. A l’Android, instal·la el català a Configuració > Sistema > Idiomes > Sortida de text a veu (Google). Al Windows, el navegador Edge sol tenir veus catalanes naturals.') : (es ? 'No hay ninguna voz en castellano.' : 'No hi ha cap veu en castellà.')) + '</small>') + '</div>';
+    }
+    el.innerHTML = sel('ca', es ? 'Voz en catalán' : 'Veu en català') + sel('es', es ? 'Voz en castellano' : 'Veu en castellà') +
+      '<div class="row" style="gap:12px;align-items:flex-end"><div class="field" style="margin:0">' + (es ? 'Velocidad' : 'Velocitat') + '<select id="v-rate">' + [0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.5].map(function (r) { return '<option value="' + r + '"' + (+c.rate === r ? ' selected' : '') + '>' + String(r).replace('.', ',') + (r === 1 ? ' (normal)' : '') + '</option>'; }).join('') + '</select></div>' +
+      '<div class="field" style="margin:0">' + (es ? 'Tiempo para pensar' : 'Temps per pensar') + '<select id="v-wait">' + [3, 5, 6, 8, 10, 15].map(function (s) { return '<option value="' + s + '"' + (+c.wait === s ? ' selected' : '') + '>' + s + ' s</option>'; }).join('') + '</select></div>' +
+      '<button class="btn sec sm" id="v-test">' + VEU.ICON + (es ? 'Prueba la voz' : 'Prova la veu') + '</button></div>' +
+      '<small class="muted" style="display:block;margin-top:8px">' + (es ? 'Se guarda solo en este aparato, porque cada uno tiene voces distintas. Las voces «en línea» necesitan conexión. El tiempo para pensar es el del ' : 'Es desa només en aquest aparell, perquè cadascun té veus diferents. Les veus «en línia» necessiten connexió. El temps per pensar és el del ') + '<a href="#escolta">' + (es ? 'repaso en voz alta' : 'repàs en veu alta') + '</a>.</small>';
+    $$('[data-vlg]', el).forEach(function (s) { s.onchange = function () { VEU.set(s.dataset.vlg, s.value); voiceCard(); }; });
+    $('#v-rate', el).onchange = function () { VEU.set('rate', +this.value); };
+    $('#v-wait', el).onchange = function () { VEU.set('wait', +this.value); };
+    $('#v-test', el).onclick = function () { VEU.test(ST.lang, VEU.words(es ? 'La potencia es P = 1,163 · Q · ΔT. Con 0,43 m³/h y un salto de 20 K salen unos 10 kW.' : 'La potència és P = 1,163 · Q · ΔT. Amb 0,43 m³/h i un salt de 20 K surten uns 10 kW.', ST.lang)); };
+  }
+  if (window.VEU) VEU.onVoices(function () { if (location.hash === '#ajustos') voiceCard(); });
   function customList() {
     var es = ST.lang === 'es', ids = Object.keys(ST.custom || {}).filter(function (id) { return !ST.custom[id].del; });
     var h = '<div class="sec-t">' + (es ? 'Mis preguntas de casos reales' : 'Les meves preguntes de casos reals') + '</div><div class="card">';

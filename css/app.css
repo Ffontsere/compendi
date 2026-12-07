@@ -431,3 +431,22 @@ details.tool .tl{margin:4px 13px 10px;font-size:13.5px;color:var(--text2)}
 .fav.on{color:var(--warn);fill:var(--warn)}
 .fav:hover{background:var(--bg-col)}
 .tbl.tools td:last-child{font-size:13.5px}
+
+/* Mode veu */
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--text2);padding-bottom:10px}
+.sp-on{background:#e3f1ec;box-shadow:-6px 0 0 #e3f1ec,6px 0 0 #e3f1ec;border-radius:2px}
+.idea.sp-on,.box.sp-on,.fx.sp-on{box-shadow:none;border-color:var(--lkn-teal)}
+.vbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:6px;padding:8px 12px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--border);max-width:var(--max);margin:0 auto}
+.vbar .vb-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;line-height:1.3}
+.vbar .vb-t b,.vbar .vb-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .vb-t span{color:var(--text3)}
+.vbar button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--border);border-radius:4px;background:#fff;color:var(--text2);cursor:pointer}
+.vbar button.main{background:var(--lkn-teal);border-color:var(--lkn-teal);color:#fff}
+body.has-vbar main{padding-bottom:110px}
+body.has-vbar .askbar{display:none}
+@media (min-width:761px){.vbar{border:1px solid var(--border);border-bottom:0;border-radius:4px 4px 0 0}}
+@media (max-width:760px){.vbar{padding-bottom:8px}body.has-vbar main{padding-bottom:calc(var(--nav) + 90px + env(safe-area-inset-bottom))!important}}
+.lv .opt{cursor:default}
+.lv .opt b{display:inline-block;width:1.4em;color:var(--text3)}
+.lesson .row .btn svg{flex:none}
+@media print{.vbar{display:none!important}}
