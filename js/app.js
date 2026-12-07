@@ -23,7 +23,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       hello: 'Bon dia', heroP: 'Sessió d’uns 15 minuts: repàs de preguntes i una lliçó nova.', start: 'Comença la sessió d’avui', cont: 'Continua',
       doneToday: 'Sessió d’avui feta. Si vols, pots seguir aprenent.', streak: 'dies seguits', lessonsDone: 'lliçons', credits: 'crèdits', due: 'per repassar',
       next: 'Següent lliçó recomanada', yourCourses: 'La teva carrera', subject: 'Assignatura', course: 'Curs', lesson: 'Lliçó', lessons: 'lliçons',
-      exam: 'Examen', examGo: 'Fes l’examen', passed: 'Aprovada', pending: 'Pendent', basic: 'Bàsic', tech: 'Tècnic',
+      exam: 'Examen', examGo: 'Fes l’examen', examPend: 'Examen pendent', passed: 'Aprovada', pending: 'Pendent', basic: 'Bàsic', tech: 'Tècnic',
       idea: 'La idea en una frase', formula: 'Fórmula clau', example: 'Exemple pràctic', errors: 'Errors habituals', recap: 'Per recordar', source: 'Font i valors de referència',
       needs: 'Abans convé saber:', usedIn: 'Ho faràs servir a:', video: 'Mira el vídeo', vnote: 'Vídeo extern de YouTube, en anglès. Es carrega només si el toques.', vlib: 'Videoteca', vseen: 'Vist',
       check: 'Comprova-ho', q: 'Pregunta', of: 'de', correct: 'Correcte', wrong: 'No és correcte', markDone: 'Marca com a apresa', isDone: 'Lliçó apresa',
@@ -59,7 +59,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       hello: 'Buenos días', heroP: 'Sesión de unos 15 minutos: repaso de preguntas y una lección nueva.', start: 'Empieza la sesión de hoy', cont: 'Continúa',
       doneToday: 'Sesión de hoy hecha. Si quieres, puedes seguir aprendiendo.', streak: 'días seguidos', lessonsDone: 'lecciones', credits: 'créditos', due: 'por repasar',
       next: 'Siguiente lección recomendada', yourCourses: 'Tu carrera', subject: 'Asignatura', course: 'Curso', lesson: 'Lección', lessons: 'lecciones',
-      exam: 'Examen', examGo: 'Haz el examen', passed: 'Aprobada', pending: 'Pendiente', basic: 'Básico', tech: 'Técnico',
+      exam: 'Examen', examGo: 'Haz el examen', examPend: 'Examen pendiente', passed: 'Aprobada', pending: 'Pendiente', basic: 'Básico', tech: 'Técnico',
       idea: 'La idea en una frase', formula: 'Fórmula clave', example: 'Ejemplo práctico', errors: 'Errores habituales', recap: 'Para recordar', source: 'Fuente y valores de referencia',
       needs: 'Antes conviene saber:', usedIn: 'Lo usarás en:', video: 'Mira el vídeo', vnote: 'Vídeo externo de YouTube, en inglés. Solo se carga si lo tocas.', vlib: 'Videoteca', vseen: 'Visto',
       check: 'Compruébalo', q: 'Pregunta', of: 'de', correct: 'Correcto', wrong: 'No es correcto', markDone: 'Marcar como aprendida', isDone: 'Lección aprendida',
@@ -114,6 +114,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var ls = a.l.filter(visible), d = ls.filter(isDone).length;
     return { n: ls.length, d: d, pass: !!(ST.exams[a.id] && ST.exams[a.id].best >= PASS), best: ST.exams[a.id] ? ST.exams[a.id].best : null };
   }
+  function examsDue() { return D.assig.filter(function (a) { var s = aStats(a); return s.n && s.d === s.n && !s.pass; }); }
   function credits() { return D.assig.reduce(function (s, a) { return s + (aStats(a).pass ? CREDITS : 0); }, 0); }
   function nextLesson() { var f = ST.focus && ST.focus.ids ? ST.focus.ids.find(function (id) { return D.lessons[id] && !isDone(id); }) : null; return f || D.order.find(function (id) { return visible(id) && !isDone(id); }); }
   // ---------- preguntes: de lliçó (lid.i), de càlcul generat (g.id) o d'un cas real (u.id) ----------
@@ -336,6 +337,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var es = ST.lang === 'es';
     var h = '<section class="today"><h1>' + tx('sessT') + (td ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</h1><ul class="todo">';
     h += '<li><span class="n">' + Math.min(due, SESSION_Q) + '</span><span>' + (es ? 'preguntas de repaso' : 'preguntes de repàs') + (due > SESSION_Q ? ' <span class="muted">(' + due + ' ' + (es ? 'pendientes en total' : 'pendents en total') + ')</span>' : '') + '</span></li>';
+    var exd = examsDue();
+    exd.forEach(function (a) { h += '<li><span class="n">!</span><span>' + tx('examPend') + ': <a href="#ex/' + a.id + '">' + a.id.toUpperCase() + ' ' + esc(L(a).t) + '</a> <span class="muted">(' + (es ? 'ya has hecho todas las lecciones' : 'ja has fet totes les lliçons') + ')</span></span></li>'; });
     if (nx) h += '<li><span class="n">1</span><span>' + (es ? 'lección nueva: ' : 'lliçó nova: ') + '<a href="#l/' + nx + '">' + esc(L(D.lessons[nx]).t) + '</a></span></li>';
     var nAll = Object.keys(ST.cards).filter(qValid).length, wk = ST.weekly && ST.weekly.ts ? Math.floor((Date.now() - ST.weekly.ts) / 864e5) : null;
     if (nAll >= 20 && (wk == null || wk >= 7)) h += '<li><span class="n">20</span><span><a href="#general">' + (es ? 'Repaso general de la semana' : 'Repàs general de la setmana') + '</a> <span class="muted">' + (wk == null ? (es ? '(todavía no lo has hecho)' : '(encara no l’has fet)') : (es ? '(último: hace ' + wk + ' días)' : '(l’últim: fa ' + wk + ' dies)')) + '</span></span></li>';
@@ -367,7 +370,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       D.assig.filter(function (a) { return a.c === c.id; }).forEach(function (a) {
         var s = aStats(a); if (!s.n) return;
         h += '<a class="subj" href="#a/' + a.id + '"><span class="code mono">' + a.id.toUpperCase() + '</span><span class="nm"><b>' + esc(L(a).t) + '</b><small>' + s.n + ' ' + tx('lessons') + (s.best != null ? ', ' + tx('exam').toLowerCase() + ' ' + Math.round(s.best * 100) + ' %' : '') + '</small></span>' +
-          '<span class="st">' + (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : '<span class="tag">' + s.d + '/' + s.n + '</span>') + '<span class="bar"><i style="width:' + (s.d / s.n * 100) + '%;background:' + c.col + '"></i></span></span></a>';
+          '<span class="st">' + (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : s.d === s.n ? '<span class="tag warn">' + tx('examPend') + '</span>' : '<span class="tag">' + s.d + '/' + s.n + '</span>') + '<span class="bar"><i style="width:' + (s.d / s.n * 100) + '%;background:' + c.col + '"></i></span></span></a>';
       });
       h += '</section>';
     });
@@ -426,6 +429,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if (T.font) h += '<div class="box src"><h3>' + tx('source') + '</h3>' + inline(T.font) + '</div>';
     h += '<div class="row" style="margin:14px 0"><button class="btn sec sm" data-ask="simpler">' + tx('simpler') + '</button><button class="btn sec sm" data-ask="example">' + tx('exampleBtn') + '</button>' +
       (isDone(id) ? '' : '<span class="sp"></span><button class="btn sm" id="mk">' + tx('markDone') + '</button>') + '</div>';
+    var al = a.l.filter(visible), sa = aStats(a);
+    if (!sa.pass && al[al.length - 1] === id) h += '<div class="card exnext" style="border-left-color:' + c.col + '"><b>' + (ST.lang === 'es' ? 'Última lección de ' : 'Última lliçó de ') + a.id.toUpperCase() + '.</b> ' + (sa.d === sa.n ? (ST.lang === 'es' ? 'Ya puedes hacer el examen de la asignatura: se aprueba con un 70 % y da 6 créditos.' : 'Ja pots fer l’examen de l’assignatura: s’aprova amb un 70 % i dona 6 crèdits.') : (ST.lang === 'es' ? 'Cuando acabes todas las lecciones, haz el examen de la asignatura: se aprueba con un 70 % y da 6 créditos.' : 'Quan acabis totes les lliçons, fes l’examen de l’assignatura: s’aprova amb un 70 % i dona 6 crèdits.')) + '<div class="row" style="margin-top:8px"><a class="btn sm" href="#ex/' + a.id + '">' + tx('examGo') + '</a></div></div>';
     h += '<div class="lnav">' + (ix > 0 ? '<a class="btn sec" href="#l/' + ord[ix - 1] + '">' + tx('prev') + '</a>' : '<span style="flex:1"></span>') + (ix < ord.length - 1 ? '<a class="btn" href="#l/' + ord[ix + 1] + '">' + tx('nextL') + '</a>' : '') + '</div>';
     h += '<div class="askbar"><button class="btn askbtn" data-ask="open">' + IC.ask.replace('<svg', '<svg width="18" height="18"') + tx('askBtn') + '</button></div></article>';
     v.innerHTML = h;

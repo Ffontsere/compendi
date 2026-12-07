@@ -260,4 +260,187 @@
     b += lead(X(45), y0 - hh * .45, X(52), y0 - hh * .32, '0–10 V', { c: C.teal, w: 700 }) + lead(X(40), y0 - hh * .52, X(20), y0 - hh * .7, '2–10 V · 4–20 mA', { c: C.imp, w: 700, a: 'end' });
     return { svg: svg(460, 230, b), cap: T('Senyals analògics: amb «zero viu» (2 V o 4 mA), un 0 vol dir avaria, no 0 %.', 'Señales analógicas: con «cero vivo» (2 V o 4 mA), un 0 significa avería, no 0 %.') };
   };
+
+  // ---------- principis físics (lliçons q6, q7, q8, f6, f7, tc5, tc6, tc7, el8, el9) ----------
+  F.carnot = function () {
+    var x0 = 50, y0 = 230, w = 370, hh = 190, xa = 30, xb = 60, ym = 14, b = '';
+    function X(v) { return x0 + (v - xa) / (xb - xa) * w; }
+    function Y(v) { return y0 - v / ym * hh; }
+    b += h.axes(x0, y0, w, hh, T('temperatura d’impulsió (°C)', 'temperatura de impulsión (°C)'), T('COP', 'COP'), { n: 7 });
+    [30, 40, 50, 60].forEach(function (v) { b += mono(X(v), y0 + 14, v, { c: C.mut }); });
+    [0, 4, 8, 12].forEach(function (v) { b += mono(x0 - 6, Y(v) + 4, v, { a: 'end', c: C.mut }); });
+    function cop(te) { return function (ti) { return (ti + 273.15) / (ti - te); }; }
+    b += h.plot(cop(7), x0, y0, w, hh, xa, xb, ym, C.imp);
+    b += h.plot(cop(-5), x0, y0, w, hh, xa, xb, ym, C.ret);
+    b += h.plot(function (ti) { return cop(7)(ti) * 0.5; }, x0, y0, w, hh, xa, xb, ym, C.imp, { dash: '5 4', w: 1.6 });
+    [[35, 11.0], [55, 6.8]].forEach(function (p) { b += circ(X(p[0]), Y(p[1]), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(p[0]) + 7, Y(p[1]) - 6, p[1].toFixed(1).replace('.', ','), { a: 'start', w: 700, c: C.imp }); });
+    b += lead(X(44), Y(cop(7)(44)), X(48), Y(11.6), T('màxim, exterior a 7 °C', 'máximo, exterior a 7 °C'), { c: C.imp, s: 10.5 });
+    b += lead(X(50), Y(cop(-5)(50)), X(51), Y(4.7), T('màxim, exterior a −5 °C', 'máximo, exterior a −5 °C'), { c: C.ret, s: 10.5 });
+    b += lead(X(38), Y(cop(7)(38) * 0.5), X(41), Y(2.0), T('màquina real ≈ 50 % del màxim', 'máquina real ≈ 50 % del máximo'), { c: C.mut, s: 10.5 });
+    return { svg: svg(460, 262, b), cap: T('El COP de Carnot baixa quan puja la temperatura d’impulsió o baixa l’exterior: com més salt, menys COP.', 'El COP de Carnot baja cuando sube la temperatura de impulsión o baja la exterior: cuanto más salto, menos COP.') };
+  };
+
+  F.boyle = function () {
+    var b = '';
+    function vas(x, gasH, lab, p, v, wl) {
+      var y = 40, hh = 150, w = 90, s = Hd(x + w / 2, 22, lab);
+      s += R(x, y, w, hh, { r: 4, f: '#fff', w: 1.6 });
+      s += R(x + 1, y + 1, w - 2, gasH, { r: 3, f: C.pale, s: 'none', w: 0 });
+      s += R(x + 1, y + gasH, w - 2, hh - gasH - 1, { r: 0, f: C.cold, s: 'none', w: 0 });
+      s += L(x, y + gasH, x + w, y + gasH, C.ink, 2.2);
+      s += t(x + w / 2, y + gasH / 2 + 4, T('gas', 'gas'), { s: 11, c: C.dk, w: 700 });
+      if (hh - gasH > 22) s += t(x + w / 2, y + gasH + (hh - gasH) / 2 + 4, wl || T('aigua', 'agua'), { s: 11, c: C.ret, w: wl ? 700 : 400 });
+      s += P('M' + (x + w / 2) + ',' + (y + hh + 40) + ' L' + (x + w / 2) + ',' + (y + hh), C.ret, 5, false);
+      s += mono(x + w + 8, y + 14, p, { a: 'start', w: 700 }) + mono(x + w + 8, y + 30, v, { a: 'start', c: C.dk });
+      return s;
+    }
+    b += vas(40, 146, T('Instal·lació freda', 'Instalación fría'), '2,5 bar abs', T('gas: 25 l', 'gas: 25 l'));
+    b += vas(250, 104, T('Instal·lació calenta', 'Instalación caliente'), '3,5 bar abs', T('gas: 17,9 l', 'gas: 17,9 l'), T('+7,1 l d’aigua', '+7,1 l de agua'));
+    b += lead(110, 186, 140, 222, T('membrana', 'membrana'), { c: C.mut, s: 10.5 });
+    b += box(110, 238, 240, 26, '', '', { f: C.pale, s: C.ln }) + mono(230, 256, '2,5 × 25 = 3,5 × 17,9 ≈ 62,5', { w: 700, c: C.dk });
+    return { svg: svg(460, 275, b), cap: T('Vas d’expansió: l’aigua que creix comprimeix el gas. Pressió absoluta per volum es manté (Boyle-Mariotte).', 'Vaso de expansión: el agua que crece comprime el gas. Presión absoluta por volumen se mantiene (Boyle-Mariotte).') };
+  };
+
+  F.dilatacio = function () {
+    var b = Hd(230, 18, T('Tub d’acer de 30 m', 'Tubo de acero de 30 m'));
+    b += R(30, 34, 12, 46, { r: 0, f: C.ink, s: C.ink }) + t(36, 96, T('punt fix', 'punto fijo'), { s: 10.5, c: C.mut });
+    b += P('M42,46 L330,46', C.ret, 7, false) + mono(186, 40, '10 °C', { c: C.ret, w: 700 });
+    b += P('M42,72 L362,72', C.imp, 7, false) + mono(186, 66, '80 °C', { c: C.imp, w: 700 });
+    b += L(330, 52, 330, 86, C.mut, .8, { dash: '3 3' }) + L(362, 78, 362, 86, C.mut, .8, { dash: '3 3' }) + dim(330, 86, 362, 86, '', {}) + mono(346, 102, '≈ 25 mm', { w: 700 });
+    b += '<path d="M382,60 L400,60 L400,120 L430,120 L430,60 L448,60" fill="none" stroke="' + C.imp + '" stroke-width="4.2"/>' + t(415, 138, T('lira', 'lira'), { s: 10.5, c: C.mut });
+    var x0 = 130, y0 = 170, sc = 300 / 320;
+    b += Hd(230, 160 - 2, T('Allargament de 30 m, de 10 a 80 °C', 'Alargamiento de 30 m, de 10 a 80 °C'));
+    [[T('acer', 'acero'), 25, C.dk], [T('coure', 'cobre'), 36, C.acs], [T('multicapa', 'multicapa'), 53, C.teal], [T('PP-R sense reforç', 'PP-R sin refuerzo'), 315, C.imp]].forEach(function (r, i) {
+      var y = y0 + 8 + i * 24;
+      var wb = Math.max(3, r[1] * sc), big = wb > 200;
+      b += t(x0 - 8, y + 12, r[0], { a: 'end', s: 11 }) + R(x0, y, wb, 16, { r: 0, f: r[2], s: r[2] }) + mono(big ? x0 + wb - 6 : x0 + wb + 6, y + 12, r[1] + ' mm', { a: big ? 'end' : 'start', w: 700, c: big ? '#fff' : C.ink });
+    });
+    return { svg: svg(460, 275, b), cap: T('Un tub calent s’allarga; la lira o el dilatador absorbeixen el moviment. El plàstic sense reforç es dilata unes deu vegades més que l’acer.', 'Un tubo caliente se alarga; la lira o el dilatador absorben el movimiento. El plástico sin refuerzo se dilata unas diez veces más que el acero.') };
+  };
+
+  F.tiratge = function () {
+    var b = '';
+    // xemeneia
+    b += R(150, 30, 40, 190, { r: 0, f: C.hot, s: C.ink, w: 1.6 });
+    b += h.boiler(130, 220, 80, 40);
+    [190, 150, 110, 70].forEach(function (y) { b += A(170, y, 170, y - 26, 'imp', 1.6); });
+    b += A(170, 26, 170, 8, 'imp', 1.6);
+    b += lead(190, 120, 222, 120, T('fums a 150 °C', 'humos a 150 °C'), { c: C.imp, s: 11 }) + mono(226, 138, 'ρ₂ ≈ 0,83 kg/m³', { a: 'start', c: C.imp });
+    // aire exterior
+    b += R(30, 30, 60, 230, { r: 0, f: C.cold, s: C.ln, w: 1, dash: '4 3' });
+    b += t(60, 52, T('aire', 'aire'), { s: 11, c: C.ret, w: 700 }) + t(60, 66, '10 °C', { s: 11, c: C.ret }) + mono(60, 84, '1,25', { c: C.ret }) + mono(60, 98, 'kg/m³', { c: C.ret, s: 10 });
+    [130, 170, 210].forEach(function (y) { b += A(60, y - 20, 60, y, 'ret', 1.4); });
+    b += A(96, 240, 126, 240, 'ret', 1.6);
+    b += dim(110, 30, 110, 220, '', {}) + mono(126, 160, 'h = 10 m', { a: 'start', w: 700, rot: -90 });
+    // resultat
+    b += box(232, 190, 222, 50, '', '', { f: C.pale, s: C.ln });
+    b += t(343, 208, T('tiratge', 'tiro'), { s: 11, c: C.mut }) + mono(343, 228, '9,81 × 10 × (1,25 − 0,83) ≈ 40 Pa', { s: 10, w: 700, c: C.dk });
+    b += t(340, 60, T('la columna de fums pesa menys', 'la columna de humos pesa menos'), { s: 10.5, c: C.mut }) + t(340, 75, T('que la d’aire: la diferència', 'que la de aire: la diferencia'), { s: 10.5, c: C.mut }) + t(340, 90, T('l’empeny cap amunt', 'la empuja hacia arriba'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 270, b), cap: T('Tiratge d’una xemeneia: els fums calents, menys densos que l’aire exterior, pugen pel principi d’Arquimedes.', 'Tiro de una chimenea: los humos calientes, menos densos que el aire exterior, suben por el principio de Arquímedes.') };
+  };
+
+  F.darcy = function () {
+    var x0 = 55, y0 = 230, w = 370, hh = 190, vm = 1.6, pm = 800, b = '';
+    function X(v) { return x0 + v / vm * w; }
+    function Y(p) { return y0 - p / pm * hh; }
+    function dp(D) { return function (v) { if (v <= 0.02) return 0; var nu = 0.475e-6, Re = v * D / nu, f = 0.25 / Math.pow(Math.log10(0.045e-3 / (3.7 * D) + 5.74 / Math.pow(Re, 0.9)), 2); return f / D * 983 * v * v / 2; }; }
+    b += '<rect x="' + x0 + '" y="' + Y(300) + '" width="' + w + '" height="' + (Y(100) - Y(300)) + '" fill="' + C.gr + '"/>';
+    b += h.axes(x0, y0, w, hh, T('velocitat (m/s)', 'velocidad (m/s)'), T('pèrdua (Pa/m)', 'pérdida (Pa/m)'), { n: 4 });
+    [0.4, 0.8, 1.2, 1.6].forEach(function (v) { b += mono(X(v), y0 + 14, String(v).replace('.', ','), { c: C.mut }); });
+    [200, 400, 600, 800].forEach(function (p) { b += mono(x0 - 6, Y(p) + 4, p, { a: 'end', c: C.mut }); });
+    b += h.plot(dp(0.0273), x0, y0, w, hh, 0, 1.3, pm, C.imp, { xb: vm });
+    b += h.plot(dp(0.0539), x0, y0, w, hh, 0, vm, pm, C.ret);
+    b += t(x0 + 8, Y(300) + 14, T('zona habitual: 100–300 Pa/m', 'zona habitual: 100–300 Pa/m'), { a: 'start', s: 10.5, c: C.dk });
+    b += lead(X(1.2), Y(dp(0.0273)(1.2)), X(0.75), Y(650), 'DN25 · ' + T('cabal ×2 → pèrdua ≈ ×4', 'caudal ×2 → pérdida ≈ ×4'), { c: C.imp, s: 10.5, a: 'end' });
+    b += lead(X(1.45), Y(dp(0.0539)(1.45)), X(1.3), Y(420), 'DN50', { c: C.ret, s: 10.5, a: 'end' });
+    b += circ(X(1), Y(dp(0.0273)(1)), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(1) + 8, Y(dp(0.0273)(1)) + 4, '460', { a: 'start', w: 700, c: C.imp });
+    return { svg: svg(460, 262, b), cap: T('Pèrdua de càrrega per metre en acer amb aigua a 60 °C: creix amb el quadrat de la velocitat i és molt més gran en tubs estrets.', 'Pérdida de carga por metro en acero con agua a 60 °C: crece con el cuadrado de la velocidad y es mucho mayor en tubos estrechos.') };
+  };
+
+  F.fourier = function () {
+    var b = '', y1 = 40, y2 = 180;
+    b += R(150, y1, 70, y2 - y1, { r: 0, f: '#e9d8cc', s: C.ink, w: 1.2 }) + R(220, y1, 60, y2 - y1, { r: 0, f: '#f3eed2', s: C.ink, w: 1.2 });
+    for (var i = 0; i < 9; i++) b += L(150, y1 + 6 + i * 15, 220, y1 + 14 + i * 15, '#c9b2a2', .7);
+    b += Hd(185, 28, T('maó', 'ladrillo')) + Hd(250, 28, T('aïllant', 'aislante'));
+    // perfil de temperatura: 20 °C dins (esq.), 0 °C fora (dreta)
+    function Ty(v) { return y2 - 10 - v / 20 * (y2 - y1 - 30); }
+    b += L(40, Ty(20), 150, Ty(20), C.imp, 2) + L(150, Ty(19), 220, Ty(16), C.imp, 2) + L(220, Ty(16), 280, Ty(1), C.imp, 2) + L(280, Ty(1), 400, Ty(0), C.ret, 2);
+    b += mono(44, Ty(20) - 6, T('dins 20 °C', 'dentro 20 °C'), { a: 'start', c: C.imp }) + mono(396, Ty(0) - 6, T('fora 0 °C', 'fuera 0 °C'), { a: 'end', c: C.ret });
+    b += lead(250, Ty(8.5), 296, Ty(14), T('aquí cau gairebé tot', 'aquí cae casi todo'), { s: 10.5 });
+    b += A(60, 160, 130, 160, 'imp', 2) + t(95, 175, T('calor', 'calor'), { s: 10.5, c: C.imp });
+    // analogia elèctrica
+    var yy = 222;
+    b += L(60, yy, 140, yy, C.ink, 1.4) + R(140, yy - 8, 50, 16, { f: '#fff', w: 1.4 }) + L(190, yy, 240, yy, C.ink, 1.4) + R(240, yy - 8, 70, 16, { f: '#fff', w: 1.4 }) + L(310, yy, 400, yy, C.ink, 1.4);
+    b += mono(165, yy + 4, 'R₁', { w: 700 }) + mono(275, yy + 4, 'R₂', { w: 700 }) + mono(60, yy - 8, '20 °C', { a: 'start', c: C.imp }) + mono(400, yy - 8, '0 °C', { a: 'end', c: C.ret });
+    b += t(230, yy + 26, T('les resistències de les capes se sumen, com en un circuit en sèrie', 'las resistencias de las capas se suman, como en un circuito en serie'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 262, b), cap: T('Conducció per un mur de dues capes: la temperatura cau sobretot a la capa amb més resistència, l’aïllant.', 'Conducción por un muro de dos capas: la temperatura cae sobre todo en la capa con más resistencia, el aislante.') };
+  };
+
+  F.convnewton = function () {
+    var x0 = 140, w = 290, b = '', lo = 0, hi = 4; // escala logarítmica 1–10.000
+    function X(v) { return x0 + (Math.log10(v) - lo) / (hi - lo) * w; }
+    b += t(230, 18, T('Coeficient de convecció h, en W/m²·K', 'Coeficiente de convección h, en W/m²·K'), { s: 11.5, w: 700, c: C.mut });
+    [1, 10, 100, 1000, 10000].forEach(function (v) { b += L(X(v), 34, X(v), 178, '#e3e8ea', 1) + mono(X(v), 194, v.toLocaleString('de-DE'), { c: C.mut }); });
+    [[T('aire quiet', 'aire quieto'), T('radiador, paret', 'radiador, pared'), 5, 10, C.mut],
+     [T('aire amb ventilador', 'aire con ventilador'), T('fan-coil, bateria', 'fan-coil, batería'), 10, 100, C.teal],
+     [T('aigua circulant', 'agua circulando'), T('dins de tubs i plaques', 'dentro de tubos y placas'), 500, 10000, C.ret]].forEach(function (r, i) {
+      var y = 44 + i * 46;
+      b += t(x0 - 10, y + 10, r[0], { a: 'end', s: 11, w: 700 }) + t(x0 - 10, y + 24, r[1], { a: 'end', s: 10, c: C.mut });
+      b += R(X(r[2]), y, X(r[3]) - X(r[2]), 20, { r: 0, f: r[4], s: r[4] });
+    });
+    b += L(x0, 178, x0 + w, 178, C.ink, 1.2);
+    b += t(230, 222, T('escala logarítmica: cada ratlla és 10 vegades més', 'escala logarítmica: cada raya es 10 veces más'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 235, b), cap: T('Moure el fluid multiplica la h. L’aigua treu calor centenars de vegades millor que l’aire quiet.', 'Mover el fluido multiplica la h. El agua saca calor cientos de veces mejor que el aire quieto.') };
+  };
+
+  F.radiacio = function () {
+    var x0 = 55, y0 = 230, w = 370, hh = 190, xm = 60, pm = 500, b = '', s = 5.67e-8;
+    function X(v) { return x0 + v / xm * w; }
+    function Y(p) { return y0 - p / pm * hh; }
+    var rad = function (dT) { return 0.9 * s * (Math.pow(293.15 + dT, 4) - Math.pow(293.15, 4)); }, conv = function (dT) { return 6 * dT; };
+    b += h.axes(x0, y0, w, hh, T('superfície − ambient (K), amb l’ambient a 20 °C', 'superficie − ambiente (K), con el ambiente a 20 °C'), 'W/m²', { n: 5 });
+    [0, 20, 40, 60].forEach(function (v) { b += mono(X(v), y0 + 14, v, { c: C.mut }); });
+    [100, 200, 300, 400, 500].forEach(function (p) { b += mono(x0 - 6, Y(p) + 4, p, { a: 'end', c: C.mut }); });
+    b += h.plot(rad, x0, y0, w, hh, 0, xm, pm, C.acs) + h.plot(conv, x0, y0, w, hh, 0, xm, pm, C.teal);
+    b += lead(X(56), Y(rad(56)), X(50), Y(150), T('radiació (ε 0,9)', 'radiación (ε 0,9)'), { c: C.acs, s: 10.5 });
+    b += lead(X(30), Y(conv(30)), X(20), Y(260), T('convecció natural (h 6)', 'convección natural (h 6)'), { c: C.teal, s: 10.5, a: 'end' });
+    b += circ(X(7), Y(rad(7)), 3.5, { f: C.acs, s: C.acs, w: 1 }) + lead(X(7), Y(rad(7)), X(30), Y(22), T('terra radiant: 37 W/m²', 'suelo radiante: 37 W/m²'), { c: C.acs, s: 10.5 });
+    return { svg: svg(460, 262, b), cap: T('Calor que cedeix 1 m² de superfície per radiació i per convecció natural: a temperatures de calefacció pesen més o menys igual, però la radiació corba cap amunt (quarta potència).', 'Calor que cede 1 m² de superficie por radiación y por convección natural: a temperaturas de calefacción pesan más o menos igual, pero la radiación se curva hacia arriba (cuarta potencia).') };
+  };
+
+  F.joule = function () {
+    var b = '';
+    b += box(20, 40, 70, 60, T('quadre', 'cuadro'), '230 V');
+    b += L(90, 56, 150, 56, C.imp, 2) + R(150, 48, 160, 16, { f: C.hot, s: C.imp, w: 1.4 }) + L(310, 56, 370, 56, C.imp, 2);
+    b += L(90, 86, 150, 86, C.ret, 2) + R(150, 78, 160, 16, { f: C.cold, s: C.ret, w: 1.4 }) + L(310, 86, 370, 86, C.ret, 2);
+    b += box(370, 40, 70, 60, T('equip', 'equipo'), '≈ 225 V');
+    b += t(230, 38, T('40 m de cable d’1,5 mm²: 0,47 Ω', '40 m de cable de 1,5 mm²: 0,47 Ω'), { s: 11, w: 700 });
+    b += t(230, 116, T('10 A: es perden 47 W en calor i cauen 4,7 V', '10 A: se pierden 47 W en calor y caen 4,7 V'), { s: 11, c: C.imp });
+    var x0 = 70, y0 = 270, w = 330, hh = 110, im = 16, pm = 130;
+    function X(v) { return x0 + v / im * w; }
+    function Y(p) { return y0 - p / pm * hh; }
+    b += h.axes(x0, y0, w, hh, T('corrent (A)', 'corriente (A)'), T('calor al cable (W)', 'calor en el cable (W)'), { n: 4 });
+    [4, 8, 12, 16].forEach(function (v) { b += mono(X(v), y0 + 14, v, { c: C.mut }); });
+    b += h.plot(function (i) { return i * i * 0.467; }, x0, y0, w, hh, 0, im, pm, C.imp);
+    [[5, 11.7], [10, 46.7]].forEach(function (p) { b += circ(X(p[0]), Y(p[1]), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(p[0]) - 8, Y(p[1]) - 6, p[0] + ' A → ' + Math.round(p[1]) + ' W', { a: 'end', w: 700, c: C.imp }); });
+    return { svg: svg(460, 300, b), cap: T('Efecte Joule: la calor al cable va amb el quadrat del corrent. Doble corrent, quatre vegades la calor.', 'Efecto Joule: el calor en el cable va con el cuadrado de la corriente. Doble corriente, cuatro veces el calor.') };
+  };
+
+  F.kirchhoff = function () {
+    var b = Hd(110, 18, T('Sèrie: llaç de 4–20 mA', 'Serie: lazo de 4–20 mA')) + Hd(345, 18, T('Paral·lel: transformador 24 V', 'Paralelo: transformador 24 V'));
+    // sèrie
+    b += '<path d="M40,60 L180,60 L180,190 L40,190 Z" fill="none" stroke="' + C.ink + '" stroke-width="1.6"/>';
+    b += box(20, 95, 40, 60, '24 V', '', { fs: 11 }) + box(150, 70, 60, 34, T('transm.', 'transm.'), '', { fs: 10.5 }) + R(165, 130, 30, 46, { f: '#fff', w: 1.4 }) + mono(160, 158, '250 Ω', { a: 'end' });
+    b += A(90, 60, 120, 60, 'teal', 2) + A(120, 190, 90, 190, 'teal', 2);
+    b += mono(105, 52, '12 mA', { c: C.teal, w: 700 }) + mono(105, 208, '12 mA', { c: C.teal, w: 700 });
+    b += t(110, 232, T('el mateix corrent a tot arreu', 'la misma corriente en todas partes'), { s: 10.5, c: C.mut });
+    // paral·lel
+    b += box(255, 95, 44, 60, '24 V', '', { fs: 11 });
+    b += L(299, 110, 430, 110, C.ink, 1.6) + L(299, 140, 430, 140, C.ink, 1.6);
+    [335, 380, 425].forEach(function (x) { b += L(x, 110, x, 116, C.ink, 1.4) + box(x - 14, 116, 28, 18, '5 VA', '', { fs: 9 }) + L(x, 134, x, 140, C.ink, 1.4); });
+    b += A(300, 100, 325, 100, 'imp', 1.8) + mono(312, 90, '0,63 A', { c: C.imp, w: 700 });
+    [335, 380, 425].forEach(function (x) { b += mono(x, 160, '0,21', { c: C.imp }); });
+    b += t(345, 182, T('tots reben 24 V;', 'todos reciben 24 V;'), { s: 10.5, c: C.mut }) + t(345, 197, T('els corrents se sumen al nus', 'las corrientes se suman en el nudo'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 245, b), cap: T('Lleis de Kirchhoff: en sèrie el corrent és el mateix; en paral·lel la tensió és la mateixa i els corrents se sumen.', 'Leyes de Kirchhoff: en serie la corriente es la misma; en paralelo la tensión es la misma y las corrientes se suman.') };
+  };
 })();

@@ -288,5 +288,69 @@
     "l"
    ]
   ]
+ },
+ "boyle": {
+  "p": [
+   "Pressió absoluta per volum del gas dona el mateix abans i després: si el gas queda més petit, la seva pressió puja en la mateixa proporció.",
+   "Presión absoluta por volumen del gas da lo mismo antes y después: si el gas queda más pequeño, su presión sube en la misma proporción."
+  ],
+  "v": [
+   [
+    "2,5 i 3,5",
+    "pressió absoluta del gas, en fred i en calent",
+    "presión absoluta del gas, en frío y en caliente",
+    "bar abs"
+   ],
+   [
+    "25 i 17,9",
+    "volum del gas, en fred i en calent",
+    "volumen del gas, en frío y en caliente",
+    "l"
+   ],
+   [
+    "62,5",
+    "producte P · V, que es manté",
+    "producto P · V, que se mantiene",
+    "bar·l"
+   ]
+  ]
+ },
+ "tiratge": {
+  "p": [
+   "El tiratge és el pes de 10 metres d’aire fred menys el de 10 metres de fums calents, per cada metre quadrat de xemeneia.",
+   "El tiro es el peso de 10 metros de aire frío menos el de 10 metros de humos calientes, por cada metro cuadrado de chimenea."
+  ],
+  "v": [
+   [
+    "9,81",
+    "gravetat",
+    "gravedad",
+    "m/s²"
+   ],
+   [
+    "10",
+    "alçada de la xemeneia",
+    "altura de la chimenea",
+    "m"
+   ],
+   [
+    "1,25",
+    "densitat de l’aire exterior a 10 °C",
+    "densidad del aire exterior a 10 °C",
+    "kg/m³"
+   ],
+   [
+    "0,83",
+    "densitat dels fums a 150 °C",
+    "densidad de los humos a 150 °C",
+    "kg/m³"
+   ],
+   [
+    "40",
+    "tiratge resultant",
+    "tiro resultante",
+    "Pa"
+   ]
+  ]
  }
 }

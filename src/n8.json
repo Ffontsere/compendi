@@ -5,9 +5,9 @@
 "lvl": "t",
 "ex": 1,
 "fx": "COP màx = T₁ / (T₁ − T₂)",
-"fig": "",
+"fig": "carnot",
 "sim": "",
-"vid": "",
+"vid": "sKfgz6JLQRI",
 "pre": [
 "q4",
 "u4"
@@ -137,9 +137,9 @@
 "lvl": "b",
 "ex": 1,
 "fx": "ΔL = α · L · ΔT   ·   ΔV = β · V · ΔT",
-"fig": "",
+"fig": "dilatacio",
 "sim": "",
-"vid": "",
+"vid": "szp0DAsCdJQ",
 "pre": [
 "q1"
 ],
@@ -268,9 +268,9 @@
 "lvl": "t",
 "ex": 1,
 "fx": "P · V = n · R · T   ·   a T constant: P₁ · V₁ = P₂ · V₂   (P absolutes)",
-"fig": "",
+"fig": "boyle",
 "sim": "",
-"vid": "",
+"vid": "YpLJYCMCgGk",
 "pre": [
 "u3",
 "u4"
@@ -377,9 +377,9 @@
 "lvl": "b",
 "ex": 1,
 "fx": "E = ρ · g · V   ·   tiratge: Δp = g · h · (ρ₁ − ρ₂)",
-"fig": "",
+"fig": "tiratge",
 "sim": "",
-"vid": "",
+"vid": "Vhs73nh15A4",
 "pre": [
 "f1"
 ],
@@ -508,9 +508,9 @@
 "lvl": "t",
 "ex": 1,
 "fx": "Δp = f · (L / D) · ρ · v² / 2",
-"fig": "",
+"fig": "darcy",
 "sim": "",
-"vid": "",
+"vid": "iJC5V400foA",
 "pre": [
 "f4",
 "f5"
@@ -640,7 +640,7 @@
 "lvl": "b",
 "ex": 1,
 "fx": "Q = λ · A · ΔT / e   ·   R = e / λ   ·   U = 1 / ΣR",
-"fig": "",
+"fig": "fourier",
 "sim": "",
 "vid": "",
 "pre": [
@@ -746,7 +746,7 @@
 "lvl": "b",
 "ex": 1,
 "fx": "Q = h · A · (T₁ − T₂)",
-"fig": "",
+"fig": "convnewton",
 "sim": "",
 "vid": "",
 "pre": [
@@ -854,9 +854,9 @@
 "lvl": "t",
 "ex": 1,
 "fx": "Q = ε · σ · A · (T₁⁴ − T₂⁴)   ·   σ = 5,67 · 10⁻⁸",
-"fig": "",
+"fig": "radiacio",
 "sim": "",
-"vid": "",
+"vid": "8Z5Vcppax9k",
 "pre": [
 "tc1",
 "u4"
@@ -986,9 +986,9 @@
 "lvl": "t",
 "ex": 1,
 "fx": "Nus: Σ I entrants = Σ I sortints   ·   Malla: Σ V fonts = Σ V caigudes",
-"fig": "",
+"fig": "kirchhoff",
 "sim": "",
-"vid": "",
+"vid": "vm5-juKejO8",
 "pre": [
 "el1"
 ],
@@ -1094,7 +1094,7 @@
 "lvl": "b",
 "ex": 1,
 "fx": "P = I² · R   ·   R cable = ρ · L / S",
-"fig": "",
+"fig": "joule",
 "sim": "",
 "vid": "",
 "pre": [
