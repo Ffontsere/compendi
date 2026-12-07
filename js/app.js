@@ -14,7 +14,7 @@
       anT: 'Analitza una consulta tècnica', anLead: 'Enganxa el correu del client (i adjunts si cal). T\u2019explico els conceptes que necessites, faig els càlculs, et dic què falta i et redacto la resposta.',
       anMail: 'Correu o consulta', anPh: 'Enganxa aquí el text del correu…', anFiles: 'Adjunts (opcional)', anFilesH: 'PDF (fitxes tècniques, esquemes, amidaments) o fotos. Màxim 8 MB cadascun.',
       anNotes: 'Notes per a la resposta (opcional)', anNotesPh: 'p. ex. oferir PICV Pettinaroli, demanar plànol…', anLang: 'Idioma', anAuto: 'El del correu', anGo: 'Analitza',
-      anHist: 'Consultes anteriors', anPriv: 'Les consultes (text del correu i anàlisi, sense els adjunts) se sincronitzen amb el teu progrés si tens la sincronització activada. Se’n guarden les 25 últimes.', anEmpty: 'Enganxa un correu o adjunta un fitxer.', anWait: 'Analitzant la consulta (pot trigar uns 30 segons)…',
+      anHist: 'Consultes anteriors', anPriv: 'Les consultes (text del correu i anàlisi, sense els adjunts) se sincronitzen amb el teu progrés si tens la sincronització activada. Es guarden les 25 últimes i totes les que desis; les eliminades s’esborren de tots els aparells.', anEmpty: 'Enganxa un correu o adjunta un fitxer.', anWait: 'Analitzant la consulta (pot trigar uns 30 segons)…',
       anRes: 'Anàlisi', anSum: 'Què demana', anConc: 'Conceptes que necessites', anFocus: 'Afegeix aquestes lliçons al meu pla', anCalc: 'Càlculs', anMiss: 'Dades que falten (pregunta-les)', anWarn: 'Alertes i coses a verificar',
       anReply: 'Proposta de resposta', anEdit: 'Revisa-la: els [PENDENT] són dades que has de completar tu.', anCopy: 'Copia', anMailto: 'Obre al correu', anRefPh: 'Canvi a la resposta: més curta, més formal, en anglès…', anRef: 'Refés', anFocused: 'Afegides al teu pla d\u2019estudi',
       focusT: 'Per reforçar', sig: 'Signatura per a les respostes', sigH: 'p. ex. Francesc Fontserè · Responsable Tècnic', remFocus: 'Treu',
@@ -50,7 +50,7 @@
       anT: 'Analiza una consulta técnica', anLead: 'Pega el correo del cliente (y adjuntos si hace falta). Te explico los conceptos que necesitas, hago los cálculos, te digo qué falta y te redacto la respuesta.',
       anMail: 'Correo o consulta', anPh: 'Pega aquí el texto del correo…', anFiles: 'Adjuntos (opcional)', anFilesH: 'PDF (fichas técnicas, esquemas, mediciones) o fotos. Máximo 8 MB cada uno.',
       anNotes: 'Notas para la respuesta (opcional)', anNotesPh: 'p. ej. ofrecer PICV Pettinaroli, pedir plano…', anLang: 'Idioma', anAuto: 'El del correo', anGo: 'Analiza',
-      anHist: 'Consultas anteriores', anPriv: 'Las consultas (texto del correo y análisis, sin los adjuntos) se sincronizan con tu progreso si tienes la sincronización activada. Se guardan las 25 últimas.', anEmpty: 'Pega un correo o adjunta un archivo.', anWait: 'Analizando la consulta (puede tardar unos 30 segundos)…',
+      anHist: 'Consultas anteriores', anPriv: 'Las consultas (texto del correo y análisis, sin los adjuntos) se sincronizan con tu progreso si tienes la sincronización activada. Se guardan las 25 últimas y todas las que guardes; las eliminadas se borran de todos los aparatos.', anEmpty: 'Pega un correo o adjunta un archivo.', anWait: 'Analizando la consulta (puede tardar unos 30 segundos)…',
       anRes: 'Análisis', anSum: 'Qué pide', anConc: 'Conceptos que necesitas', anFocus: 'Añade estas lecciones a mi plan', anCalc: 'Cálculos', anMiss: 'Datos que faltan (pregúntalos)', anWarn: 'Alertas y cosas a verificar',
       anReply: 'Propuesta de respuesta', anEdit: 'Revísala: los [PENDENT] son datos que debes completar tú.', anCopy: 'Copia', anMailto: 'Abre en el correo', anRefPh: 'Cambio en la respuesta: más corta, más formal, en inglés…', anRef: 'Rehaz', anFocused: 'Añadidas a tu plan de estudio',
       focusT: 'Para reforzar', sig: 'Firma para las respuestas', sigH: 'p. ej. Francesc Fontserè · Responsable Técnico', remFocus: 'Quita',
@@ -968,21 +968,28 @@
   // ---------- CONSULTA (analitza un correu) ----------
   var CS_KEY = 'lkn-manual-cases', CASE = null, FILES = [];
   function loadCases() { try { return JSON.parse(localStorage.getItem(CS_KEY)) || []; } catch (e) { return []; } }
-  function saveCases(a) { try { localStorage.setItem(CS_KEY, JSON.stringify(a.slice(0, CS_MAX))); } catch (e) {} }
+  function saveCases(a) { try { localStorage.setItem(CS_KEY, JSON.stringify(trimCases(a))); } catch (e) {} }
+  function liveCases() { return loadCases().filter(function (c) { return !c.del && c.r; }); }
+  // es queden totes les desades (p), les 25 recents no desades i les marques d'esborrat (del) dels últims 180 dies
+  function trimCases(a) {
+    var n = 0, lim = Date.now() - 180 * 864e5;
+    return a.slice().sort(function (x, y) { return y.ts - x.ts; }).filter(function (c) { if (c.del) return (c.m || 0) > lim; if (c.p) return true; return ++n <= CS_MAX; });
+  }
+  function setCase(c) { c.m = Date.now(); var a = loadCases(), i = a.findIndex(function (x) { return x.ts === c.ts; }); if (i >= 0) a[i] = c; else a.unshift(c); saveCases(a); save(); }
   // sincronia de consultes: cada consulta s'identifica pel ts de creació; guanya la modificació més recent (m).
   // Al núvol el correu es retalla a CS_MAIL caràcters (t:1); si l'altra còpia és la sencera, es conserva el text sencer.
   var CS_MAX = 25, CS_MAIL = 12000;
-  function casesOut() { return loadCases().slice(0, CS_MAX).map(function (c) { var m = c.mail || ''; return m.length > CS_MAIL ? Object.assign({}, c, { mail: m.slice(0, CS_MAIL) + '\n[…]', t: 1 }) : c; }); }
+  function casesOut() { return loadCases().map(function (c) { var m = c.mail || ''; return m.length > CS_MAIL ? Object.assign({}, c, { mail: m.slice(0, CS_MAIL) + '\n[…]', t: 1 }) : c; }); }
   function mergeCases(x, y) {
     var by = {};
     (x || []).forEach(function (c) { if (c && c.ts) by[c.ts] = c; });
     (y || []).forEach(function (c) {
-      if (!c || !c.ts || !c.r) return; var o = by[c.ts];
+      if (!c || !c.ts || (!c.r && !c.del)) return; var o = by[c.ts];
       if (!o) { by[c.ts] = c; return; }
-      if ((c.m || c.ts) > (o.m || o.ts)) by[c.ts] = c.t && !o.t ? Object.assign({}, c, { mail: o.mail, t: 0 }) : c;
+      if ((c.m || c.ts) > (o.m || o.ts)) by[c.ts] = c.t && !o.t && !c.del && !o.del ? Object.assign({}, c, { mail: o.mail, t: 0 }) : c;
       else if (o.t && !c.t && (c.m || c.ts) === (o.m || o.ts)) by[c.ts] = c;
     });
-    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.ts - a.ts; }).slice(0, CS_MAX);
+    return trimCases(Object.keys(by).map(function (k) { return by[k]; }));
   }
   function consultSys() {
     var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');
@@ -1016,7 +1023,7 @@
     return JSON.parse(s.slice(a, b + 1));
   }
   function vConsulta(v) {
-    var es = ST.lang === 'es', cases = loadCases();
+    var es = ST.lang === 'es', cases = liveCases();
     var h = consTabs('c') +
       '<h1>' + tx('anT') + '</h1><p class="lead">' + esc(tx('anLead')) + '</p>' +
       '<div class="card" style="border-left-color:var(--lkn-teal)"><div class="field">' + tx('anMail') + '<textarea id="cm" rows="9" placeholder="' + esc(tx('anPh')) + '"></textarea></div>' +
@@ -1024,10 +1031,14 @@
       '<div class="row" style="align-items:flex-end"><div class="field" style="flex:2;min-width:200px;margin:0">' + tx('anNotes') + '<input id="cn" placeholder="' + esc(tx('anNotesPh')) + '"></div>' +
       '<div class="field" style="flex:1;min-width:120px;margin:0">' + tx('anLang') + '<select id="cl"><option value="">' + tx('anAuto') + '</option><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></div>' +
       '<button class="btn" id="cgo">' + tx('anGo') + '</button></div></div><div id="cres"></div>';
-    if (cases.length) h += '<div class="sec-t">' + tx('anHist') + '</div><table class="tbl">' + cases.map(function (c, i) { return '<tr><td><a href="#" data-case="' + i + '">' + esc(c.r.assumpte || '—') + '</a></td><td class="num">' + new Date(c.ts).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; }).join('') + '</table><p class="muted" style="font-size:12px">' + esc(tx('anPriv')) + '</p>';
+    var crow = function (c) { return '<tr><td><a href="#" data-case="' + c.ts + '">' + esc(c.r.assumpte || '—') + '</a></td><td class="num keep">' + new Date(c.ts).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; };
+    var pin = cases.filter(function (c) { return c.p; }), rec = cases.filter(function (c) { return !c.p; });
+    if (pin.length) h += '<div class="sec-t">' + (es ? 'Consultas guardadas' : 'Consultes desades') + '</div><table class="tbl">' + pin.map(crow).join('') + '</table>';
+    if (rec.length) h += '<div class="sec-t">' + tx('anHist') + '</div><table class="tbl">' + rec.map(crow).join('') + '</table>';
+    if (cases.length) h += '<p class="muted" style="font-size:12px">' + esc(tx('anPriv')) + '</p>';
     v.innerHTML = h;
     $('#cgo').onclick = run;
-    $$('[data-case]', v).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var c = loadCases()[+a.dataset.case]; CASE = c; $('#cm').value = c.mail || ''; renderCase(c); $('#cres').scrollIntoView({ behavior: 'smooth' }); }; });
+    $$('[data-case]', v).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var c = liveCases().find(function (x) { return x.ts === +a.dataset.case; }); if (!c) return; CASE = c; $('#cm').value = c.mail || ''; renderCase(c); $('#cres').scrollIntoView({ behavior: 'smooth' }); }; });
     if (CASE) { $('#cm').value = CASE.mail || ''; renderCase(CASE); }
     function run() {
       var mail = $('#cm').value.trim(), files = Array.prototype.slice.call($('#cfile').files || []);
@@ -1050,7 +1061,8 @@
     var r = c.r || {}, es = ST.lang === 'es', host = $('#cres'); if (!host) return;
     function list(a) { return (a || []).length ? '<ul>' + a.map(function (x) { return '<li>' + inline(String(x)) + '</li>'; }).join('') + '</ul>' : ''; }
     var lids = (r.conceptes || []).map(function (k) { return k.llico; }).filter(function (id, i, a) { return D.lessons[id] && a.indexOf(id) === i; });
-    var h = '<div class="sec-t">' + tx('anRes') + '</div><div class="box rec"><h3>' + tx('anSum') + '</h3><p style="margin:0 0 6px">' + inline(r.resum || '') + '</p>' + list(r.preguntes) + '</div>';
+    var h = '<div class="sec-t row" style="align-items:center"><span style="flex:1">' + tx('anRes') + (c.p ? ' <span class="tag ok">' + (es ? 'guardada' : 'desada') + '</span>' : '') + '</span>' +
+      '<button class="btn sec sm" id="cpin">' + (c.p ? (es ? 'Quitar de guardadas' : 'Treu de desades') : (es ? 'Guardar para siempre' : 'Desa per sempre')) + '</button><button class="btn sec sm" id="cdel">' + (es ? 'Eliminar' : 'Elimina') + '</button></div><div class="box rec"><h3>' + tx('anSum') + '</h3><p style="margin:0 0 6px">' + inline(r.resum || '') + '</p>' + list(r.preguntes) + '</div>';
     if ((r.conceptes || []).length) {
       h += '<div class="box"><h3>' + tx('anConc') + '</h3>' + r.conceptes.map(function (k) {
         var les = D.lessons[k.llico];
@@ -1067,6 +1079,8 @@
       '<div class="row" style="margin-top:10px"><input id="rref" class="inp" style="flex:1;min-width:180px" placeholder="' + esc(tx('anRefPh')) + '"><button class="btn sec sm" id="rgo">' + tx('anRef') + '</button></div></div>';
     h += '<div class="box" style="border-left-color:var(--lkn-teal)"><h3>' + (es ? 'Para el repaso' : 'Per al repàs') + '</h3><p style="margin:0 0 8px">' + (es ? 'Convierte este caso en 2 o 3 preguntas para no olvidarlo. Las revisas antes de guardarlas.' : 'Converteix aquest cas en 2 o 3 preguntes per no oblidar-lo. Les revises abans de desar-les.') + '</p><button class="btn sec sm" id="cq">' + (es ? 'Crea preguntas del caso' : 'Crea preguntes del cas') + '</button><div id="cqr"></div></div>';
     host.innerHTML = h;
+    $('#cpin').onclick = function () { c.p = !c.p; setCase(c); toast(c.p ? (es ? 'Guardada: no se borrará sola' : 'Desada: no s’esborrarà sola') : (es ? 'Vuelve a las recientes' : 'Torna a les recents')); vConsulta($('#v')); };
+    $('#cdel').onclick = function () { if (!confirm(es ? '¿Eliminar esta consulta de todos tus aparatos?' : 'Vols eliminar aquesta consulta de tots els teus aparells?')) return; setCase({ ts: c.ts, del: 1 }); CASE = null; toast(es ? 'Consulta eliminada' : 'Consulta eliminada'); vConsulta($('#v')); };
     $('#cq').onclick = function () {
       var b = this, out = $('#cqr'); b.disabled = true; out.innerHTML = '<p class="muted">' + (es ? 'Preparando preguntas…' : 'Preparant preguntes…') + '</p>';
       var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');

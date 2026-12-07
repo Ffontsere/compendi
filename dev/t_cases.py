@@ -35,9 +35,25 @@ async def main():
         out['list'] = await m.evaluate("[...document.querySelectorAll('[data-case]')].map(a=>a.textContent)")
         out['priv'] = await m.evaluate("document.querySelector('#v p.muted:last-child').textContent")
         # editar la resposta marca m i dispara save
-        await m.click('[data-case="1"]'); await m.wait_for_timeout(200)
+        await m.click('[data-case="2000"]'); await m.wait_for_timeout(200)
         await m.fill('#rsub', 'Assumpte editat'); await m.dispatch_event('#rsub', 'change')
         out['edit_m'] = await m.evaluate("(()=>{var a=JSON.parse(localStorage.getItem('lkn-manual-cases'));var c=a.find(c=>c.r.resposta&&c.r.resposta.assumpte=='Assumpte editat');return !!(c&&c.m)})()")
+        # desar per sempre: no compta per al límit de 25
+        m.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
+        await m.evaluate("location.hash='#avui'"); await m.evaluate("location.hash='#consulta'"); await m.wait_for_timeout(200)
+        await m.click('[data-case="1000"]'); await m.wait_for_timeout(200)
+        await m.click('#cpin'); await m.wait_for_timeout(200)
+        out['pinned_section'] = await m.evaluate("[...document.querySelectorAll('.sec-t')].map(x=>x.textContent)")
+        await m.screenshot(path='/tmp/compendi-out/c_list.png', full_page=True)
+        out['pin_survives_cap'] = await m.evaluate("""s=>{var r=JSON.parse(s);var a=JSON.parse(localStorage.getItem('lkn-manual-cases'));for(var i=0;i<40;i++)a.push({ts:5000+i,mail:'',r:r});
+          var x=MT.merge({les:{},cards:{},exams:{},days:{},cases:a},{cases:[]}).cases;return [x.length, x.some(c=>c.ts==1000&&c.p)]}""", sample)
+        # eliminar: deixa una marca que es propaga i guanya a una còpia més antiga de l'altre aparell
+        await m.click('[data-case="2000"]'); await m.wait_for_timeout(200)
+        await m.click('#cdel'); await m.wait_for_timeout(300)
+        out['after_del_list'] = await m.evaluate("[...document.querySelectorAll('[data-case]')].map(a=>a.dataset.case)")
+        out['tomb_in_payload'] = await m.evaluate("MT.payload().cases.some(c=>c.ts==2000&&c.del&&!c.mail)")
+        out['tomb_beats_old_remote'] = await m.evaluate("""s=>{var r=JSON.parse(s);var x=MT.merge(MT.state(),{cases:[{ts:2000,m:3000,mail:'vell',r:r}]}).cases;return x.find(c=>c.ts==2000).del===1}""", sample)
+        out['remote_tomb_deletes'] = await m.evaluate("""(()=>{var x=MT.merge(MT.state(),{cases:[{ts:1000,del:1,m:Date.now()+1000}]}).cases;return x.find(c=>c.ts==1000).del===1})()""")
         print(out); print('errors', errs)
         await b.close()
 
