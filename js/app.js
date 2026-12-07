@@ -1,0 +1,806 @@
+/* Compendi d'Enginyeria Tèrmica · aplicació */
+(function () {
+  'use strict';
+  var API = 'https://lkn-proxy.ffontsere.workers.dev';
+  var MODELS = ['claude-sonnet-5-5', 'claude-haiku-4-5-20251001'];
+  var INT = [0, 1, 3, 7, 16, 35];
+  var PASS = 0.7, CREDITS = 6, SESSION_Q = 15;
+  var LS_KEY = 'lkn-manual-v1';
+
+  // ---------- textos de la interfície ----------
+  var TX = {
+    ca: {
+      terms: 'Termes', formulas: 'Fórmules', consult: 'Consulta', anTab: 'Analitza un correu', freeTab: 'Pregunta lliure',
+      anT: 'Analitza una consulta tècnica', anLead: 'Enganxa el correu del client (i adjunts si cal). T\u2019explico els conceptes que necessites, faig els càlculs, et dic què falta i et redacto la resposta.',
+      anMail: 'Correu o consulta', anPh: 'Enganxa aquí el text del correu…', anFiles: 'Adjunts (opcional)', anFilesH: 'PDF (fitxes tècniques, esquemes, amidaments) o fotos. Màxim 8 MB cadascun.',
+      anNotes: 'Notes per a la resposta (opcional)', anNotesPh: 'p. ex. oferir PICV Pettinaroli, demanar plànol…', anLang: 'Idioma', anAuto: 'El del correu', anGo: 'Analitza',
+      anHist: 'Consultes anteriors', anPriv: 'Les consultes es guarden només en aquest aparell (no es sincronitzen).', anEmpty: 'Enganxa un correu o adjunta un fitxer.', anWait: 'Analitzant la consulta (pot trigar uns 30 segons)…',
+      anRes: 'Anàlisi', anSum: 'Què demana', anConc: 'Conceptes que necessites', anFocus: 'Afegeix aquestes lliçons al meu pla', anCalc: 'Càlculs', anMiss: 'Dades que falten (pregunta-les)', anWarn: 'Alertes i coses a verificar',
+      anReply: 'Proposta de resposta', anEdit: 'Revisa-la: els [PENDENT] són dades que has de completar tu.', anCopy: 'Copia', anMailto: 'Obre al correu', anRefPh: 'Canvi a la resposta: més curta, més formal, en anglès…', anRef: 'Refés', anFocused: 'Afegides al teu pla d\u2019estudi',
+      focusT: 'Per reforçar', sig: 'Signatura per a les respostes', sigH: 'p. ex. Francesc Fontserè · Responsable Tècnic', remFocus: 'Treu',
+      sub: 'Compendi d’Enginyeria Tèrmica', today: 'Avui', career: 'Carrera', gloss: 'Glossari', ask: 'Pregunta', settings: 'Ajustos', search: 'Cerca un concepte…',
+      hello: 'Bon dia', heroP: 'Sessió d’uns 15 minuts: repàs de preguntes i una lliçó nova.', start: 'Comença la sessió d’avui', cont: 'Continua',
+      doneToday: 'Sessió d’avui feta. Si vols, pots seguir aprenent.', streak: 'dies seguits', lessonsDone: 'lliçons', credits: 'crèdits', due: 'per repassar',
+      next: 'Següent lliçó recomanada', yourCourses: 'La teva carrera', subject: 'Assignatura', course: 'Curs', lesson: 'Lliçó', lessons: 'lliçons',
+      exam: 'Examen', examGo: 'Fes l’examen', passed: 'Aprovada', pending: 'Pendent', basic: 'Bàsic', tech: 'Tècnic',
+      idea: 'La idea en una frase', formula: 'Fórmula clau', example: 'Exemple pràctic', errors: 'Errors habituals', recap: 'Per recordar', source: 'Font i valors de referència',
+      needs: 'Abans convé saber:', usedIn: 'Ho faràs servir a:', video: 'Mira el vídeo', vnote: 'Vídeo extern de YouTube. Es carrega només si el toques.',
+      check: 'Comprova-ho', q: 'Pregunta', of: 'de', correct: 'Correcte', wrong: 'No és correcte', markDone: 'Marca com a apresa', isDone: 'Lliçó apresa',
+      prev: 'Anterior', nextL: 'Següent', askBtn: 'No ho entenc: pregunta', simpler: 'Explica-m’ho més fàcil', exampleBtn: 'Posa-hi un exemple d’obra',
+      gTitle: 'Glossari', gAll: 'Tots', gOpen: 'Obre la lliçó', gAsk: 'Pregunta', results: 'Resultats', noRes: 'No hi ha resultats. Prova amb una altra paraula o fes-ho servir com a pregunta.',
+      askThis: 'Pregunta-ho a l’assistent', chatT: 'Pregunta a l’assistent', chatPh: 'Escriu el teu dubte…', send: 'Envia', chatHi: 'Pregunta el que vulguis sobre el manual o la teva feina. Contestaré en llenguatge planer i, si cal, amb un exemple.',
+      chatCtx: 'Parlem de', chatErr: 'No he pogut connectar amb l’assistent. Revisa la connexió i torna-ho a provar.', related: 'Lliçons relacionades',
+      sessT: 'Sessió d’avui', sessRev: 'Repàs', sessNew: 'Lliçó nova', sessEnd: 'Sessió acabada', sessScore: 'respostes correctes', sessNone: 'Avui no tens preguntes pendents. Aprofita per fer la lliçó nova.',
+      goLesson: 'Vés a la lliçó nova', backHome: 'Torna a l’inici', nextQ: 'Següent', finish: 'Acaba', examRes: 'Resultat de l’examen', retry: 'Torna-ho a provar',
+      examPass: 'Aprovada! Has guanyat els crèdits d’aquesta assignatura.', examFail: 'Encara no. Cal un 70 %. Repassa les lliçons i torna-ho a provar.',
+      setLang: 'Idioma', setLevel: 'Nivell del contingut', lvlAll: 'Tot (bàsic i tècnic)', lvlBasic: 'Només bàsic',
+      sync: 'Sincronització mòbil ↔ PC', syncCode: 'Nom del teu progrés', syncCodeH: 'El mateix nom al mòbil i al PC. Per exemple: francesc', syncTok: 'Clau del servidor (AUTH_TOKEN de lkn-proxy)', syncTokH: 'La mateixa que fas servir al Pipeline. Es guarda només en aquest aparell.',
+      syncNow: 'Sincronitza ara', syncOk: 'Sincronitzat', syncErr: 'No s’ha pogut sincronitzar', syncOff: 'Sense sincronitzar', lastSync: 'Última sincronització',
+      backup: 'Còpia de seguretat', exp: 'Exporta el progrés', imp: 'Importa el progrés', reset: 'Esborra tot el progrés', resetQ: 'Segur que vols esborrar tot el progrés d’aquest aparell?',
+      install: 'Instal·la l’app', installH: 'Al mòbil: menú del navegador → «Afegeix a la pantalla d’inici». Al PC (Chrome/Edge): icona d’instal·lar a la barra d’adreces.',
+      reminder: 'Avís diari', reminderH: 'L’avís de les 9:30 està creat al calendari del mòbil i obre directament la sessió.',
+      about: 'Sobre el manual', aboutT: 'Eina personal d\u2019aprenentatge. Els valors normatius són orientatius: comprova sempre la versió vigent de cada norma.',
+      words: 'paraules', min: 'min', all: 'Tot', basicOnly: 'Només bàsic', saved: 'Desat', copy: 'Copiat',
+      progress: 'Progrés', week: 'Aquesta setmana', mapIntro: '6 cursos i 20 assignatures, de la física bàsica a l’oficina tècnica. Cada assignatura aprovada són 6 crèdits.',
+      credLeft: 'crèdits de 120', reviewAll: 'Repàs lliure', reviewAllH: 'Preguntes de lliçons que ja has fet, encara que avui no toqui.', explore: 'Explora per temes',
+      fromLesson: 'de la lliçó', revisit: 'Torna a llegir'
+    },
+    es: {
+      terms: 'Términos', formulas: 'Fórmulas', consult: 'Consulta', anTab: 'Analiza un correo', freeTab: 'Pregunta libre',
+      anT: 'Analiza una consulta técnica', anLead: 'Pega el correo del cliente (y adjuntos si hace falta). Te explico los conceptos que necesitas, hago los cálculos, te digo qué falta y te redacto la respuesta.',
+      anMail: 'Correo o consulta', anPh: 'Pega aquí el texto del correo…', anFiles: 'Adjuntos (opcional)', anFilesH: 'PDF (fichas técnicas, esquemas, mediciones) o fotos. Máximo 8 MB cada uno.',
+      anNotes: 'Notas para la respuesta (opcional)', anNotesPh: 'p. ej. ofrecer PICV Pettinaroli, pedir plano…', anLang: 'Idioma', anAuto: 'El del correo', anGo: 'Analiza',
+      anHist: 'Consultas anteriores', anPriv: 'Las consultas se guardan solo en este aparato (no se sincronizan).', anEmpty: 'Pega un correo o adjunta un archivo.', anWait: 'Analizando la consulta (puede tardar unos 30 segundos)…',
+      anRes: 'Análisis', anSum: 'Qué pide', anConc: 'Conceptos que necesitas', anFocus: 'Añade estas lecciones a mi plan', anCalc: 'Cálculos', anMiss: 'Datos que faltan (pregúntalos)', anWarn: 'Alertas y cosas a verificar',
+      anReply: 'Propuesta de respuesta', anEdit: 'Revísala: los [PENDENT] son datos que debes completar tú.', anCopy: 'Copia', anMailto: 'Abre en el correo', anRefPh: 'Cambio en la respuesta: más corta, más formal, en inglés…', anRef: 'Rehaz', anFocused: 'Añadidas a tu plan de estudio',
+      focusT: 'Para reforzar', sig: 'Firma para las respuestas', sigH: 'p. ej. Francesc Fontserè · Responsable Técnico', remFocus: 'Quita',
+      sub: 'Compendio de Ingeniería Térmica', today: 'Hoy', career: 'Carrera', gloss: 'Glosario', ask: 'Pregunta', settings: 'Ajustes', search: 'Busca un concepto…',
+      hello: 'Buenos días', heroP: 'Sesión de unos 15 minutos: repaso de preguntas y una lección nueva.', start: 'Empieza la sesión de hoy', cont: 'Continúa',
+      doneToday: 'Sesión de hoy hecha. Si quieres, puedes seguir aprendiendo.', streak: 'días seguidos', lessonsDone: 'lecciones', credits: 'créditos', due: 'por repasar',
+      next: 'Siguiente lección recomendada', yourCourses: 'Tu carrera', subject: 'Asignatura', course: 'Curso', lesson: 'Lección', lessons: 'lecciones',
+      exam: 'Examen', examGo: 'Haz el examen', passed: 'Aprobada', pending: 'Pendiente', basic: 'Básico', tech: 'Técnico',
+      idea: 'La idea en una frase', formula: 'Fórmula clave', example: 'Ejemplo práctico', errors: 'Errores habituales', recap: 'Para recordar', source: 'Fuente y valores de referencia',
+      needs: 'Antes conviene saber:', usedIn: 'Lo usarás en:', video: 'Mira el vídeo', vnote: 'Vídeo externo de YouTube. Solo se carga si lo tocas.',
+      check: 'Compruébalo', q: 'Pregunta', of: 'de', correct: 'Correcto', wrong: 'No es correcto', markDone: 'Marcar como aprendida', isDone: 'Lección aprendida',
+      prev: 'Anterior', nextL: 'Siguiente', askBtn: 'No lo entiendo: pregunta', simpler: 'Explícamelo más fácil', exampleBtn: 'Pon un ejemplo de obra',
+      gTitle: 'Glosario', gAll: 'Todos', gOpen: 'Abre la lección', gAsk: 'Pregunta', results: 'Resultados', noRes: 'No hay resultados. Prueba con otra palabra o úsalo como pregunta.',
+      askThis: 'Pregúntalo al asistente', chatT: 'Pregunta al asistente', chatPh: 'Escribe tu duda…', send: 'Envía', chatHi: 'Pregunta lo que quieras sobre el manual o tu trabajo. Contestaré en lenguaje llano y, si hace falta, con un ejemplo.',
+      chatCtx: 'Hablamos de', chatErr: 'No he podido conectar con el asistente. Revisa la conexión y vuelve a probar.', related: 'Lecciones relacionadas',
+      sessT: 'Sesión de hoy', sessRev: 'Repaso', sessNew: 'Lección nueva', sessEnd: 'Sesión terminada', sessScore: 'respuestas correctas', sessNone: 'Hoy no tienes preguntas pendientes. Aprovecha para hacer la lección nueva.',
+      goLesson: 'Ve a la lección nueva', backHome: 'Vuelve al inicio', nextQ: 'Siguiente', finish: 'Termina', examRes: 'Resultado del examen', retry: 'Vuelve a probar',
+      examPass: '¡Aprobada! Has ganado los créditos de esta asignatura.', examFail: 'Todavía no. Hace falta un 70 %. Repasa las lecciones y vuelve a probar.',
+      setLang: 'Idioma', setLevel: 'Nivel del contenido', lvlAll: 'Todo (básico y técnico)', lvlBasic: 'Solo básico',
+      sync: 'Sincronización móvil ↔ PC', syncCode: 'Nombre de tu progreso', syncCodeH: 'El mismo nombre en el móvil y en el PC. Por ejemplo: francesc', syncTok: 'Clave del servidor (AUTH_TOKEN de lkn-proxy)', syncTokH: 'La misma que usas en el Pipeline. Se guarda solo en este aparato.',
+      syncNow: 'Sincroniza ahora', syncOk: 'Sincronizado', syncErr: 'No se ha podido sincronizar', syncOff: 'Sin sincronizar', lastSync: 'Última sincronización',
+      backup: 'Copia de seguridad', exp: 'Exporta el progreso', imp: 'Importa el progreso', reset: 'Borra todo el progreso', resetQ: '¿Seguro que quieres borrar todo el progreso de este aparato?',
+      install: 'Instala la app', installH: 'En el móvil: menú del navegador → «Añadir a pantalla de inicio». En el PC (Chrome/Edge): icono de instalar en la barra de direcciones.',
+      reminder: 'Aviso diario', reminderH: 'El aviso de las 9:30 está creado en el calendario del móvil y abre directamente la sesión.',
+      about: 'Sobre el manual', aboutT: 'Herramienta personal de aprendizaje. Los valores normativos son orientativos: comprueba siempre la versión vigente de cada norma.',
+      words: 'palabras', min: 'min', all: 'Todo', basicOnly: 'Solo básico', saved: 'Guardado', copy: 'Copiado',
+      progress: 'Progreso', week: 'Esta semana', mapIntro: '6 cursos y 20 asignaturas, de la física básica a la oficina técnica. Cada asignatura aprobada son 6 créditos.',
+      credLeft: 'créditos de 120', reviewAll: 'Repaso libre', reviewAllH: 'Preguntas de lecciones que ya has hecho, aunque hoy no toque.', explore: 'Explora por temas',
+      fromLesson: 'de la lección', revisit: 'Vuelve a leer'
+    }
+  };
+
+  // ---------- estat ----------
+  var D = null, ST = load(), TERMS = [], USED = {};
+  function blank() { return { lang: 'ca', basic: false, les: {}, cards: {}, exams: {}, days: {}, sync: { code: '', token: '', last: 0 }, mod: 0 }; }
+  function load() { try { var s = JSON.parse(localStorage.getItem(LS_KEY)); if (s && s.les) return Object.assign(blank(), s); } catch (e) {} return blank(); }
+  var saveT = null;
+  function save(noSync) {
+    ST.mod = Date.now();
+    try { localStorage.setItem(LS_KEY, JSON.stringify(ST)); } catch (e) {}
+    if (!noSync && ST.sync.code && ST.sync.token) { clearTimeout(saveT); saveT = setTimeout(function () { sync(false); }, 2500); }
+  }
+  function tx(k) { return (TX[ST.lang] || TX.ca)[k] || TX.ca[k] || k; }
+  function L(o) { return o[ST.lang] || o.ca; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function dayNum(d) { d = d || new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); }
+  function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/·/g, '.'); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function toast(m) { var t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+
+  // ---------- dades derivades ----------
+  function visible(id) { var l = D.lessons[id]; return l && (!ST.basic || l.lvl === 'b'); }
+  function assigOf(id) { return D.assig.find(function (a) { return a.l.indexOf(id) >= 0; }); }
+  function courseOf(aid) { var a = D.assig.find(function (x) { return x.id === aid; }); return D.cursos.find(function (c) { return c.id === a.c; }); }
+  function isDone(id) { return !!(ST.les[id] && ST.les[id].done); }
+  function aStats(a) {
+    var ls = a.l.filter(visible), d = ls.filter(isDone).length;
+    return { n: ls.length, d: d, pass: !!(ST.exams[a.id] && ST.exams[a.id].best >= PASS), best: ST.exams[a.id] ? ST.exams[a.id].best : null };
+  }
+  function credits() { return D.assig.reduce(function (s, a) { return s + (aStats(a).pass ? CREDITS : 0); }, 0); }
+  function nextLesson() { var f = ST.focus && ST.focus.ids ? ST.focus.ids.find(function (id) { return D.lessons[id] && !isDone(id); }) : null; return f || D.order.find(function (id) { return visible(id) && !isDone(id); }); }
+  function dueCards() {
+    var today = dayNum();
+    return Object.keys(ST.cards).filter(function (k) { var c = ST.cards[k]; var lid = k.split('.')[0]; return c.due <= today && D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]; })
+      .sort(function (a, b) { return ST.cards[a].due - ST.cards[b].due || ST.cards[a].b - ST.cards[b].b; });
+  }
+  function grade(key, ok) {
+    var c = ST.cards[key] || { b: 0, due: 0, n: 0, ok: 0 };
+    c.n++; if (ok) c.ok++;
+    c.b = ok ? Math.min(5, c.b + 1) : 1;
+    c.due = dayNum() + INT[c.b]; c.ts = Date.now();
+    ST.cards[key] = c;
+    var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; ST.days[dk].q++;
+  }
+  function active(dk) { var d = ST.days[dk]; return d && (d.s || d.l > 0 || d.q >= 5); }
+  function streak() {
+    var n = 0, d = new Date();
+    if (!active(dayKey(d))) d.setDate(d.getDate() - 1);
+    while (active(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function markDone(id) {
+    if (isDone(id)) return;
+    ST.les[id] = ST.les[id] || {}; ST.les[id].done = Date.now();
+    var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; ST.days[dk].l++;
+    // les preguntes de la lliçó entren al repàs
+    D.lessons[id].q.forEach(function (_, i) { var k = id + '.' + i; if (!ST.cards[k]) ST.cards[k] = { b: 1, due: dayNum() + 1, n: 0, ok: 0, ts: Date.now() }; });
+    save();
+  }
+
+  // ---------- glossari: enllaç automàtic ----------
+  function buildTerms() {
+    TERMS = [];
+    D.glossari.forEach(function (g, gi) {
+      ['ca', 'es'].forEach(function (lg) {
+        var name = g[lg][0], al = [name];
+        var m = name.match(/^(.*?)\s*\((.*)\)\s*$/); if (m) { al.push(m[1], m[2]); }
+        al.slice().forEach(function (x) { if (x.indexOf(' / ') > 0) x.split(' / ').forEach(function (p) { al.push(p); }); });
+        al.forEach(function (a) {
+          a = a.trim(); if (a.length < 2 || /^\d+$/.test(a)) return;
+          var cs = a.length <= 4;
+          var re = new RegExp('(^|[^\\p{L}\\p{N}])(' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![\\p{L}\\p{N}])', cs ? 'u' : 'iu');
+          TERMS.push({ lg: lg, a: a, re: re, gi: gi });
+        });
+      });
+    });
+    TERMS.sort(function (x, y) { return y.a.length - x.a.length; });
+  }
+  function inline(s, used) {
+    // **negreta**, `codi` i enllaç de termes del glossari (una vegada per lliçó)
+    var parts = String(s).split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*\s][^*]*\*)/);
+    return parts.map(function (p) {
+      if (/^\*\*/.test(p)) return '<strong>' + esc(p.slice(2, -2)) + '</strong>';
+      if (/^\*[^*]/.test(p) && /\*$/.test(p) && p.length > 2) return '<em>' + esc(p.slice(1, -1)) + '</em>';
+      if (/^`/.test(p)) return '<code>' + esc(p.slice(1, -1)) + '</code>';
+      if (!used) return esc(p);
+      var segs = [{ t: p }];
+      TERMS.forEach(function (T) {
+        if (T.lg !== ST.lang || used[T.gi]) return;
+        for (var i = 0; i < segs.length; i++) {
+          var sg = segs[i]; if (sg.g != null) continue;
+          var m = T.re.exec(sg.t); if (!m) continue;
+          var st = m.index + m[1].length, en = st + m[2].length;
+          segs.splice(i, 1, { t: sg.t.slice(0, st) }, { t: m[2], g: T.gi }, { t: sg.t.slice(en) });
+          used[T.gi] = 1; break;
+        }
+      });
+      return segs.map(function (sg) { return sg.g != null ? '<a class="gl" data-g="' + sg.g + '" href="#g/' + sg.g + '">' + esc(sg.t) + '</a>' : esc(sg.t); }).join('');
+    }).join('');
+  }
+
+  // ---------- capçalera i navegació ----------
+  var IC = {
+    consult: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+    today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+    career: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/></svg>',
+    gloss: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h11"/></svg>',
+    ask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 0 1 4.8 1c0 1.6-2.3 2-2.3 3.2M12 16.5h.01"/></svg>',
+    settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+    play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>'
+  };
+  var NAV = [['avui', 'today'], ['carrera', 'career'], ['consulta', 'consult'], ['glossari', 'gloss'], ['ajustos', 'settings']];
+  function shell() {
+    document.body.innerHTML =
+      '<header class="hdr"><a class="brand" href="#avui"><span class="mk">§</span><span class="bt" id="h-sub"></span></a>' +
+      '<div class="hsearch">' + IC.search + '<input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>' +
+      '<nav class="tabs" id="tabs"></nav><button class="hbtn" id="lang" title="Idioma / Idioma"></button></header>' +
+      '<main id="v"></main><nav class="bnav" id="bnav"></nav>';
+    $('#lang').onclick = function () { ST.lang = ST.lang === 'ca' ? 'es' : 'ca'; save(true); route(); };
+    var qt = null;
+    $('#q').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { if (v.trim().length >= 2) location.hash = '#cerca/' + encodeURIComponent(v.trim()); }, 260); });
+    $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { this.blur(); location.hash = '#cerca/' + encodeURIComponent(this.value.trim()); } });
+    document.addEventListener('click', onDocClick);
+  }
+  function chrome(cur) {
+    $('#h-sub').textContent = tx('sub'); $('#q').placeholder = tx('search'); $('#lang').textContent = ST.lang === 'ca' ? 'ES' : 'CA';
+    document.documentElement.lang = ST.lang;
+    var h = NAV.map(function (n) { return '<a href="#' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + tx(n[1]) + '</a>'; }).join('');
+    $('#tabs').innerHTML = h;
+    $('#bnav').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + IC[n[1]] + '<span>' + tx(n[1]) + '</span></a>'; }).join('');
+  }
+
+  // ---------- encaminador ----------
+  function route() {
+    closePop();
+    // en canviar de pantalla, es tanca qualsevol finestra oberta (xat)
+    $$('.ov').forEach(function (o) { o.remove(); }); document.body.style.overflow = '';
+    var h = decodeURIComponent(location.hash.slice(1) || 'avui'), p = h.split('/'), v = $('#v'), cur = p[0];
+    FIG.lang = ST.lang;
+    try {
+      if (p[0] === 'avui' || p[0] === '') vToday(v);
+      else if (p[0] === 'carrera') vCareer(v);
+      else if (p[0] === 'a') { vSubject(v, p[1]); cur = 'carrera'; }
+      else if (p[0] === 'l') { vLesson(v, p[1]); cur = 'carrera'; if (p[2] === 'sim') { chrome(cur); setTimeout(function () { var e = $('#sim'); if (e) e.scrollIntoView(); }, 60); return; } }
+      else if (p[0] === 'ex') { vExam(v, p[1]); cur = 'carrera'; }
+      else if (p[0] === 'repas' || p[0] === 'lliure') { vSession(v, p[0] === 'lliure'); cur = 'avui'; }
+      else if (p[0] === 'glossari') vGloss(v, p[1]);
+      else if (p[0] === 'g') { vGloss(v, null, +p[1]); cur = 'glossari'; }
+      else if (p[0] === 'cerca') { vSearch(v, p.slice(1).join('/')); cur = ''; }
+      else if (p[0] === 'pregunta') { vAsk(v); cur = 'consulta'; }
+      else if (p[0] === 'consulta') vConsulta(v);
+      else if (p[0] === 'formules') { vFormules(v); cur = 'glossari'; }
+      else if (p[0] === 'ajustos') vSettings(v);
+      else vToday(v);
+    } catch (e) { console.error(e); v.innerHTML = '<div class="card">Error: ' + esc(e.message) + '</div>'; }
+    chrome(cur);
+    if (p[0] !== 'cerca') $('#q').value = '';
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- AVUI ----------
+  function vToday(v) {
+    var nx = nextLesson(), due = dueCards().length, dk = dayKey(), td = ST.days[dk] && ST.days[dk].s;
+    var vis = D.order.filter(visible), dn = vis.filter(isDone).length, last = ST.last && D.lessons[ST.last] ? ST.last : null;
+    var es = ST.lang === 'es';
+    var h = '<section class="today"><h1>' + tx('sessT') + (td ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</h1><ul class="todo">';
+    h += '<li><span class="n">' + Math.min(due, SESSION_Q) + '</span><span>' + (es ? 'preguntas de repaso' : 'preguntes de repàs') + (due > SESSION_Q ? ' <span class="muted">(' + due + ' ' + (es ? 'pendientes en total' : 'pendents en total') + ')</span>' : '') + '</span></li>';
+    if (nx) h += '<li><span class="n">1</span><span>' + (es ? 'lección nueva: ' : 'lliçó nova: ') + '<a href="#l/' + nx + '">' + esc(L(D.lessons[nx]).t) + '</a></span></li>';
+    h += '</ul><div class="row"><a class="btn" href="' + (td ? '#lliure' : due || !nx ? '#repas' : '#l/' + nx) + '">' + esc(td ? tx('reviewAll') : (due ? tx('start') : tx('goLesson'))) + '</a>' + (last ? '<a class="btn sec" href="#l/' + last + '">' + tx('cont') + ': ' + esc(L(D.lessons[last]).t) + '</a>' : '') + '</div></section>';
+    if (ST.focus && ST.focus.ids && ST.focus.ids.length) {
+      h += '<div class="sec-t">' + tx('focusT') + ': ' + esc(ST.focus.t) + ' <a href="#" id="rmf" style="text-transform:none;letter-spacing:0">' + tx('remFocus') + '</a></div><table class="tbl" style="margin-bottom:12px">' + ST.focus.ids.filter(function (id) { return D.lessons[id]; }).map(function (id) { return '<tr><td><a href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a></td><td class="num">' + (isDone(id) ? '✓' : '') + '</td></tr>'; }).join('') + '</table>';
+    }
+    h += '<div class="kpis"><span>' + (es ? 'Racha' : 'Ratxa') + ' <b>' + streak() + '</b> ' + (es ? 'días' : 'dies') + '</span><span>' + tx('lessonsDone') + ' <b>' + dn + '/' + vis.length + '</b></span><span>' + tx('credits') + ' <b>' + credits() + '/120</b></span><span>' + (es ? 'preguntas vistas' : 'preguntes vistes') + ' <b>' + Object.keys(ST.cards).length + '</b></span></div>';
+    h += '<div class="sec-t">' + tx('progress') + '</div><table class="tbl">';
+    D.cursos.forEach(function (c) {
+      var as = D.assig.filter(function (a) { return a.c === c.id; }), n = 0, d = 0, pass = 0;
+      as.forEach(function (a) { var s = aStats(a); n += s.n; d += s.d; if (s.pass) pass++; });
+      if (!n) return;
+      h += '<tr><td><span class="sw" style="background:' + c.col + '"></span><a href="#carrera">' + c.n + '. ' + esc(L(c).t) + '</a></td><td class="pb"><div class="bar"><i style="width:' + (d / n * 100) + '%;background:' + c.col + '"></i></div></td><td class="num">' + d + '/' + n + '</td><td class="num">' + pass + '/' + as.length + ' ' + (es ? 'aprob.' : 'aprov.') + '</td></tr>';
+    });
+    h += '</table>';
+    var recent = Object.keys(ST.les).filter(function (k) { return ST.les[k].done && D.lessons[k]; }).sort(function (a, b) { return ST.les[b].done - ST.les[a].done; }).slice(0, 5);
+    if (recent.length) h += '<div class="sec-t">' + (es ? 'Últimas lecciones' : 'Últimes lliçons') + '</div><table class="tbl">' + recent.map(function (k) { return '<tr><td><a href="#l/' + k + '">' + esc(L(D.lessons[k]).t) + '</a></td><td class="num">' + new Date(ST.les[k].done).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; }).join('') + '</table>';
+    v.innerHTML = h;
+    var rf = $('#rmf'); if (rf) rf.onclick = function (e) { e.preventDefault(); ST.focus = null; save(); vToday(v); };
+  }
+
+  // ---------- CARRERA ----------
+  function vCareer(v) {
+    var h = '<h1>' + tx('yourCourses') + '</h1><p class="lead">' + esc(tx('mapIntro')) + '</p>';
+    D.cursos.forEach(function (c) {
+      h += '<section class="course"><div class="course-h"><div class="course-n" style="background:' + c.col + '">' + c.n + '</div><div><h2>' + esc(L(c).t) + '</h2><p>' + esc(L(c).d) + '</p></div></div>';
+      D.assig.filter(function (a) { return a.c === c.id; }).forEach(function (a) {
+        var s = aStats(a); if (!s.n) return;
+        h += '<a class="subj" href="#a/' + a.id + '"><span class="code mono">' + a.id.toUpperCase() + '</span><span class="nm"><b>' + esc(L(a).t) + '</b><small>' + s.n + ' ' + tx('lessons') + (s.best != null ? ', ' + tx('exam').toLowerCase() + ' ' + Math.round(s.best * 100) + ' %' : '') + '</small></span>' +
+          '<span class="st">' + (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : '<span class="tag">' + s.d + '/' + s.n + '</span>') + '<span class="bar"><i style="width:' + (s.d / s.n * 100) + '%;background:' + c.col + '"></i></span></span></a>';
+      });
+      h += '</section>';
+    });
+    v.innerHTML = h;
+  }
+  function vSubject(v, id) {
+    var a = D.assig.find(function (x) { return x.id === id; }); if (!a) return vCareer(v);
+    var c = courseOf(id), s = aStats(a);
+    var h = '<div class="crumbs"><a href="#carrera">' + tx('career') + '</a> › <span>' + tx('course') + ' ' + c.n + ' · ' + esc(L(c).t) + '</span></div>' +
+      '<div class="row" style="align-items:flex-start"><div style="flex:1"><span class="tag" style="background:' + c.bg + ';color:' + c.col + '">' + a.id.toUpperCase() + ', ' + CREDITS + ' ' + tx('credits') + '</span><h1>' + esc(L(a).t) + '</h1><p class="lead">' + esc(L(a).d) + '</p></div>' +
+      '<div class="ring" style="--p:' + Math.round(s.d / Math.max(1, s.n) * 100) + '"><b>' + Math.round(s.d / Math.max(1, s.n) * 100) + '%</b></div></div><div class="lessons">';
+    a.l.filter(visible).forEach(function (lid, i) {
+      var l = D.lessons[lid], dn = isDone(lid);
+      h += '<a class="ls ' + (dn ? 'done' : '') + '" href="#l/' + lid + '"><span class="dot">' + (dn ? '✓' : i + 1) + '</span><span style="flex:1"><b>' + esc(L(l).t) + '</b><small>' + esc(L(l).s) + '</small></span><span class="tag ' + l.lvl + '">' + tx(l.lvl === 'b' ? 'basic' : 'tech') + '</span></a>';
+    });
+    var nq = a.l.filter(visible).reduce(function (n, lid) { return n + D.lessons[lid].q.length; }, 0);
+    h += '</div><div class="card" style="border-left-color:' + c.col + ';margin-top:14px"><div class="row"><div style="flex:1"><b>' + tx('exam') + '</b> · <span class="muted">' + nq + ' ' + tx('q').toLowerCase() + 's, ' + (ST.lang === 'es' ? 'se aprueba con un 70 %' : 's’aprova amb un 70 %') + '</span>' +
+      (s.best != null ? '<div class="muted" style="font-size:13px">' + (ST.lang === 'es' ? 'Mejor nota' : 'Millor nota') + ': ' + Math.round(s.best * 100) + ' %</div>' : '') + '</div>' +
+      (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : '') + '<a class="btn sm" href="#ex/' + a.id + '">' + tx('examGo') + '</a></div></div>';
+    v.innerHTML = h;
+  }
+
+  // ---------- LLIÇÓ ----------
+  var CUR = null; // lliçó oberta (context de l'assistent)
+  function vLesson(v, id) {
+    var l = D.lessons[id]; if (!l) return vCareer(v);
+    CUR = id; ST.last = id; save(true);
+    var a = assigOf(id), c = courseOf(a.id), T = L(l), used = {}, ord = D.order.filter(visible), ix = ord.indexOf(id);
+    var h = '<article class="lesson"><div class="crumbs"><a href="#carrera">' + tx('course') + ' ' + c.n + '</a> › <a href="#a/' + a.id + '">' + esc(L(a).t) + '</a></div>' +
+      '<div class="row"><span class="tag ' + l.lvl + '">' + tx(l.lvl === 'b' ? 'basic' : 'tech') + '</span>' + (isDone(id) ? '<span class="tag ok">✓ ' + tx('isDone') + '</span>' : '') + '</div>' +
+      '<h1>' + esc(T.t) + '</h1><p class="lead">' + esc(T.s) + '</p>';
+    if (l.pre && l.pre.length) h += '<div class="pre"><span class="muted">' + tx('needs') + '</span>' + l.pre.filter(function (p) { return D.lessons[p]; }).map(function (p) { return '<a href="#l/' + p + '" class="' + (isDone(p) ? 'ok' : '') + '">' + (isDone(p) ? '✓ ' : '') + esc(L(D.lessons[p]).t) + '</a>'; }).join('') + '</div>';
+    if (T.idea) h += '<div class="idea"><b class="lab">' + tx('idea') + '</b>' + inline(T.idea) + '</div>';
+    var paras = T.c || [], figAt = Math.min(1, paras.length);
+    h += '<div class="body">';
+    paras.forEach(function (p, i) {
+      if (i === figAt && l.fig) h += figHtml(l.fig);
+      h += '<p>' + inline(p, used) + '</p>';
+    });
+    if (l.fig && figAt >= paras.length) h += figHtml(l.fig);
+    h += '</div>';
+    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(l.fx) + '</div>';
+    if (T.ex) h += '<div class="box"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
+    if (l.sim) h += '<div id="sim"></div>';
+    if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + tx('vnote') + '</div>';
+    if (T.err && T.err.length) h += '<div class="box err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
+    if (T.rec && T.rec.length) h += '<div class="box rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
+    // preguntes de comprovació
+    if (l.q.length) { h += '<h2>' + tx('check') + '</h2>'; l.q.forEach(function (q, i) { h += quizHtml(id, i, l.q.length); }); }
+    var after = D.order.filter(function (x) { return visible(x) && (D.lessons[x].pre || []).indexOf(id) >= 0; });
+    if (after.length) h += '<div class="pre" style="margin-top:14px"><span class="muted">' + tx('usedIn') + '</span>' + after.map(function (p) { return '<a href="#l/' + p + '">' + esc(L(D.lessons[p]).t) + '</a>'; }).join('') + '</div>';
+    if (T.font) h += '<div class="box src"><h3>' + tx('source') + '</h3>' + inline(T.font) + '</div>';
+    h += '<div class="row" style="margin:14px 0"><button class="btn sec sm" data-ask="simpler">' + tx('simpler') + '</button><button class="btn sec sm" data-ask="example">' + tx('exampleBtn') + '</button>' +
+      (isDone(id) ? '' : '<span class="sp"></span><button class="btn sm" id="mk">' + tx('markDone') + '</button>') + '</div>';
+    h += '<div class="lnav">' + (ix > 0 ? '<a class="btn sec" href="#l/' + ord[ix - 1] + '">' + tx('prev') + '</a>' : '<span style="flex:1"></span>') + (ix < ord.length - 1 ? '<a class="btn" href="#l/' + ord[ix + 1] + '">' + tx('nextL') + '</a>' : '') + '</div>';
+    h += '<div class="askbar"><button class="btn askbtn" data-ask="open">' + IC.ask.replace('<svg', '<svg width="18" height="18"') + tx('askBtn') + '</button></div></article>';
+    v.innerHTML = h;
+    if (l.sim && window.SIM) SIM.mount(l.sim, $('#sim'), ST.lang);
+    var mk = $('#mk'); if (mk) mk.onclick = function () { markDone(id); toast(tx('isDone')); vLesson(v, id); };
+    bindQuiz(v, function (key, ok) { grade(key, ok); save(); var all = $$('.quiz', v).every(function (q) { return q.dataset.answered; }); if (all && !isDone(id)) { markDone(id); var b = $('#mk'); if (b) b.outerHTML = '<span class="tag ok">✓ ' + tx('isDone') + '</span>'; } });
+  }
+  function fxHtml(f) {
+    // compon la fórmula com en un llibre: lletres soles (variables) en cursiva
+    // majúscules, gregues i lletres amb subíndex: sempre variables; minúscules soles només al costat d'un operador
+    return esc(f).replace(/(^|[^\p{L}\p{N}&;#°])((?:Δ)?(?:[A-Zρηλνφ]|[a-zA-Z][₀-₉]+))(?![\p{L}\p{N}])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; })
+      .replace(/([=·×+−*(]\s?)([a-z])(?![\p{L}\p{N}/])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; });
+  }
+  function figHtml(fid) {
+    var r = FIG.render(fid, ST.lang); if (!r || !r.svg) return '';
+    return '<figure class="fig">' + r.svg + (r.cap ? '<figcaption>' + esc(r.cap) + '</figcaption>' : '') + '</figure>';
+  }
+  function quizHtml(lid, i, tot, label) {
+    var q = D.lessons[lid].q[i], Q = L(q), order = shuffle(Q.o.map(function (_, k) { return k; }));
+    return '<div class="quiz" data-k="' + lid + '.' + i + '"><div class="qn">' + (label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)) + '</div><div class="qq">' + inline(Q.q) + '</div>' +
+      order.map(function (k) { return '<button class="opt" data-o="' + k + '">' + inline(Q.o[k]) + '</button>'; }).join('') + '<div class="fb"></div></div>';
+  }
+  function bindQuiz(root, onAns) {
+    $$('.quiz', root).forEach(function (qz) {
+      $$('.opt', qz).forEach(function (b) {
+        b.onclick = function () {
+          if (qz.dataset.answered) return;
+          var k = qz.dataset.k, lid = k.split('.')[0], q = D.lessons[lid].q[+k.split('.')[1]], ok = +b.dataset.o === q.a;
+          qz.dataset.answered = ok ? 'ok' : 'ko';
+          $$('.opt', qz).forEach(function (o) { o.disabled = true; if (+o.dataset.o === q.a) o.classList.add('ok'); });
+          if (!ok) b.classList.add('ko');
+          $('.fb', qz).innerHTML = '<div class="expl ' + (ok ? '' : 'ko') + '"><b>' + (ok ? '✓ ' + tx('correct') : '✗ ' + tx('wrong')) + '.</b> ' + inline(L(q).e) + '</div>';
+          if (onAns) onAns(k, ok, qz);
+        };
+      });
+    });
+  }
+
+  // ---------- SESSIÓ DIÀRIA ----------
+  function vSession(v, free) {
+    var keys = free ? shuffle(Object.keys(ST.cards).filter(function (k) { var lid = k.split('.')[0]; return D.lessons[lid] && visible(lid) && D.lessons[lid].q[+k.split('.')[1]]; })).slice(0, SESSION_Q) : dueCards().slice(0, SESSION_Q);
+    var nx = nextLesson(), i = 0, okN = 0, wrong = [];
+    function head(lbl) { return '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + tx('sessT') + '</span></div><div class="sess-top"><b>' + lbl + '</b><div class="bar"><i style="width:' + (keys.length ? i / keys.length * 100 : 100) + '%"></i></div><span class="mono muted" style="font-size:12px">' + Math.min(i + 1, keys.length) + '/' + keys.length + '</span></div>'; }
+    function step() {
+      if (i >= keys.length) return end();
+      var k = keys[i], lid = k.split('.')[0], qi = +k.split('.')[1], l = D.lessons[lid];
+      v.innerHTML = head(tx('sessRev')) + quizHtml(lid, qi, 0, esc(L(l).t)) + '<div class="row" id="nx" hidden><a class="btn sec sm" href="#l/' + lid + '">' + tx('revisit') + '</a><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
+      bindQuiz(v, function (kk, ok) {
+        grade(kk, ok); save(); if (ok) okN++; else if (wrong.indexOf(kk) < 0 && !free) { wrong.push(kk); keys.push(kk); }
+        $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; $('#go').focus();
+      });
+    }
+    function end() {
+      var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; if (!free) ST.days[dk].s = 1; save();
+      var h = '<div class="card done-box"><div class="big">' + (keys.length ? okN + '/' + keys.length : '✓') + '</div><p>' + esc(keys.length ? tx('sessScore') : tx('sessNone')) + '</p><p class="muted">🔥 ' + streak() + ' ' + tx('streak') + '</p></div>';
+      if (nx && !free) {
+        var l = D.lessons[nx];
+        h += '<div class="sec-t">' + tx('sessNew') + '</div><a class="card link" href="#l/' + nx + '"><b>' + esc(L(l).t) + '</b><div class="muted">' + esc(L(l).s) + '</div></a><a class="btn big" href="#l/' + nx + '">' + tx('goLesson') + '</a>';
+      }
+      h += '<div class="row" style="margin-top:12px"><a class="btn sec" href="#avui">' + tx('backHome') + '</a>' + (Object.keys(ST.cards).length ? '<a class="btn sec" href="#lliure">' + tx('reviewAll') + '</a>' : '') + '</div>';
+      v.innerHTML = '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + tx('sessEnd') + '</span></div>' + h;
+    }
+    step();
+  }
+
+  // ---------- EXAMEN ----------
+  function vExam(v, aid) {
+    var a = D.assig.find(function (x) { return x.id === aid; }); if (!a) return vCareer(v);
+    var keys = []; a.l.filter(visible).forEach(function (lid) { D.lessons[lid].q.forEach(function (_, i) { keys.push(lid + '.' + i); }); });
+    keys = shuffle(keys); var i = 0, ok = 0;
+    function step() {
+      if (i >= keys.length) return end();
+      var k = keys[i], lid = k.split('.')[0];
+      v.innerHTML = '<div class="crumbs"><a href="#a/' + aid + '">' + esc(L(a).t) + '</a> › <span>' + tx('exam') + '</span></div><div class="sess-top"><b>' + tx('exam') + '</b><div class="bar"><i style="width:' + i / keys.length * 100 + '%"></i></div><span class="mono muted" style="font-size:12px">' + (i + 1) + '/' + keys.length + '</span></div>' +
+        quizHtml(lid, +k.split('.')[1], 0, esc(L(D.lessons[lid]).t)) + '<div class="row" id="nx" hidden><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
+      bindQuiz(v, function (kk, r) { grade(kk, r); if (r) ok++; $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; });
+    }
+    function end() {
+      var p = keys.length ? ok / keys.length : 0, e = ST.exams[aid] || { best: 0 };
+      e.best = Math.max(e.best || 0, p); e.ts = Date.now(); ST.exams[aid] = e; save();
+      v.innerHTML = '<div class="crumbs"><a href="#a/' + aid + '">' + esc(L(a).t) + '</a> › <span>' + tx('examRes') + '</span></div><div class="card done-box"><div class="big">' + Math.round(p * 100) + ' %</div><p><b>' + ok + '/' + keys.length + '</b></p><p>' + esc(p >= PASS ? tx('examPass') : tx('examFail')) + '</p></div>' +
+        '<div class="row"><a class="btn sec" href="#a/' + aid + '">' + esc(L(a).t) + '</a><span class="sp"></span><a class="btn" href="#ex/' + aid + '" onclick="setTimeout(function(){dispatchEvent(new HashChangeEvent(\'hashchange\'))},0)">' + tx('retry') + '</a></div>';
+    }
+    step();
+  }
+
+  // ---------- GLOSSARI ----------
+  var gFilter = '';
+  function vGloss(v, letter, hl) {
+    var list = D.glossari.map(function (g, i) { return { i: i, t: g[ST.lang][0], d: g[ST.lang][1], f: g.f, a: g.a }; })
+      .sort(function (x, y) { return norm(x.t).replace(/^[^a-z0-9]+/, '').localeCompare(norm(y.t).replace(/^[^a-z0-9]+/, '')); });
+    function first(t) { var c = norm(t).replace(/^[^a-z0-9]+/, '')[0] || '#'; return /[0-9]/.test(c) ? '#' : c.toUpperCase(); }
+    var letters = []; list.forEach(function (x) { var c = first(x.t); if (letters.indexOf(c) < 0) letters.push(c); });
+    var h = glossTabs('g') + '<h1>' + tx('gTitle') + '</h1><p class="lead">' + list.length + ' ' + (ST.lang === 'es' ? 'términos explicados en lenguaje llano. Toca uno para abrir su lección.' : 'termes explicats en llenguatge planer. Toca’n un per obrir-ne la lliçó.') + '</p>' +
+      '<div class="field" style="margin-bottom:8px"><input id="gf" type="search" placeholder="' + tx('search') + '" value="' + esc(gFilter) + '"></div>' +
+      '<div class="letters">' + letters.map(function (c) { return '<a href="#" data-l="' + c + '">' + c + '</a>'; }).join('') + '</div><div id="gl">';
+    var cur = '';
+    list.forEach(function (x) {
+      var c = first(x.t);
+      if (c !== cur) { cur = c; h += '<div class="sec-t" id="L-' + c + '">' + c + '</div>'; }
+      var les = D.lessons[x.f];
+      h += '<div class="term' + (hl === x.i ? ' hl' : '') + '" id="t-' + x.i + '" data-s="' + esc(norm(x.t + ' ' + x.d)) + '"><b>' + esc(x.t) + '</b><p>' + inline(x.d) + '</p><div class="row">' +
+        (les ? '<a href="#l/' + x.f + '">' + tx('gOpen') + ': ' + esc(L(les).t) + '</a>' : '') + '<span class="sp"></span><a href="#" data-askg="' + x.i + '">' + tx('gAsk') + '</a></div></div>';
+    });
+    v.innerHTML = h + '</div>';
+    var gf = $('#gf');
+    function filt() { gFilter = gf.value; var q = norm(gf.value.trim()); $$('.term', v).forEach(function (t) { t.hidden = q && t.dataset.s.indexOf(q) < 0; }); $$('#gl .sec-t', v).forEach(function (s) { var n = s.nextElementSibling, any = false; while (n && n.classList.contains('term')) { if (!n.hidden) any = true; n = n.nextElementSibling; } s.hidden = !any; }); }
+    gf.oninput = filt; filt();
+    $$('.letters a', v).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var t = $('#L-' + CSS.escape(a.dataset.l)); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 110, behavior: 'smooth' }); }; });
+    if (hl != null) setTimeout(function () { var t = $('#t-' + hl); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 120 }); }, 30);
+  }
+
+  // ---------- CERCA ----------
+  function vSearch(v, q) {
+    $('#q').value = q;
+    var nq = norm(q).trim(), words = nq.split(/\s+/).filter(function (w) { return w.length > 1; });
+    var res = [];
+    if (words.length) {
+      D.order.forEach(function (id) {
+        if (!visible(id)) return;
+        var l = D.lessons[id], T = L(l), title = norm(T.t), body = norm([T.s, T.idea, (T.c || []).join(' '), T.ex, (T.err || []).join(' '), (T.rec || []).join(' '), l.fx].join(' ')), sc = 0;
+        words.forEach(function (w) { if (title.indexOf(w) >= 0) sc += 10; var m = body.split(w).length - 1; sc += Math.min(m, 6); });
+        if (title.indexOf(nq) >= 0) sc += 15;
+        if (words.every(function (w) { return title.indexOf(w) >= 0 || body.indexOf(w) >= 0; })) sc += 5; else sc = 0;
+        if (sc) res.push({ id: id, sc: sc, T: T });
+      });
+      res.sort(function (a, b) { return b.sc - a.sc; });
+    }
+    var gs = words.length ? D.glossari.map(function (g, i) { return { i: i, t: g[ST.lang][0], d: g[ST.lang][1], s: norm(g[ST.lang][0] + ' ' + g[ST.lang][1]) }; }).filter(function (g) { return words.every(function (w) { return g.s.indexOf(w) >= 0; }); })
+      .sort(function (a, b) { return (norm(b.t).indexOf(words[0]) >= 0) - (norm(a.t).indexOf(words[0]) >= 0); }).slice(0, 6) : [];
+    function hi(s) { var o = esc(s); words.forEach(function (w) { o = o.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>'); }); return o; }
+    function snip(T) { var all = [T.s, T.idea].concat(T.c || []).join(' ').replace(/\*\*/g, ''), n = norm(all), p = n.indexOf(words[0]); if (p < 0) return T.s; var st = Math.max(0, p - 60); return (st ? '…' : '') + all.slice(st, st + 170) + '…'; }
+    var h = '<h1>' + tx('results') + ': «' + esc(q) + '»</h1>';
+    if (gs.length) h += '<div class="sec-t">' + tx('gloss') + '</div>' + gs.map(function (g) { return '<a class="res" href="#g/' + g.i + '" style="border-left-color:var(--warn)"><b>' + hi(g.t) + '</b><p>' + hi(g.d) + '</p></a>'; }).join('');
+    if (res.length) h += '<div class="sec-t">' + tx('lessons') + '</div>' + res.slice(0, 30).map(function (r) { var a = assigOf(r.id); return '<a class="res" href="#l/' + r.id + '" style="border-left-color:' + courseOf(a.id).col + '"><b>' + hi(r.T.t) + '</b> <span class="muted" style="font-size:12px">' + esc(L(a).t) + '</span><p>' + hi(snip(r.T)) + '</p></a>'; }).join('');
+    if (!res.length && !gs.length) h += '<div class="card">' + tx('noRes') + '</div>';
+    h += '<div class="card" style="border-left-color:var(--warn)"><div class="row"><span style="flex:1">' + (ST.lang === 'es' ? '¿No es lo que buscabas?' : 'No és el que buscaves?') + '</span><button class="btn sm" data-askq="' + esc(q) + '">' + tx('askThis') + '</button></div></div>';
+    v.innerHTML = h;
+  }
+
+  // ---------- ASSISTENT ----------
+  var CHAT = [], chatCtx = null, busy = false;
+  function sysPrompt() {
+    var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');
+    var base = (ST.lang === 'es'
+      ? 'Eres el tutor del «Compendio de Ingeniería Térmica», la herramienta personal de aprendizaje de un responsable técnico de un distribuidor técnico de climatización (HVAC): subestaciones y redes de calor, ACS, hidráulica, válvulas (PICV, equilibrado), bombas, contadores de energía (Kamstrup, Zenner), Modbus/M-Bus/BACnet, regulación y normativa española (RITE, CTE, RD 487/2022, RD 736/2020).\nResponde SIEMPRE en castellano.'
+      : 'Ets el tutor del «Compendi d’Enginyeria Tèrmica», l’eina personal d’aprenentatge d’un responsable tècnic d’un distribuïdor tècnic de climatització (HVAC): subestacions i xarxes de calor, ACS, hidràulica, vàlvules (PICV, equilibrat), bombes, comptadors d’energia (Kamstrup, Zenner), Modbus/M-Bus/BACnet, regulació i normativa espanyola (RITE, CTE, RD 487/2022, RD 736/2020).\nRespon SEMPRE en català.') +
+      '\nRules: plain, friendly language; short sentences; explain any jargon the first time; prefer a concrete everyday analogy and a numeric example from a real installation when useful; give units. Keep answers short (max ~180 words) unless the user asks for more. If a value depends on a standard or manufacturer, say it is indicative and should be checked. Never invent product codes or prices. Use simple markdown only (**bold**, lists). ' +
+      'If one or more lessons of the manual are relevant, end your answer with a last line exactly like [[id1,id2]] using ids from this index (max 3), otherwise nothing.\n\nINDEX OF LESSONS:\n' + idx;
+    var blocks = [{ type: 'text', text: base, cache_control: { type: 'ephemeral' } }];
+    if (chatCtx && D.lessons[chatCtx]) {
+      var l = D.lessons[chatCtx], T = L(l);
+      blocks.push({ type: 'text', text: 'The user is reading this lesson (' + chatCtx + '):\nTITLE: ' + T.t + '\n' + T.s + '\nIDEA: ' + T.idea + '\n' + (T.c || []).join('\n') + (l.fx ? '\nFORMULA: ' + l.fx : '') + (T.ex ? '\nEXAMPLE: ' + T.ex : '') + '\nCOMMON ERRORS: ' + (T.err || []).join(' | '), cache_control: { type: 'ephemeral' } });
+    }
+    return blocks;
+  }
+  function md(s) {
+    var lines = String(s).split('\n'), out = '', inL = false;
+    lines.forEach(function (ln) {
+      var m = ln.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)/);
+      if (m) { if (!inL) { out += '<ul>'; inL = true; } out += '<li>' + inline(m[1].replace(/^#+\s*/, '')) + '</li>'; return; }
+      if (inL) { out += '</ul>'; inL = false; }
+      if (ln.trim()) out += '<p>' + inline(ln.replace(/^#+\s*/, '')) + '</p>';
+    });
+    if (inL) out += '</ul>';
+    return out;
+  }
+  function renderMsg(m) {
+    if (m.role === 'user') return '<div class="msg u">' + esc(m.text) + '</div>';
+    var txt = m.text, rel = [], mm = txt.match(/\[\[([^\]]+)\]\]\s*$/);
+    if (mm) { txt = txt.slice(0, mm.index); rel = mm[1].split(/[,\s]+/).filter(function (x) { return D.lessons[x]; }); }
+    return '<div class="msg a">' + md(txt) + (rel.length ? '<div class="links">' + rel.map(function (r) { return '<a href="#l/' + r + '">' + esc(L(D.lessons[r]).t) + '</a>'; }).join('') + '</div>' : '') + '</div>';
+  }
+  function chatBody(el) {
+    var h = '<div class="msg sys">' + esc(chatCtx && D.lessons[chatCtx] ? tx('chatCtx') + ': «' + L(D.lessons[chatCtx]).t + '»' : tx('chatHi')) + '</div>' + CHAT.map(renderMsg).join('');
+    if (busy) h += '<div class="msg a typing"><span></span><span></span><span></span></div>';
+    el.innerHTML = h; el.scrollTop = el.scrollHeight;
+  }
+  function suggestions() {
+    if (chatCtx && D.lessons[chatCtx]) {
+      var t = L(D.lessons[chatCtx]).t;
+      return ST.lang === 'es' ? ['Explícame «' + t + '» como si no supiera nada', 'Pon un ejemplo real de obra', '¿Qué error es el más típico?', '¿Cómo se lo explico a un cliente?'] : ['Explica’m «' + t + '» com si no en sabés res', 'Posa-hi un exemple real d’obra', 'Quin és l’error més típic?', 'Com ho explico a un client?'];
+    }
+    return ST.lang === 'es' ? ['¿Qué diferencia hay entre una PICV y una válvula de equilibrado?', '¿Por qué una caldera de condensación necesita retorno frío?', '¿Qué es el Unit ID en Modbus TCP?', '¿Cómo funciona una subestación de vivienda?'] : ['Quina diferència hi ha entre una PICV i una vàlvula d’equilibrat?', 'Per què una caldera de condensació necessita el retorn fred?', 'Què és el Unit ID a Modbus TCP?', 'Com funciona una subestació d’habitatge?'];
+  }
+  function chatUI(host, inModal) {
+    host.innerHTML = '<div class="chat" id="chat"></div><div class="sugg" id="sugg">' + (CHAT.length ? '' : suggestions().map(function (s) { return '<button>' + esc(s) + '</button>'; }).join('')) + '</div>' +
+      '<form class="chat-in" id="cf"><textarea id="ci" rows="1" placeholder="' + tx('chatPh') + '"></textarea><button class="btn" type="submit">' + tx('send') + '</button></form>';
+    var el = $('#chat', host), ci = $('#ci', host);
+    chatBody(el);
+    $$('#sugg button', host).forEach(function (b) { b.onclick = function () { ci.value = b.textContent; send(); }; });
+    ci.addEventListener('input', function () { ci.style.height = 'auto'; ci.style.height = Math.min(120, ci.scrollHeight) + 'px'; });
+    ci.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); send(); } });
+    $('#cf', host).onsubmit = function (e) { e.preventDefault(); send(); };
+    function send() {
+      var t = ci.value.trim(); if (!t || busy) return;
+      ci.value = ''; ci.style.height = 'auto'; var sg = $('#sugg', host); if (sg) sg.innerHTML = '';
+      CHAT.push({ role: 'user', text: t }); busy = true; chatBody(el);
+      ask().then(function (r) { CHAT.push({ role: 'assistant', text: r }); }).catch(function (e) { console.warn(e); CHAT.push({ role: 'assistant', text: tx('chatErr') }); CHAT.pop(); CHAT.push({ role: 'assistant', text: tx('chatErr'), err: 1 }); })
+        .then(function () { busy = false; chatBody(el); });
+    }
+    if (!inModal) setTimeout(function () { ci.focus(); }, 50);
+    host._send = function (t) { ci.value = t; send(); };
+  }
+  function ask() {
+    var msgs = CHAT.filter(function (m) { return !m.err; }).slice(-12).map(function (m) { return { role: m.role, content: m.text }; });
+    return callAPI(sysPrompt(), msgs, 1200);
+  }
+  function openChat(ctx, preset) {
+    closePop();
+    if (ctx !== chatCtx) { chatCtx = ctx; CHAT = []; }
+    var ov = document.createElement('div'); ov.className = 'ov';
+    ov.innerHTML = '<div class="modal" role="dialog" aria-modal="true"><div class="modal-h"><b>' + tx('chatT') + '</b><button aria-label="×">×</button></div><div id="mc" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>';
+    document.body.appendChild(ov); document.body.style.overflow = 'hidden';
+    function close() { ov.remove(); document.body.style.overflow = ''; document.removeEventListener('keydown', k); }
+    function k(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', k);
+    $('.modal-h button', ov).onclick = close; ov.onclick = function (e) { if (e.target === ov) close(); };
+    ov.addEventListener('click', function (e) { if (e.target.closest('a[href^="#"]')) close(); });
+    var host = $('#mc', ov); chatUI(host, true);
+    if (preset) host._send(preset);
+  }
+  function vAsk(v) {
+    chatCtx = null;
+    v.innerHTML = '<div class="seg"><a href="#consulta">' + tx('anTab') + '</a><a href="#pregunta" class="on">' + tx('freeTab') + '</a></div><h1>' + tx('chatT') + '</h1><div class="card" style="padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:60vh" id="ah"></div>';
+    chatUI($('#ah'), false);
+  }
+
+  // ---------- popover del glossari ----------
+  var POP = null;
+  function closePop() { if (POP) { POP.remove(); POP = null; } }
+  function showPop(a) {
+    closePop();
+    var g = D.glossari[+a.dataset.g], G = g[ST.lang], les = D.lessons[g.f];
+    var p = document.createElement('div'); p.className = 'pop';
+    p.innerHTML = '<b>' + esc(G[0]) + '</b><p>' + inline(G[1]) + '</p><div class="row">' + (les && g.f !== CUR ? '<a href="#l/' + g.f + '">' + tx('gOpen') + '</a>' : '') + '<span class="sp"></span><a href="#" data-askg="' + a.dataset.g + '">' + tx('gAsk') + '</a></div>';
+    document.body.appendChild(p); POP = p;
+    var r = a.getBoundingClientRect(), w = p.offsetWidth, x = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), y = r.bottom + 8;
+    if (y + p.offsetHeight > innerHeight - 70) y = Math.max(8, r.top - p.offsetHeight - 8);
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+  }
+  function onDocClick(e) {
+    var t = e.target;
+    var gl = t.closest('a.gl'); if (gl) { e.preventDefault(); showPop(gl); return; }
+    var ag = t.closest('[data-askg]'); if (ag) { e.preventDefault(); var g = D.glossari[+ag.dataset.askg]; closePop(); openChat(CUR && location.hash.indexOf('#l/') === 0 ? CUR : null, (ST.lang === 'es' ? 'Explícame qué es «' : 'Explica’m què és «') + g[ST.lang][0] + (ST.lang === 'es' ? '» con un ejemplo práctico.' : '» amb un exemple pràctic.')); return; }
+    var aq = t.closest('[data-askq]'); if (aq) { openChat(null, aq.dataset.askq); return; }
+    var ak = t.closest('[data-ask]'); if (ak) {
+      var m = ak.dataset.ask, ttl = CUR ? L(D.lessons[CUR]).t : '';
+      openChat(CUR, m === 'simpler' ? (ST.lang === 'es' ? 'Explícame «' + ttl + '» más fácil, como a alguien que empieza, con una analogía.' : 'Explica’m «' + ttl + '» més fàcil, com a algú que comença, amb una analogia.') : m === 'example' ? (ST.lang === 'es' ? 'Pon un ejemplo real de obra sobre «' + ttl + '», con números.' : 'Posa un exemple real d’obra sobre «' + ttl + '», amb números.') : null);
+      return;
+    }
+    var vd = t.closest('.vid'); if (vd && !vd.querySelector('iframe')) {
+      vd.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vd.dataset.v) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>'; return;
+    }
+    if (POP && !t.closest('.pop')) closePop();
+  }
+
+  // ---------- API comuna ----------
+  function callAPI(system, messages, maxTok) {
+    function tryM(i) {
+      return fetch(API + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODELS[i], max_tokens: maxTok || 1200, system: system, messages: messages }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw Object.assign(new Error((j.error && j.error.message) || j.error || ('HTTP ' + r.status)), { st: r.status }); return j; }); })
+        .then(function (j) { if (j.stop_reason === 'max_tokens') throw new Error(ST.lang === 'es' ? 'Respuesta cortada: consulta demasiado larga.' : 'Resposta tallada: consulta massa llarga.'); return (j.content || []).map(function (c) { return c.text || ''; }).join('').trim(); })
+        .catch(function (e) { if (i + 1 < MODELS.length && !/cortada|tallada/.test(e.message)) return tryM(i + 1); throw e; });
+    }
+    return tryM(0);
+  }
+
+  // ---------- FÓRMULES ----------
+  var fCat = '';
+  function glossTabs(cur) {
+    return '<div class="seg"><a href="#glossari" class="' + (cur === 'g' ? 'on' : '') + '">' + tx('terms') + '</a><a href="#formules" class="' + (cur === 'f' ? 'on' : '') + '">' + tx('formulas') + '</a></div>';
+  }
+  function vFormules(v) {
+    var F = window.FORMULES, es = ST.lang === 'es', li = es ? 1 : 0;
+    var h = glossTabs('f') + '<h1>' + tx('formulas') + '</h1><p class="lead">' + F.list.length + ' ' + (es ? 'fórmulas con sus variables, unidades y un ejemplo. «Calcula» abre la calculadora.' : 'fórmules amb les seves variables, unitats i un exemple. «Calcula» obre la calculadora.') + '</p>' +
+      '<div class="field" style="margin-bottom:8px"><input id="ff" type="search" placeholder="' + (es ? 'Busca: caudal, Kv, radiador…' : 'Cerca: cabal, Kv, radiador…') + '"></div><div class="filters"><button class="chip' + (fCat ? '' : ' on') + '" data-c="">' + tx('all') + '</button>' +
+      F.cats.map(function (c) { return '<button class="chip' + (fCat === c[0] ? ' on' : '') + '" data-c="' + c[0] + '">' + esc(c[1 + li]) + '</button>'; }).join('') + '</div><div id="fl">';
+    F.cats.forEach(function (c) {
+      var items = F.list.filter(function (f) { return f.c === c[0]; }); if (!items.length) return;
+      h += '<div class="sec-t" data-cat="' + c[0] + '">' + esc(c[1 + li]) + '</div>';
+      items.forEach(function (f) {
+        var les = D.lessons[f.l], s = norm(f.n.join(' ') + ' ' + f.f + ' ' + f.v.map(function (x) { return x.join(' '); }).join(' ') + ' ' + f.ex.join(' '));
+        h += '<div class="fcard" data-cat="' + c[0] + '" data-s="' + esc(s) + '"><div class="row"><b style="flex:1">' + esc(f.n[li]) + '</b>' + (f.sim ? '<a class="btn sec sm" href="#l/' + f.l + '/sim">' + (es ? 'Calcula' : 'Calcula') + '</a>' : '') + '</div>' +
+          '<div class="fx">' + fxHtml(f.f) + '</div>' +
+          (f.v.length ? '<table class="vt">' + f.v.map(function (x) { return '<tr><td class="mono">' + esc(x[0]) + '</td><td>' + esc(x[1 + li]) + '</td><td class="mono muted">' + esc(x[3] || '') + '</td></tr>'; }).join('') + '</table>' : '') +
+          '<p class="fex"><span class="muted">' + (es ? 'Ejemplo' : 'Exemple') + ':</span> ' + esc(f.ex[li]) + '</p>' + (les ? '<a class="flink" href="#l/' + f.l + '">' + tx('gOpen') + ': ' + esc(L(les).t) + '</a>' : '') + '</div>';
+      });
+    });
+    v.innerHTML = h + '</div>';
+    var ff = $('#ff');
+    function filt() {
+      var q = norm(ff.value.trim());
+      $$('.fcard', v).forEach(function (c) { c.hidden = (fCat && c.dataset.cat !== fCat) || (q && c.dataset.s.indexOf(q) < 0); });
+      $$('#fl .sec-t', v).forEach(function (s) { s.hidden = !$$('.fcard[data-cat="' + s.dataset.cat + '"]', v).some(function (c) { return !c.hidden; }); });
+    }
+    ff.oninput = filt;
+    $$('.filters .chip', v).forEach(function (b) { b.onclick = function () { fCat = b.dataset.c; $$('.filters .chip', v).forEach(function (x) { x.classList.toggle('on', x === b); }); filt(); }; });
+    filt();
+  }
+
+  // ---------- CONSULTA (analitza un correu) ----------
+  var CS_KEY = 'lkn-manual-cases', CASE = null, FILES = [];
+  function loadCases() { try { return JSON.parse(localStorage.getItem(CS_KEY)) || []; } catch (e) { return []; } }
+  function saveCases(a) { try { localStorage.setItem(CS_KEY, JSON.stringify(a.slice(0, 25))); } catch (e) {} }
+  function consultSys() {
+    var idx = D.order.map(function (id) { return id + ': ' + L(D.lessons[id]).t; }).join('\n');
+    var fx = (window.FORMULES ? window.FORMULES.list : []).map(function (f) { return '- ' + f.n[0] + ': ' + f.f; }).join('\n');
+    var base = 'You help a technical manager at a Spanish HVAC distributor (hydronics, district-heating substations, PICV and balancing valves, pumps, DHW, energy meters such as Kamstrup/Zenner, Modbus/M-Bus/BACnet, Spanish regulations RITE/CTE/RD 487/2022/RD 736/2020) answer technical enquiries from customers (installers, engineers, maintenance companies).\n' +
+      'Given an enquiry (email text and optional attachments), produce ONLY a JSON object, no markdown fences, with this shape:\n' +
+      '{"assumpte": short title (max 8 words), "idioma": language code of the enquiry (ca|es|en|fr|pt), "resum": what the customer really needs, 1-2 sentences, "preguntes": [each concrete question asked], ' +
+      '"conceptes": [{"nom": concept name, "perque": why it matters to answer this enquiry (1 sentence), "explicacio": plain-language explanation for someone learning (2-4 short sentences, with a number or analogy if useful), "llico": the most relevant lesson id from the INDEX or ""}], ' +
+      '"calculs": [{"que": what is checked, "formula": formula used, "resultat": result with units, "suposits": assumptions made}], "falta": [missing data to give a reliable answer, phrased as a question to the customer], ' +
+      '"alertes": [risks, regulation points, things to verify with the manufacturer], "resposta": {"assumpte": reply subject, "cos": full reply email body}}\n' +
+      'Rules: 3-6 concepts, ordered from basic to advanced, only those really needed to answer. Do the useful calculations with real numbers from the enquiry. ' +
+      'NEVER invent product codes, prices, stock, delivery dates or manufacturer data: write [PENDENT: ...] placeholders instead. If data is missing, the reply must politely ask for it and may give a provisional orientation stating assumptions. ' +
+      'The reply: professional, friendly, concise, structured with short paragraphs or a short list, in the SAME language as the enquiry unless told otherwise; end with a closing and the signature given (or just the closing). ' +
+      'All other fields (resum, conceptes, calculs, falta, alertes) must be written in ' + (ST.lang === 'es' ? 'Spanish' : 'Catalan') + ', plain language.\n\nINDEX OF LESSONS (id: title):\n' + idx + '\n\nFORMULAS AVAILABLE:\n' + fx;
+    return [{ type: 'text', text: base, cache_control: { type: 'ephemeral' } }];
+  }
+  function fileToBlock(f) {
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () {
+        var b64 = String(r.result).split(',')[1], mt = f.type || '';
+        if (mt === 'application/pdf') res({ type: 'document', source: { type: 'base64', media_type: mt, data: b64 }, title: f.name });
+        else if (/^image\/(png|jpeg|gif|webp)$/.test(mt)) res({ type: 'image', source: { type: 'base64', media_type: mt, data: b64 } });
+        else rej(new Error(f.name + ': ' + (ST.lang === 'es' ? 'formato no admitido (PDF o imagen)' : 'format no admès (PDF o imatge)')));
+      };
+      r.onerror = function () { rej(r.error); }; r.readAsDataURL(f);
+    });
+  }
+  function parseJSON(txt) {
+    var s = txt.replace(/^```(?:json)?/i, '').replace(/```\s*$/, '').trim(), a = s.indexOf('{'), b = s.lastIndexOf('}');
+    return JSON.parse(s.slice(a, b + 1));
+  }
+  function vConsulta(v) {
+    var es = ST.lang === 'es', cases = loadCases();
+    var h = '<div class="seg"><a href="#consulta" class="on">' + tx('anTab') + '</a><a href="#pregunta">' + tx('freeTab') + '</a></div>' +
+      '<h1>' + tx('anT') + '</h1><p class="lead">' + esc(tx('anLead')) + '</p>' +
+      '<div class="card" style="border-left-color:var(--lkn-teal)"><div class="field">' + tx('anMail') + '<textarea id="cm" rows="9" placeholder="' + esc(tx('anPh')) + '"></textarea></div>' +
+      '<div class="field">' + tx('anFiles') + '<input id="cfile" type="file" multiple accept="application/pdf,image/*"><small>' + tx('anFilesH') + '</small></div>' +
+      '<div class="row" style="align-items:flex-end"><div class="field" style="flex:2;min-width:200px;margin:0">' + tx('anNotes') + '<input id="cn" placeholder="' + esc(tx('anNotesPh')) + '"></div>' +
+      '<div class="field" style="flex:1;min-width:120px;margin:0">' + tx('anLang') + '<select id="cl"><option value="">' + tx('anAuto') + '</option><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></div>' +
+      '<button class="btn" id="cgo">' + tx('anGo') + '</button></div></div><div id="cres"></div>';
+    if (cases.length) h += '<div class="sec-t">' + tx('anHist') + '</div><table class="tbl">' + cases.map(function (c, i) { return '<tr><td><a href="#" data-case="' + i + '">' + esc(c.r.assumpte || '—') + '</a></td><td class="num">' + new Date(c.ts).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; }).join('') + '</table><p class="muted" style="font-size:12px">' + esc(tx('anPriv')) + '</p>';
+    v.innerHTML = h;
+    $('#cgo').onclick = run;
+    $$('[data-case]', v).forEach(function (a) { a.onclick = function (e) { e.preventDefault(); var c = loadCases()[+a.dataset.case]; CASE = c; $('#cm').value = c.mail || ''; renderCase(c); $('#cres').scrollIntoView({ behavior: 'smooth' }); }; });
+    if (CASE) { $('#cm').value = CASE.mail || ''; renderCase(CASE); }
+    function run() {
+      var mail = $('#cm').value.trim(), files = Array.prototype.slice.call($('#cfile').files || []);
+      if (!mail && !files.length) { toast(tx('anEmpty')); return; }
+      var big = files.find(function (f) { return f.size > 8e6; }); if (big) { toast(big.name + ': > 8 MB'); return; }
+      var btn = $('#cgo'); btn.disabled = true; $('#cres').innerHTML = '<div class="card"><div class="typing"><span></span><span></span><span></span></div> ' + esc(tx('anWait')) + '</div>';
+      Promise.all(files.map(fileToBlock)).then(function (blocks) {
+        var sig = (ST.sig || '').trim(), notes = $('#cn').value.trim(), lg = $('#cl').value;
+        var txt = 'ENQUIRY:\n' + (mail || '(see attachments)') + (notes ? '\n\nMY NOTES / WHAT I WANT TO ANSWER:\n' + notes : '') + (lg ? '\n\nWrite the reply in: ' + lg : '') + '\n\nSIGNATURE: ' + (sig || '(none)');
+        return callAPI(consultSys(), [{ role: 'user', content: blocks.concat([{ type: 'text', text: txt }]) }], 6000);
+      }).then(function (out) {
+        var r = parseJSON(out), c = { ts: Date.now(), mail: mail, r: r };
+        CASE = c; var a = loadCases(); a.unshift(c); saveCases(a); renderCase(c);
+        $('#cres').scrollIntoView({ behavior: 'smooth' });
+      }).catch(function (e) { $('#cres').innerHTML = '<div class="card" style="border-left-color:var(--imp)">' + esc(tx('chatErr')) + '<br><small class="muted">' + esc(e.message) + '</small></div>'; })
+        .then(function () { btn.disabled = false; });
+    }
+  }
+  function renderCase(c) {
+    var r = c.r || {}, es = ST.lang === 'es', host = $('#cres'); if (!host) return;
+    function list(a) { return (a || []).length ? '<ul>' + a.map(function (x) { return '<li>' + inline(String(x)) + '</li>'; }).join('') + '</ul>' : ''; }
+    var lids = (r.conceptes || []).map(function (k) { return k.llico; }).filter(function (id, i, a) { return D.lessons[id] && a.indexOf(id) === i; });
+    var h = '<div class="sec-t">' + tx('anRes') + '</div><div class="box rec"><h3>' + tx('anSum') + '</h3><p style="margin:0 0 6px">' + inline(r.resum || '') + '</p>' + list(r.preguntes) + '</div>';
+    if ((r.conceptes || []).length) {
+      h += '<div class="box"><h3>' + tx('anConc') + '</h3>' + r.conceptes.map(function (k) {
+        var les = D.lessons[k.llico];
+        return '<div class="conc"><b>' + esc(k.nom) + '</b> <span class="muted">— ' + esc(k.perque || '') + '</span><p>' + inline(k.explicacio || '', {}) + '</p>' + (les ? '<a class="flink" href="#l/' + k.llico + '">' + tx('gOpen') + ': ' + esc(L(les).t) + (isDone(k.llico) ? ' ✓' : '') + '</a>' : '') + '</div>';
+      }).join('') + (lids.length ? '<button class="btn sec sm" id="cfocus" style="margin-top:6px">' + tx('anFocus') + ' (' + lids.length + ')</button>' : '') + '</div>';
+    }
+    if ((r.calculs || []).length) h += '<div class="box" style="border-left-color:var(--warn)"><h3>' + tx('anCalc') + '</h3><table class="vt">' + r.calculs.map(function (k) { return '<tr><td><b>' + esc(k.que) + '</b><div class="mono" style="font-size:13px">' + esc(k.formula || '') + '</div>' + (k.suposits ? '<div class="muted" style="font-size:12.5px">' + esc(k.suposits) + '</div>' : '') + '</td><td class="mono" style="white-space:nowrap;text-align:right"><b>' + esc(k.resultat || '') + '</b></td></tr>'; }).join('') + '</table></div>';
+    if ((r.falta || []).length) h += '<div class="box" style="border-left-color:var(--ret)"><h3>' + tx('anMiss') + '</h3>' + list(r.falta) + '</div>';
+    if ((r.alertes || []).length) h += '<div class="box err"><h3>' + tx('anWarn') + '</h3>' + list(r.alertes) + '</div>';
+    var rs = r.resposta || {};
+    h += '<div class="box" style="border-left-color:var(--lkn-dark)"><h3>' + tx('anReply') + '</h3><div class="field">' + (es ? 'Asunto' : 'Assumpte') + '<input id="rsub" value="' + esc(rs.assumpte || '') + '"></div>' +
+      '<div class="field"><textarea id="rbody" rows="14">' + esc(rs.cos || '') + '</textarea><small>' + esc(tx('anEdit')) + '</small></div>' +
+      '<div class="row"><button class="btn sm" id="rcopy">' + tx('anCopy') + '</button><a class="btn sec sm" id="rmail" href="#">' + tx('anMailto') + '</a></div>' +
+      '<div class="row" style="margin-top:10px"><input id="rref" class="inp" style="flex:1;min-width:180px" placeholder="' + esc(tx('anRefPh')) + '"><button class="btn sec sm" id="rgo">' + tx('anRef') + '</button></div></div>';
+    host.innerHTML = h;
+    var fb = $('#cfocus'); if (fb) fb.onclick = function () { ST.focus = { ids: lids, t: r.assumpte || '', ts: Date.now() }; save(); toast(tx('anFocused')); };
+    function persist() { rs.assumpte = $('#rsub').value; rs.cos = $('#rbody').value; r.resposta = rs; var a = loadCases(); var i = a.findIndex(function (x) { return x.ts === c.ts; }); if (i >= 0) { a[i] = c; saveCases(a); } }
+    $('#rsub').onchange = persist; $('#rbody').onchange = persist;
+    $('#rcopy').onclick = function () { var tt = $('#rbody').value; (navigator.clipboard ? navigator.clipboard.writeText(tt) : Promise.reject()).then(function () { toast(tx('copy')); }).catch(function () { $('#rbody').select(); document.execCommand('copy'); toast(tx('copy')); }); };
+    $('#rmail').onclick = function (e) { e.preventDefault(); location.href = 'mailto:?subject=' + encodeURIComponent($('#rsub').value) + '&body=' + encodeURIComponent($('#rbody').value); };
+    $('#rgo').onclick = function () {
+      var ins = $('#rref').value.trim(); if (!ins) return; var b = this; b.disabled = true;
+      var sys = [{ type: 'text', text: 'You edit technical reply emails for an HVAC distributor. Apply the instruction to the draft. Keep facts, never invent codes, prices or dates (use [PENDENT: ...]). Return ONLY the new email body.', cache_control: { type: 'ephemeral' } }];
+      callAPI(sys, [{ role: 'user', content: 'ORIGINAL ENQUIRY:\n' + (c.mail || '') + '\n\nCURRENT DRAFT:\n' + $('#rbody').value + '\n\nINSTRUCTION: ' + ins }], 3000)
+        .then(function (t) { $('#rbody').value = t; persist(); $('#rref').value = ''; toast(tx('saved')); })
+        .catch(function (e) { toast(tx('chatErr')); }).then(function () { b.disabled = false; });
+    };
+  }
+
+  // ---------- AJUSTOS i SINCRONIA ----------
+  function merge(a, b) {
+    var r = JSON.parse(JSON.stringify(a));
+    Object.keys(b.les || {}).forEach(function (k) { var x = r.les[k], y = b.les[k]; if (!x || (y.done && (!x.done || y.done < x.done))) r.les[k] = y; });
+    Object.keys(b.cards || {}).forEach(function (k) { var x = r.cards[k], y = b.cards[k]; if (!x || (y.ts || 0) > (x.ts || 0)) r.cards[k] = y; });
+    Object.keys(b.exams || {}).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
+    Object.keys(b.days || {}).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
+    if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
+    return r;
+  }
+  function payload() { return { v: 1, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, ts: Date.now() }; }
+  function sync(verbose) {
+    var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
+    var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };
+    return fetch(url, { headers: H, cache: 'no-store' }).then(function (r) {
+      if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.text();
+    }).then(function (t) {
+      var remote = null; try { remote = t ? JSON.parse(t) : null; if (remote && typeof remote.value === 'string') remote = JSON.parse(remote.value); } catch (e) { remote = null; }
+      if (remote && remote.les) { var m = merge(ST, remote); ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; }
+      return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify(payload()) });
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      ST.sync.last = Date.now(); ST.sync.err = ''; save(true); if (verbose) toast(tx('syncOk')); return true;
+    }).catch(function (e) { ST.sync.err = e.message; save(true); if (verbose) toast(tx('syncErr') + ': ' + e.message); return false; });
+  }
+  function vSettings(v) {
+    var s = ST.sync;
+    v.innerHTML = '<h1>' + tx('settings') + '</h1>' +
+      '<div class="card"><div class="field">' + tx('setLang') + '<select id="s-lang"><option value="ca">Català</option><option value="es">Castellano</option></select></div>' +
+      '<div class="field">' + tx('sig') + '<input id="s-sig" value="' + esc(ST.sig || '') + '" placeholder="' + esc(tx('sigH')) + '"></div>' + '<div class="field" style="margin:0">' + tx('setLevel') + '<select id="s-lvl"><option value="0">' + tx('lvlAll') + '</option><option value="1">' + tx('lvlBasic') + '</option></select></div></div>' +
+      '<div class="sec-t">' + tx('sync') + '</div><div class="card"><div class="field">' + tx('syncCode') + '<input id="s-code" autocomplete="off" autocapitalize="none" value="' + esc(s.code) + '"><small>' + tx('syncCodeH') + '</small></div>' +
+      '<div class="field">' + tx('syncTok') + '<input id="s-tok" type="password" autocomplete="off" value="' + esc(s.token) + '"><small>' + tx('syncTokH') + '</small></div>' +
+      '<div class="row"><button class="btn" id="s-sync">' + tx('syncNow') + '</button><span class="muted" style="font-size:13px">' + (s.last ? tx('lastSync') + ': ' + new Date(s.last).toLocaleString(ST.lang === 'es' ? 'es-ES' : 'ca-ES') : tx('syncOff')) + (s.err ? ' · <span style="color:var(--imp)">' + esc(s.err) + '</span>' : '') + '</span></div></div>' +
+      '<div class="sec-t">' + tx('reminder') + '</div><div class="card" style="border-left-color:var(--warn)">' + esc(tx('reminderH')) + '</div>' +
+      '<div class="sec-t">' + tx('install') + '</div><div class="card">' + esc(tx('installH')) + '<div id="inst" style="margin-top:8px"></div></div>' +
+      '<div class="sec-t">' + tx('backup') + '</div><div class="card"><div class="row"><button class="btn sec sm" id="s-exp">' + tx('exp') + '</button><label class="btn sec sm">' + tx('imp') + '<input type="file" id="s-imp" accept=".json,application/json" hidden></label><span class="sp"></span><button class="btn sec sm" id="s-reset" style="color:var(--imp)">' + tx('reset') + '</button></div></div>' +
+      '<div class="sec-t">' + tx('about') + '</div><div class="card" style="border-left-color:var(--text3)"><p style="margin:0 0 6px">' + esc(tx('aboutT')) + '</p><p class="muted mono" style="margin:0;font-size:12px">' + D.order.length + ' ' + tx('lessons') + ' · ' + D.glossari.length + ' termes · v' + D.v + '</p></div>';
+    $('#s-lang').value = ST.lang; $('#s-lvl').value = ST.basic ? '1' : '0';
+    $('#s-sig').onchange = function () { ST.sig = this.value; save(true); toast(tx('saved')); };
+    $('#s-lang').onchange = function () { ST.lang = this.value; save(true); route(); };
+    $('#s-lvl').onchange = function () { ST.basic = this.value === '1'; save(true); toast(tx('saved')); };
+    function keep() { ST.sync.code = $('#s-code').value.trim(); ST.sync.token = $('#s-tok').value.trim(); save(true); }
+    $('#s-code').onchange = keep; $('#s-tok').onchange = keep;
+    $('#s-sync').onclick = function () { keep(); this.disabled = true; var b = this; sync(true).then(function () { b.disabled = false; vSettings(v); chrome('ajustos'); }); };
+    $('#s-exp').onclick = function () { var b = new Blob([JSON.stringify(payload(), null, 1)], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'manual-lkn-progres-' + dayKey() + '.json'; a.click(); };
+    $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); var m = merge(ST, j); ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
+    $('#s-reset').onclick = function () { if (confirm(tx('resetQ'))) { var keepS = ST.sync, lg = ST.lang; ST = blank(); ST.sync = keepS; ST.lang = lg; save(true); route(); } };
+    if (DEFER) { $('#inst').innerHTML = '<button class="btn sm" id="s-inst">' + tx('install') + '</button>'; $('#s-inst').onclick = function () { DEFER.prompt(); DEFER = null; }; }
+  }
+  var DEFER = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); DEFER = e; });
+
+  // ---------- inici ----------
+  function boot() {
+    shell();
+    $('#v').innerHTML = '<div class="card">…</div>';
+    var p = window.MANUAL_DATA ? Promise.resolve(window.MANUAL_DATA) : fetch('data/manual.json').then(function (r) { return r.json(); });
+    p.then(function (d) {
+      D = d; buildTerms();
+      window.addEventListener('hashchange', route); route();
+      if (ST.sync.code && ST.sync.token) sync(false).then(function (ok) { if (ok) { var h = location.hash; if (/^#(avui)?$/.test(h) || h === '') route(); } });
+    }).catch(function (e) { $('#v').innerHTML = '<div class="card">Error carregant el contingut: ' + esc(e.message) + '</div>'; });
+    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && D && ST.sync.code && ST.sync.token) sync(false); });
+  }
+  window.MT = { state: function () { return ST; }, data: function () { return D; }, merge: merge, inline: inline };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

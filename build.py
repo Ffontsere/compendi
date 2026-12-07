@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Construeix data/*.json a partir de src/. Valida referències i formats."""
+import json, os, sys, re
+B = os.path.dirname(os.path.abspath(__file__))
+S = lambda *p: os.path.join(B, 'src', *p)
+J = lambda p: json.load(open(p, encoding='utf-8'))
+
+car = J(S('carrera.json'))
+old = J(S('old_content.json'))
+extra = J(S('old_extra.json'))
+news = [J(S(f)) for f in sorted(os.listdir(S())) if re.match(r'n\d+\.json$', f)]
+
+lessons = {}
+# lliçons antigues
+for f in old['fitxes']:
+    x = extra.get(f['id'], {})
+    L = {'id': f['id'], 'lvl': f['lvl'], 'fx': f.get('fx', ''), 'fig': x.get('fig', ''), 'sim': x.get('sim', ''),
+         'vid': x.get('vid', ''), 'pre': x.get('pre', []), 'real': not f.get('ex'), 'q': []}
+    for lg in ('ca', 'es'):
+        o = f[lg]
+        L[lg] = {'t': o['t'], 's': o['s'], 'idea': x.get(lg, {}).get('idea', ''), 'c': o['c'], 'ex': o['cas'],
+                 'err': o['err'], 'rec': x.get(lg, {}).get('rec', []), 'font': o['font']}
+    lessons[f['id']] = L
+for q in old['preguntes']:
+    lessons[q['f']]['q'].append({'a': q['a'], 'ca': q['ca'], 'es': q['es']})
+# lliçons noves
+for n in news:
+    for l in n['lessons']:
+        assert l['id'] not in lessons, 'duplicat ' + l['id']
+        L = {k: l.get(k, '') for k in ('id', 'lvl', 'fx', 'fig', 'sim', 'vid')}
+        L['pre'] = l.get('pre', []); L['real'] = not l.get('ex'); L['q'] = l.get('q', [])
+        L['ca'] = l['ca']; L['es'] = l['es']
+        lessons[l['id']] = L
+
+# assignar assignatura i ordre
+order = []
+for a in car['assig']:
+    for lid in a['l']:
+        assert lid in lessons, f'{a["id"]}: falta lliçó {lid}'
+        assert 'a' not in lessons[lid], f'lliçó repetida {lid}'
+        lessons[lid]['a'] = a['id']; order.append(lid)
+orph = [k for k in lessons if 'a' not in lessons[k]]
+assert not orph, f'lliçons sense assignatura: {orph}'
+
+# validacions
+errs = []
+for k, L in lessons.items():
+    for p in L['pre']:
+        if p not in lessons: errs.append(f'{k}: prerequisit inexistent {p}')
+    for lg in ('ca', 'es'):
+        x = L[lg]
+        for fld in ('t', 's', 'idea', 'c', 'ex', 'err', 'rec', 'font'):
+            if not x.get(fld): errs.append(f'{k}/{lg}: falta {fld}')
+    for i, q in enumerate(L['q']):
+        if not (0 <= q['a'] < len(q['ca']['o']) == len(q['es']['o'])): errs.append(f'{k} q{i}: opcions')
+    if not L['q']: errs.append(f'{k}: sense preguntes')
+
+# glossari
+fix = {"ACS": "p3", "AFS": "ci1", "Comptador d'energia": "e1", "Intercanviador de plaques": "p6", "LoRaWAN": "c10",
+       "wM-Bus": "c10", "Primari / secundari": "ci2", "qp / qs / qi": "e2", "Recirculació d'ACS": "p5",
+       "Subestació (HIU)": "p2", "Xarxa de calor (district heating)": "p1"}
+gl, seen = [], set()
+allg = old['glossari'] + [g for n in news for g in n.get('glossari', [])]
+for g in allg:
+    t = g['ca'][0]
+    key = t.lower()
+    if key in seen: continue
+    seen.add(key)
+    f = g.get('f') or fix.get(t, '')
+    if f and f not in lessons: errs.append(f'glossari {t}: lliçó {f}'); f = ''
+    gl.append({'f': f, 'a': lessons[f]['a'] if f else '', 'ca': g['ca'], 'es': g['es']})
+
+if errs:
+    print('\n'.join(errs)); sys.exit(1)
+
+os.makedirs(os.path.join(B, 'data'), exist_ok=True)
+out = {'v': 3, 'cursos': car['cursos'], 'assig': car['assig'], 'order': order,
+       'lessons': lessons, 'glossari': gl}
+json.dump(out, open(os.path.join(B, 'data', 'manual.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+nq = sum(len(L['q']) for L in lessons.values())
+figs = sorted({L['fig'] for L in lessons.values() if L['fig']})
+sims = sorted({L['sim'] for L in lessons.values() if L['sim']})
+print(f'OK: {len(car["cursos"])} cursos, {len(car["assig"])} assignatures, {len(lessons)} lliçons, {nq} preguntes, {len(gl)} termes')
+print('figs', len(figs), ' '.join(figs))
+print('sims', len(sims), ' '.join(sims))

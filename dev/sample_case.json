@@ -1,0 +1,15 @@
+{
+  "assumpte": "Vàlvules i comptador per a subestacions",
+  "idioma": "ca",
+  "resum": "L'instal·lador vol saber quina vàlvula i quin comptador posar a 24 subestacions i si cal regulador de Δp per planta.",
+  "preguntes": ["Quina vàlvula per a la branca de radiadors?", "Quin comptador amb M-Bus?", "Cal regulador de Δp a cada planta?"],
+  "conceptes": [
+    {"nom": "Cabal de disseny", "perque": "Tria la mida de la vàlvula i del comptador.", "explicacio": "Amb 6 kW i ΔT 20 K, Q = 6 / (1,163 · 20) ≈ 0,26 m³/h.", "llico": "h1"},
+    {"nom": "PICV", "perque": "Limita el cabal de cada pis.", "explicacio": "Combina regulador de Δp, prereglatge i control.", "llico": "v5"},
+    {"nom": "M-Bus", "perque": "Lectura demanada pel client.", "explicacio": "Bus de dos fils que alimenta i llegeix els comptadors.", "llico": "c7"}
+  ],
+  "calculs": [{"que": "Cabal de calefacció per pis", "formula": "Q = P / (1,163 · ΔT)", "resultat": "0,26 m³/h", "suposits": "ΔT 20 K al secundari"}],
+  "falta": ["Quin ΔT tenen els radiadors al secundari?", "Quina pressió diferencial hi ha a la xarxa a cada planta?"],
+  "alertes": ["Comprovar el Δp mínim de la vàlvula escollida."],
+  "resposta": {"assumpte": "Re: vàlvules i comptador subestacions", "cos": "Bon dia Jordi,\n\nGràcies per la consulta.\n\n[PENDENT: model de vàlvula]\n\nSalutacions,"}
+}
