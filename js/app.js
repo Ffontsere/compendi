@@ -541,7 +541,7 @@
   }
   function ask() {
     var msgs = CHAT.filter(function (m) { return !m.err; }).slice(-12).map(function (m) { return { role: m.role, content: m.text }; });
-    return callAPI(sysPrompt(), msgs, 1200);
+    return callAPI(sysPrompt(), msgs, 3000);
   }
   function openChat(ctx, preset) {
     closePop();
@@ -693,12 +693,12 @@
       Promise.all(files.map(fileToBlock)).then(function (blocks) {
         var sig = (ST.sig || '').trim(), notes = $('#cn').value.trim(), lg = $('#cl').value;
         var txt = 'ENQUIRY:\n' + (mail || '(see attachments)') + (notes ? '\n\nMY NOTES / WHAT I WANT TO ANSWER:\n' + notes : '') + (lg ? '\n\nWrite the reply in: ' + lg : '') + '\n\nSIGNATURE: ' + (sig || '(none)');
-        return callAPI(consultSys(), [{ role: 'user', content: blocks.concat([{ type: 'text', text: txt }]) }], 6000);
+        return callAPI(consultSys(), [{ role: 'user', content: blocks.concat([{ type: 'text', text: txt }]) }], 16000);
       }).then(function (out) {
         var r = parseJSON(out), c = { ts: Date.now(), mail: mail, r: r };
         CASE = c; var a = loadCases(); a.unshift(c); saveCases(a); renderCase(c);
         $('#cres').scrollIntoView({ behavior: 'smooth' });
-      }).catch(function (e) { $('#cres').innerHTML = '<div class="card" style="border-left-color:var(--imp)">' + esc(tx('chatErr')) + '<br><small class="muted">' + esc(e.message) + '</small></div>'; })
+      }).catch(function (e) { $('#cres').innerHTML = '<div class="card" style="border-left-color:var(--imp)">' + (/tallada|cortada/.test(e.message) ? esc(e.message) : esc(tx('chatErr')) + '<br><small class="muted">' + esc(e.message) + '</small>') + '</div>'; })
         .then(function () { btn.disabled = false; });
     }
   }
@@ -730,7 +730,7 @@
     $('#rgo').onclick = function () {
       var ins = $('#rref').value.trim(); if (!ins) return; var b = this; b.disabled = true;
       var sys = [{ type: 'text', text: 'You edit technical reply emails for an HVAC distributor. Apply the instruction to the draft. Keep facts, never invent codes, prices or dates (use [PENDENT: ...]). Return ONLY the new email body.', cache_control: { type: 'ephemeral' } }];
-      callAPI(sys, [{ role: 'user', content: 'ORIGINAL ENQUIRY:\n' + (c.mail || '') + '\n\nCURRENT DRAFT:\n' + $('#rbody').value + '\n\nINSTRUCTION: ' + ins }], 3000)
+      callAPI(sys, [{ role: 'user', content: 'ORIGINAL ENQUIRY:\n' + (c.mail || '') + '\n\nCURRENT DRAFT:\n' + $('#rbody').value + '\n\nINSTRUCTION: ' + ins }], 8000)
         .then(function (t) { $('#rbody').value = t; persist(); $('#rref').value = ''; toast(tx('saved')); })
         .catch(function (e) { toast(tx('chatErr')); }).then(function () { b.disabled = false; });
     };
