@@ -1,0 +1,46 @@
+# Compendi d'Enginyeria Tèrmica
+
+PWA **personal** d'en Francesc (no de LKN) per aprendre i consultar conceptes HVAC: carrera de 6 cursos i 20 assignatures amb examen (70 %, 6 crèdits), lliçons ca/es, glossari, formulari, esquemes SVG, calculadores, repàs espaiat i analitzador de consultes. Publicada a https://ffontsere.github.io/compendi/ des de `main`.
+
+**Idioma:** respon sempre en català, curt i directe. L'app és en català amb opció de castellà; llenguatge planer.
+
+## Identitat
+
+- Nom: «Compendi d'Enginyeria Tèrmica» (es: «Compendio de Ingeniería Térmica»), curt «Compendi», marca «§».
+- **Cap logo ni marca de LKN.** No facis servir «CET» (es confon amb el CTE).
+
+## Estructura
+
+- Contingut: `src/carrera.json` + `src/n*.json` + `src/old_*.json` → `python3 build.py` → `data/manual.json`. **No editis `data/manual.json` a mà.** Fes cas dels avisos del build (mínim 2 preguntes per lliçó; la correcta no pot ser clarament més llarga que els distractors).
+- Figures: `js/figs-core.js` (helpers) + `js/figs-a.js` (curs 1), `figs-b.js` (curs 2), `figs-c.js` (cursos 3–6). `F.<id>` retorna `{svg, cap}`, viewBox de 460 d'amplada, textos amb `T(ca, es)`.
+- `js/sims.js` (calculadores, `SIM.S.<id>`), `js/formules.js` (formulari), `js/gen.js` (preguntes de càlcul), `js/diag.js` (diagnòstic guiat), `js/app.js` (app i rutes).
+- Fitxer JS nou: afegeix-lo a `index.html`, a `dev/single.py` i al `SHELL` de `sw.js`.
+- `dev/`: proves i eines (`proves.py`, `t_*.py`, `app_test.py`, `fig_lint.py`, `shot.py`, `single.py`, `devenv.py`).
+
+## Regles de disseny
+
+- **Funcionalitat abans que estètica. Res d'aspecte de plantilla:** ni degradats, ni rajoles grans, ni ombres, ni emojis, ni etiquetes en MAJÚSCULES espaiades, ni separadors «·» a les metadades, ni fletxes «→» als botons. Vores d'1 px, radi de 4 px, text dens, taules funcionals. Colors: capçalera #0f3830, teal #2a8a78, fons #f2f3f1.
+- Tipografia: IBM Plex Sans (interfície), Source Serif 4 per llegir (17 px, 68ch, `font-kerning:none` perquè «l·l» no es vegi com «H»), fórmules en serif amb variables en cursiva (`fxHtml`). Plex Mono només per a codi i valors de figures.
+- **Esquemes com un plànol tècnic:** canonades sòlides amb fletxa (`P()`); vermell impulsió, blau retorn, verd AFS, taronja ACS, discontinu control; símbols `h.valve`, `h.pump`, `h.radiator`, `h.boiler`, `h.hx`, `h.box`, `h.act`; etiquetes de 10,5–12 px amb `h.lead`; cotes amb `h.dim`; gràfics amb `h.axes`. Cap text tapat per una línia: renderitza i mira la imatge.
+
+## API i dades
+
+- IA via `https://lkn-proxy.ffontsere.workers.dev/api` (només accepta l'origen ffontsere.github.io). **Sempre `cache_control: {type:'ephemeral'}`** als blocs estables (system, índexs, documents llargs). Model `claude-sonnet-5-5`, reserva `claude-haiku-5-5` i `claude-haiku-4-5-20251001`. L'anàlisi de consultes necessita `max_tokens` alt (16000).
+- Sincronia: `/kv/manual:progress:<nom>` amb `X-Auth-Token`. El token l'enganxa Francesc a Ajustos. **No busquis ni incrustis mai secrets** (tampoc d'altres repos).
+- Analitzador de consultes: mai s'inventen codis, preus ni terminis: `[PENDENT: …]`.
+- Pendent: l'app és personal però fa servir la clau i el KV de LKN (lkn-proxy). El pla és moure-la a un Worker `ff-` amb `FF_DATA`. No ho facis sense que Francesc ho demani.
+
+## Normativa
+
+No canviïs cap valor normatiu sense font oficial (BOE, text consolidat). Comprovats el 7/12/2026: RD 487/2022 (acumulació ≥ 60 °C, punts terminals i retorn > 50 °C, xoc 70 °C, legionel·la 20–50 °C, òptim 35–37 °C); RITE art. 15 (> 70 kW projecte, 5–70 kW memòria tècnica); RITE IT 1.1.4.1.2 (hivern 21–23 °C, estiu 23–25 °C); RD 736/2020 (lectura remota dels existents abans de l'1/1/2027).
+
+## Com fer un canvi
+
+1. Branca nova, mai directament a `main`. Mostra el diff abans del commit.
+2. Contingut: edita `src/` i `python3 build.py`. Sintaxi: `for f in js/*.js sw.js; do node --check $f; done`.
+3. Figures: `python3 dev/fig_lint.py` → «0 problemes»; després `dev/shot.py` i mira la imatge.
+4. Calculadora, fórmula o generador nou: afegeix-ne el cas conegut a `dev/t_calculs.py` (comprova l'exemple fent el càlcul).
+5. Puja `V` a `sw.js` (`compendi-vN`) si canvien fitxers servits.
+6. **`python3 dev/proves.py` ha d'acabar amb «TOTES LES PROVES CORRECTES».** Ganxo local: `git config core.hooksPath dev/hooks`. GitHub Actions («Proves») les repeteix a cada push.
+7. Vídeos: comprova amb `https://www.youtube.com/oembed?url=…&format=json` que existeixen i tracten el tema.
+8. PR amb un resum curt. Si alguna prova no s'ha pogut fer, digues-ho.
