@@ -879,10 +879,14 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   // ---------- API comuna ----------
   function callAPI(system, messages, maxTok) {
     function tryM(i) {
-      return fetch(API + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODELS[i], max_tokens: maxTok || 1200, system: system, messages: messages }) })
+      var sys = typeof system === 'string' ? [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }] : system;
+      var tok = (ST.sync && ST.sync.token) || '';
+      return fetch(API + '/api', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Auth-Token': tok }, body: JSON.stringify({ model: MODELS[i], max_tokens: maxTok || 1200, system: sys, messages: messages }) })
         .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw Object.assign(new Error((j.error && j.error.message) || j.error || ('HTTP ' + r.status)), { st: r.status }); return j; }); })
         .then(function (j) { if (j.stop_reason === 'max_tokens') throw new Error(ST.lang === 'es' ? 'Respuesta cortada: consulta demasiado larga.' : 'Resposta tallada: consulta massa llarga.'); return (j.content || []).map(function (c) { return c.text || ''; }).join('').trim(); })
-        .catch(function (e) { if (i + 1 < MODELS.length && !/cortada|tallada/.test(e.message)) return tryM(i + 1); throw e; });
+        .catch(function (e) {
+          if (e.st === 401) throw new Error(ST.lang === 'es' ? 'Falta la clave del servidor o es incorrecta: ponla en Ajustes.' : 'Falta la clau del servidor o és incorrecta: posa-la a Ajustos.');
+          if (i + 1 < MODELS.length && !/cortada|tallada/.test(e.message)) return tryM(i + 1); throw e; });
     }
     return tryM(0);
   }
