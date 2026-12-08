@@ -48,9 +48,9 @@ with sync_playwright() as p:
     print('vbar gone at end', not pg.is_visible('#vbar'))
     # pausa / continua / atura
     pg.evaluate('__said=[]'); pg.click('#listen'); pg.wait_for_timeout(60)
-    pg.click('[data-va=tog]'); n1 = len(pg.evaluate('__said')); pg.wait_for_timeout(300); n2 = len(pg.evaluate('__said'))
+    pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); n1 = len(pg.evaluate('__said')); pg.wait_for_timeout(300); n2 = len(pg.evaluate('__said'))
     print('paused holds', n1 == n2, 'label', pg.inner_text('#vbar .vb-t span'))
-    pg.click('[data-va=tog]'); pg.wait_for_timeout(100); print('resumed', len(pg.evaluate('__said')) > n2)
+    pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); pg.wait_for_timeout(100); print('resumed', len(pg.evaluate('__said')) > n2)
     pg.click('[data-va=stop]'); pg.wait_for_timeout(50); print('stopped', not pg.is_visible('#vbar'), pg.evaluate("document.querySelectorAll('.sp-on').length") == 0)
     # canviar de ruta atura la veu
     pg.click('#listen'); pg.wait_for_timeout(60); pg.evaluate("location.hash='#avui'"); pg.wait_for_timeout(200)
@@ -92,7 +92,7 @@ with sync_playwright() as p:
     s = pg.evaluate('__said'); print('es voice', s[0]['v'], s[0]['t'][:60])
     # escriptori
     pg.set_viewport_size({'width': 1280, 'height': 860}); pg.evaluate("location.hash='#l/h2'"); pg.wait_for_timeout(300)
-    pg.click('#listen'); pg.wait_for_timeout(40); pg.click('[data-va=tog]'); pg.wait_for_timeout(100)
+    pg.click('#listen'); pg.wait_for_timeout(40); pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); pg.wait_for_timeout(100)
     pg.screenshot(path=OUT + '/veu_lesson_d.png')
     b.close()
 finish(errors)

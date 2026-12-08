@@ -4,6 +4,8 @@ from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
 import base64,re
 r=lambda p:open(os.path.join(ROOT,p),encoding='utf-8').read()
 html=r('index.html')
+# l'HTML únic porta els scripts en línia: el CSP de la web (script-src 'self') no hi té sentit
+html=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?','',html)
 logo=""
 css=r('css/app.css')
 html=html.replace('<link rel="stylesheet" href="css/app.css">','<style>'+css+'</style>')
