@@ -1,0 +1,47 @@
+name: Revisió setmanal
+# Cada dilluns: comprova que la web respon i que els vídeos de src/videos.json funcionen.
+# Si hi ha cap problema obre (o actualitza) una incidència al repositori, i GitHub n'envia el correu.
+# Si tot va bé no diu res; si hi havia una incidència oberta, la tanca.
+on:
+  schedule:
+    - cron: '0 6 * * 1'   # 06:00 UTC = 7:00 a Madrid a l'hivern, 8:00 a l'estiu
+  workflow_dispatch:
+  push:
+    paths:
+      - dev/revisio_setmanal.py
+      - .github/workflows/revisio-setmanal.yml
+permissions:
+  contents: read
+  issues: write
+jobs:
+  revisio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Comprova la web i els vídeos
+        id: rev
+        run: |
+          set +e
+          INFORME=/tmp/revisio.md python dev/revisio_setmanal.py
+          echo "codi=$?" >> "$GITHUB_OUTPUT"
+      - name: Avisa si hi ha problemes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CODI: ${{ steps.rev.outputs.codi }}
+        run: |
+          TITOL="Revisió setmanal: hi ha problemes"
+          OBERTA=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITOL\" in:title" --json number --jq '.[0].number')
+          if [ "$CODI" != "0" ]; then
+            if [ -n "$OBERTA" ]; then
+              gh issue comment "$OBERTA" --repo "$GITHUB_REPOSITORY" --body-file /tmp/revisio.md
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITOL" --body-file /tmp/revisio.md --assignee "$GITHUB_REPOSITORY_OWNER"
+            fi
+            exit 1
+          elif [ -n "$OBERTA" ]; then
+            gh issue close "$OBERTA" --repo "$GITHUB_REPOSITORY" --comment "Tot torna a funcionar: $(head -c 400 /tmp/revisio.md)"
+          fi
