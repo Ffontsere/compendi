@@ -22,6 +22,20 @@ def launch_args():
 def real_error(text):
     return not ('Failed to load resource' in text or 'ERR_TUNNEL' in text or 'ERR_INTERNET' in text or 'ERR_NAME' in text or 'ERR_PROXY' in text)
 
+# Avís conegut del reproductor de YouTube (iframe de youtube-nocookie.com): el reproductor prova l'API
+# Compute Pressure i el navegador l'hi denega. No ve de l'app (no fa servir aquesta API) i no es pot evitar
+# sense donar-li un permís que no necessita. Només s'ignora aquest missatge exacte i només si ve de YouTube.
+YT_NOISE = 'Permissions policy violation: compute-pressure is not allowed in this document.'
+YT_HOSTS = ('youtube-nocookie.com', 'youtube.com', 'ytimg.com', 'googlevideo.com')
+def youtube_noise(msg):
+    """msg: ConsoleMessage de Playwright. Cert només per a l'avís de compute-pressure que surt d'un document de YouTube
+    (o sense origen: Chromium no sempre indica el document que l'emet; l'app no fa servir l'API, ho comprova t_videos)."""
+    if msg.text.strip() != YT_NOISE: return False
+    from urllib.parse import urlparse
+    url = (msg.location or {}).get('url') or ''
+    host = urlparse(url).hostname or ''
+    return url == '' or any(host == h or host.endswith('.' + h) for h in YT_HOSTS)
+
 def finish(errs, fails=()):
     """Acaba una prova: imprimeix els errors i surt amb codi 1 si n'hi ha (perquè dev/proves.py ho detecti)."""
     errs = [e for e in errs if real_error(e)]

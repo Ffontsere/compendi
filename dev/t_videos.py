@@ -1,7 +1,7 @@
 """Proves de la Videoteca: llista, cerca, filtres, marca de vist (i sincronia), lliçó, suggeriment setmanal."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import OUT, BASE, launch_args, finish, check
+from devenv import OUT, BASE, launch_args, finish, check, youtube_noise, ROOT
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -15,7 +15,11 @@ async def main():
             c = await b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=1, is_mobile=mob, has_touch=mob)
             pg = await c.new_page()
             pg.on('pageerror', lambda e: errs.append(str(e)))
-            pg.on('console', lambda m: m.type == 'error' and 'Failed to load resource' not in m.text and 'ERR_' not in m.text and errs.append(m.text))
+            def con(m):
+                if m.type != 'error' or 'Failed to load resource' in m.text or 'ERR_' in m.text: return
+                if youtube_noise(m): out.setdefault('yt_noise', 0); out['yt_noise'] += 1; return
+                errs.append(f"{m.text} [{(m.location or {}).get('url', '')}]")
+            pg.on('console', con)
             return pg
         m = await page(390, 844, True); d = await page(1280, 860, False)
         shot = lambda pg, n, full=True: pg.screenshot(path=os.path.join(OUT, n + '.png'), full_page=full)
@@ -67,8 +71,10 @@ async def main():
         await d.evaluate("MT.state().lang='es'; location.hash='#carrera'; location.hash='#videos'"); await d.wait_for_timeout(300)
         out['es_title'] = await d.evaluate("document.querySelector('h1').textContent")
         await shot(d, 'v_desk')
+        jsdir = os.path.join(ROOT, 'js')  # l'excepció de YouTube només té sentit si l'app no fa servir l'API
+        out['app_no_pressure'] = not any('PressureObserver' in open(os.path.join(jsdir, f), encoding='utf-8').read() for f in os.listdir(jsdir))
         print(out)
-        finish(errs, check(out, {'no_title_meta': [], 'tabs_overflow_page': False, 'player': True, 'payload_vids': True}))
+        finish(errs, check(out, {'no_title_meta': [], 'tabs_overflow_page': False, 'player': True, 'payload_vids': True, 'app_no_pressure': True}))
         await b.close()
 
 asyncio.run(main())
