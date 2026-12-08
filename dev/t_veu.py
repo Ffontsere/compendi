@@ -48,9 +48,14 @@ with sync_playwright() as p:
     print('vbar gone at end', not pg.is_visible('#vbar'))
     # pausa / continua / atura
     pg.evaluate('__said=[]'); pg.click('#listen'); pg.wait_for_timeout(60)
-    pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); n1 = len(pg.evaluate('__said')); pg.wait_for_timeout(300); n2 = len(pg.evaluate('__said'))
+    # la barra no es redibuixa a cada tros: els botons són els mateixos elements (si no, un toc es pot perdre)
+    pg.evaluate("window.__btn = document.querySelector('[data-va=stop]'); window.__n0 = __said.length"); pg.wait_for_timeout(200)
+    bar_ok = pg.evaluate("__said.length > __n0 && document.querySelector('[data-va=stop]') === __btn")
+    print('bar stable', bar_ok)
+    if not bar_ok: errors.append('la barra de veu es redibuixa a cada tros')
+    pg.click('[data-va=tog]'); n1 = len(pg.evaluate('__said')); pg.wait_for_timeout(300); n2 = len(pg.evaluate('__said'))
     print('paused holds', n1 == n2, 'label', pg.inner_text('#vbar .vb-t span'))
-    pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); pg.wait_for_timeout(100); print('resumed', len(pg.evaluate('__said')) > n2)
+    pg.click('[data-va=tog]'); pg.wait_for_timeout(100); print('resumed', len(pg.evaluate('__said')) > n2)
     pg.click('[data-va=stop]'); pg.wait_for_timeout(50); print('stopped', not pg.is_visible('#vbar'), pg.evaluate("document.querySelectorAll('.sp-on').length") == 0)
     # canviar de ruta atura la veu
     pg.click('#listen'); pg.wait_for_timeout(60); pg.evaluate("location.hash='#avui'"); pg.wait_for_timeout(200)
@@ -71,10 +76,12 @@ with sync_playwright() as p:
     pg.screenshot(path=OUT + '/veu_answer_m.png')
     said = pg.evaluate('__said'); print('said', [x['t'][:50] for x in said[:4]])
     # salta endavant fins al final
+    # (no es clica a l'últim element: acaba sol en 40 ms i la barra desapareixeria mentre Playwright espera per clicar)
     for _ in range(60):
-        if not pg.is_visible('#vbar'): break
+        st = pg.evaluate('VEU.state()')
+        if not st or st['i'] >= st['n'] - 1: break
         pg.click('[data-va=next]'); pg.wait_for_timeout(30)
-    pg.wait_for_timeout(400)
+    pg.wait_for_selector('#lv-again', timeout=5000); pg.wait_for_timeout(100)
     print('end screen', pg.is_visible('#lv-again'))
     # ajustos
     pg.evaluate("location.hash='#ajustos'"); pg.wait_for_timeout(300)
@@ -92,7 +99,7 @@ with sync_playwright() as p:
     s = pg.evaluate('__said'); print('es voice', s[0]['v'], s[0]['t'][:60])
     # escriptori
     pg.set_viewport_size({'width': 1280, 'height': 860}); pg.evaluate("location.hash='#l/h2'"); pg.wait_for_timeout(300)
-    pg.click('#listen'); pg.wait_for_timeout(40); pg.wait_for_selector('[data-va=tog]'); pg.evaluate("document.querySelector('[data-va=tog]').click()"); pg.wait_for_timeout(100)
+    pg.click('#listen'); pg.wait_for_timeout(40); pg.click('[data-va=tog]'); pg.wait_for_timeout(100)
     pg.screenshot(path=OUT + '/veu_lesson_d.png')
     b.close()
 finish(errors)

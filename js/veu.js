@@ -164,11 +164,21 @@
     }
     document.body.classList.add('has-vbar');
     var bn = document.getElementById('bnav'); b.style.bottom = bn && bn.offsetHeight ? bn.offsetHeight + 'px' : '0';
-    b.innerHTML = '<div class="vb-t"><b>' + esc(P.title) + '</b><span>' + (P.paused ? l.pz + ': ' : '') + esc(it.lab || '') + '</span></div>' +
-      '<button data-va="prev" title="' + l.prev + '" aria-label="' + l.prev + '">' + ICO.prev + '</button>' +
-      '<button data-va="tog" class="main" title="' + (P.paused ? l.play : l.pause) + '" aria-label="' + (P.paused ? l.play : l.pause) + '">' + (P.paused ? ICO.play : ICO.pause) + '</button>' +
-      '<button data-va="next" title="' + l.next + '" aria-label="' + l.next + '">' + ICO.next + '</button>' +
-      '<button data-va="stop" title="' + l.stop + '" aria-label="' + l.stop + '">' + ICO.stop + '</button>';
+    // l'estructura es crea una sola vegada; a cada tros només canvien els textos i la icona del botó principal,
+    // perquè un toc no es perdi si coincideix amb el canvi de tros (abans es redibuixava tota la barra)
+    if (!b.firstChild) {
+      b.innerHTML = '<div class="vb-t"><b></b><span></span></div>' +
+        '<button data-va="prev"></button><button data-va="tog" class="main"></button><button data-va="next"></button><button data-va="stop"></button>';
+    }
+    b.querySelector('.vb-t b').textContent = P.title || '';
+    b.querySelector('.vb-t span').textContent = (P.paused ? l.pz + ': ' : '') + (it.lab || '');
+    setBtn(b, 'prev', l.prev, 'prev'); setBtn(b, 'next', l.next, 'next'); setBtn(b, 'stop', l.stop, 'stop');
+    setBtn(b, 'tog', P.paused ? l.play : l.pause, P.paused ? 'play' : 'pause');
+  }
+  function setBtn(b, a, lab, ic) {
+    var t = b.querySelector('[data-va=' + a + ']');
+    if (t.title !== lab) { t.title = lab; t.setAttribute('aria-label', lab); }
+    if (t.dataset.ic !== ic) { t.dataset.ic = ic; t.innerHTML = ICO[ic]; }
   }
   VEU.bar = bar;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
