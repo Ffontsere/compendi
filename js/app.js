@@ -144,6 +144,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function ensureGen() {
     if (!window.GEN || !D) return false; var ch = false;
     Object.keys(GEN.list).forEach(function (id) { var k = 'g.' + id; if (!ST.cards[k] && isDone(GEN.list[id].l)) { ST.cards[k] = newCard(); ch = true; } });
+    // preguntes noves (casos d’obra) de lliçons que ja estaven fetes
+    Object.keys(D.lessons).forEach(function (lid) { if (!isDone(lid)) return; D.lessons[lid].q.forEach(function (_, i) { var k = lid + '.' + i; if (!ST.cards[k]) { ST.cards[k] = newCard(); ch = true; } }); });
     return ch;
   }
   function dueCards() {
@@ -561,6 +563,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function quizHtml(lid, i, tot, label) { return quizK(lid + '.' + i, label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)); }
   function quizK(key, label) {
     var q = qGet(key, true), Q = L(q), order = shuffle(Q.o.map(function (_, k) { return k; }));
+    if (q.cas) label += ' <span class="tag b">' + (ST.lang === 'es' ? 'Caso de obra' : 'Cas d’obra') + '</span>';
     return '<div class="quiz" data-k="' + esc(key) + '"><div class="qn">' + label + '</div><div class="qq">' + inline(Q.q) + '</div>' +
       order.map(function (k) { return '<button class="opt" data-o="' + k + '">' + inline(Q.o[k]) + '</button>'; }).join('') + '<div class="fb"></div></div>';
   }
@@ -678,12 +681,14 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function vExam(v, aid) {
     var a = D.assig.find(function (x) { return x.id === aid; }); if (!a) return vCareer(v);
     var keys = []; a.l.filter(visible).forEach(function (lid) { D.lessons[lid].q.forEach(function (_, i) { keys.push(lid + '.' + i); }); });
+    // càlculs amb números nous de les lliçons de l’assignatura
+    if (window.GEN) Object.keys(GEN.list).forEach(function (id) { var l = GEN.list[id].l; if (a.l.indexOf(l) >= 0 && visible(l)) keys.push('g.' + id); });
     keys = shuffle(keys); var i = 0, ok = 0;
     function step() {
       if (i >= keys.length) return end();
-      var k = keys[i], lid = k.split('.')[0];
+      var k = keys[i], lid = qLesson(k);
       v.innerHTML = '<div class="crumbs"><a href="#a/' + aid + '">' + esc(L(a).t) + '</a> › <span>' + tx('exam') + '</span></div><div class="sess-top"><b>' + tx('exam') + '</b><div class="bar"><i style="width:' + i / keys.length * 100 + '%"></i></div><span class="mono muted" style="font-size:12px">' + (i + 1) + '/' + keys.length + '</span></div>' +
-        quizHtml(lid, +k.split('.')[1], 0, esc(L(D.lessons[lid]).t)) + '<div class="row" id="nx" hidden><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
+        quizK(k, esc(qKind(k) === 'g' ? qTitle(k) : L(D.lessons[lid]).t)) + '<div class="row" id="nx" hidden><span class="sp"></span><button class="btn" id="go">' + (i < keys.length - 1 ? tx('nextQ') : tx('finish')) + '</button></div>';
       bindQuiz(v, function (kk, r) { grade(kk, r, 'exam'); if (r) ok++; $('#nx').hidden = false; $('#go').onclick = function () { i++; step(); }; });
     }
     function end() {

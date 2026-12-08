@@ -70,7 +70,8 @@ if not RAPID:
     step('gràfics (fig_lint: textos fora del marc o solapats)', [py, 'dev/fig_lint.py'], ok=lambda o: '0 problemes' in o)
     for t, desc in (('app_test', 'flux bàsic: lliçons, preguntes, sessió, consulta'), ('t_extra', 'flux bàsic (extra)'),
                     ('t_fase3', 'repàs general, notes, punts febles, fitxa'), ('t_fase4', 'diagnòstic guiat i dimensiona'),
-                    ('t_videos', 'videoteca'), ('t_eines', 'pestanya Eines i preferides'), ('t_veu', 'mode veu'), ('t_cases', 'consultes sincronitzades')):
+                    ('t_videos', 'videoteca'), ('t_eines', 'pestanya Eines i preferides'), ('t_veu', 'mode veu'), ('t_cases', 'consultes sincronitzades'),
+                    ('t_casos', 'casos d’obra i exàmens')):
         step(f'{t}: {desc}', [py, f'dev/{t}.py'])
 
 bad = [n for n, g in results if not g]

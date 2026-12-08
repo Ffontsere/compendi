@@ -32,6 +32,14 @@ for n in news:
         L['ca'] = l['ca']; L['es'] = l['es']
         lessons[l['id']] = L
 
+# casos d'obra: src/casos.json {lliçó: [pregunta]} (generat per dev/casos_src.py); van DARRERE les preguntes
+# de la lliçó perquè les claus de repàs (lliçó.índex) de les existents no canviïn
+casos = J(S('casos.json'))
+for k, qs in casos.items():
+    assert k in lessons, f'cas d’obra de lliçó inexistent {k}'
+    for q in qs:
+        q['cas'] = 1; lessons[k]['q'].append(q)
+
 # assignar assignatura i ordre
 order = []
 for a in car['assig']:

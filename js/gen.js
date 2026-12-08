@@ -188,5 +188,43 @@
       P, [I * R, P * 2, P / 2], 1, 'W',
       'R = 0,0175 × ' + L + ' / ' + n(S) + ' = ' + fmt(R, 3) + ' Ω; P = I² · R = ' + I + '² × ' + fmt(R, 3) + ' = ' + fmt(P, 1) + ' W.', 'R = 0,0175 × ' + L + ' / ' + n(S) + ' = ' + fmt(R, 3) + ' Ω; P = I² · R = ' + I + '² × ' + fmt(R, 3) + ' = ' + fmt(P, 1) + ' W.');
   } };
+  G.motor = { l: 'el7', f: function () {
+    var P = pick([1.5, 2.2, 3, 4, 5.5, 7.5, 11]), cf = pick([0.8, 0.82, 0.85, 0.87]), et = pick([0.82, 0.85, 0.88, 0.9]), I = P * 1000 / (Math.sqrt(3) * 400 * cf * et);
+    return mk('Quin corrent consumeix un motor trifàsic de ' + n(P) + ' kW de placa a 400 V, amb cos φ = ' + n(cf) + ' i rendiment ' + n(et) + '?',
+      '¿Qué corriente consume un motor trifásico de ' + n(P) + ' kW de placa a 400 V, con cos φ = ' + n(cf) + ' y rendimiento ' + n(et) + '?',
+      I, [P * 1000 / (400 * cf * et), P * 1000 / (Math.sqrt(3) * 400), I * Math.sqrt(3)], 1, 'A',
+      'I = P / (√3 · V · cos φ · η) = ' + n(P * 1000) + ' / (1,732 × 400 × ' + n(cf) + ' × ' + n(et) + ') = ' + fmt(I, 1) + ' A.', 'I = P / (√3 · V · cos φ · η) = ' + n(P * 1000) + ' / (1,732 × 400 × ' + n(cf) + ' × ' + n(et) + ') = ' + fmt(I, 1) + ' A.');
+  } };
+  G.caiguda = { l: 'el8', f: function () {
+    var L = pick([10, 15, 20, 25, 30, 40, 50]), S = pick([1.5, 2.5, 4]), I = pick([2, 4, 6, 10, 16]), dU = 2 * L * I * 0.0175 / S;
+    return mk('Una línia monofàsica de ' + L + ' m (només anada) i ' + n(S) + ' mm² de coure porta ' + I + ' A. Quants volts perd (ρ = 0,0175 Ω·mm²/m)?',
+      'Una línea monofásica de ' + L + ' m (solo ida) y ' + n(S) + ' mm² de cobre lleva ' + I + ' A. ¿Cuántos voltios pierde (ρ = 0,0175 Ω·mm²/m)?',
+      dU, [dU / 2, dU * 2, dU * 10], 1, 'V',
+      'ΔU = 2 · L · I · ρ / S = 2 × ' + L + ' × ' + I + ' × 0,0175 / ' + n(S) + ' = ' + fmt(dU, 1) + ' V (el 2 és perquè el corrent va i torna).', 'ΔU = 2 · L · I · ρ / S = 2 × ' + L + ' × ' + I + ' × 0,0175 / ' + n(S) + ' = ' + fmt(dU, 1) + ' V (el 2 es porque la corriente va y vuelve).');
+  } };
+  G.senyal = { l: 'v7', f: function () {
+    var r = pick([[0, 10, 'bar', 'bar'], [0, 16, 'bar', 'bar'], [0, 6, 'bar', 'bar'], [0, 100, '°C', '°C'], [0, 120, '°C', '°C'], [0, 100, '%', '%']]), I = pick([6, 8, 10, 12, 14, 16, 18]),
+      x = r[0] + (I - 4) / 16 * (r[1] - r[0]), w = r[0] + I / 20 * (r[1] - r[0]);
+    var q = mk('Un transmissor 4–20 mA de rang ' + r[0] + ' a ' + r[1] + ' ' + r[2] + ' dona ' + I + ' mA. Quin valor mesura?',
+      'Un transmisor 4–20 mA de rango ' + r[0] + ' a ' + r[1] + ' ' + r[3] + ' da ' + I + ' mA. ¿Qué valor mide?',
+      x, [w, x * 1.25, r[0] + (I - 4) / 20 * (r[1] - r[0])], 1, r[2],
+      'x = x mín + (I − 4) / 16 · (x màx − x mín) = ' + r[0] + ' + (' + I + ' − 4) / 16 × ' + (r[1] - r[0]) + ' = ' + fmt(x, 1) + ' ' + r[2] + '.', 'x = x mín + (I − 4) / 16 · (x máx − x mín) = ' + r[0] + ' + (' + I + ' − 4) / 16 × ' + (r[1] - r[0]) + ' = ' + fmt(x, 1) + ' ' + r[3] + '.');
+    return q;
+  } };
+  G.recup = { l: 'ai4', f: function () {
+    var te = pick([-5, 0, 2, 5, 8]), tx = pick([20, 21, 22, 24]), e = pick([0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85]), ti = te + e * (tx - te);
+    ti = Math.round(ti * 2) / 2; var ef = (ti - te) / (tx - te) * 100;
+    return mk('Un recuperador rep aire exterior a ' + te + ' °C i extracció a ' + tx + ' °C, i l’aire nou surt a ' + n(ti) + ' °C. Quina eficiència té?',
+      'Un recuperador recibe aire exterior a ' + te + ' °C y extracción a ' + tx + ' °C, y el aire nuevo sale a ' + n(ti) + ' °C. ¿Qué eficiencia tiene?',
+      ef, [100 - ef, ef * 0.85, Math.min(ef * 1.12, 98)], 0, '%',
+      'η = (T imp − T ext) / (T extr − T ext) = (' + n(ti) + ' − (' + te + ')) / (' + tx + ' − (' + te + ')) = ' + fmt(ef, 0) + ' %.', 'η = (T imp − T ext) / (T extr − T ext) = (' + n(ti) + ' − (' + te + ')) / (' + tx + ' − (' + te + ')) = ' + fmt(ef, 0) + ' %.');
+  } };
+  G.terra = { l: 't2', f: function () {
+    var ta = pick([18, 20, 21, 22]), ts = ta + pick([3, 4, 5, 6, 7]), q = 8.92 * Math.pow(ts - ta, 1.1);
+    return mk('La superfície d’un terra radiant és a ' + ts + ' °C i l’ambient a ' + ta + ' °C. Quanta calor dona per m² (q ≈ 8,92 · ΔT^1,1)?',
+      'La superficie de un suelo radiante está a ' + ts + ' °C y el ambiente a ' + ta + ' °C. ¿Cuánto calor da por m² (q ≈ 8,92 · ΔT^1,1)?',
+      q, [8.92 * (ts - ta), q * 2, 8.92 * Math.pow(ts, 1.1) / 10], 0, 'W/m²',
+      'q = 8,92 × (' + ts + ' − ' + ta + ')^1,1 = 8,92 × ' + (ts - ta) + '^1,1 = ' + fmt(q, 0) + ' W/m².', 'q = 8,92 × (' + ts + ' − ' + ta + ')^1,1 = 8,92 × ' + (ts - ta) + '^1,1 = ' + fmt(q, 0) + ' W/m².');
+  } };
   window.GEN = { list: G, make: function (id) { return G[id] ? G[id].f() : null; } };
 })();

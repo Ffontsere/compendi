@@ -230,6 +230,17 @@ FORM = {
     'Llei de Stefan-Boltzmann (radiació)': (0.9 * 5.670374e-8 * p25, '37 W'),
     'Efecte Joule': (10 ** 2 * 0.0175 * 40 / 1.5, '47 W'),
     'Lleis de Kirchhoff': (4 * 0.25, '1 A'),
+    'Coeficient U d’un tancament': (1 / (0.13 + 0.05 / 0.035 + 0.24 / 0.6 + 0.04), '0,5 W/m²·K'),
+    'Emissió d’un terra radiant': (8.92 * 9 ** 1.1, '100 W/m²'),
+    'Factor de fricció (Swamee-Jain)': (colebrook(40000, 0.0273), '0,0266'),
+    'NPSH disponible': ((1.01325 + 0.5 - 0.4739) * 1e5 / (rho_w(80) * 9.81), '10,9 m'),
+    'Cabal d’aire per renovacions': (2 * 300, '600 m³/h'),
+    'Eficiència d’un recuperador': ((14 - 0) / (20 - 0) * 100, '70 %'),
+    'Corrent d’un motor trifàsic': (5500 / (math.sqrt(3) * 400 * 0.85 * 0.88), '10,6 A'),
+    'Velocitat síncrona d’un motor': (60 * 50 / 2, '1.500 rpm'),
+    'Caiguda de tensió en una línia monofàsica': (2 * 30 * 10 * 0.0175 / 1.5, '7 V'),
+    'Resistència d’una sonda Pt100 o Pt1000': (1000 * (1 + 3.9083e-3 * 60 - 5.775e-7 * 60 ** 2), '1.231 Ω'),
+    'Escalat d’un senyal 4–20 mA': ((12 - 4) / 16 * 10, '5 bar'),
 }
 
 
@@ -283,6 +294,11 @@ def generadors(pg):
         'kvq': (r'Kv ([\d,]+) a la posició ajustada i hi mesures (\d+) kPa', lambda kv, dp: kv * math.sqrt(dp / 100)),
         'afinitat': (r'consumeix ([\d,]+) kW al 100 % de velocitat\. Quant consumeix aproximadament al (\d+) %', lambda P, s: P * (s / 100) ** 3),
         'bomba': (r'dona (\d+) m³/h a (\d+) mca amb un rendiment de ([\d,]+)', lambda Q, H, e: Q * H / (367 * e)),
+        'motor': (r'de ([\d,]+) kW de placa a 400 V, amb cos φ = ([\d,]+) i rendiment ([\d,]+)', lambda P, c, e: P * 1000 / (math.sqrt(3) * 400 * c * e)),
+        'caiguda': (r'de (\d+) m \(només anada\) i ([\d,]+) mm² de coure porta (\d+) A', lambda L, S, I: 2 * L * I * 0.0175 / S),
+        'senyal': (r'de rang (\d+) a (\d+) \S+ dona (\d+) mA', lambda a, b, I: a + (I - 4) / 16 * (b - a)),
+        'recup': (r'exterior a (-?\d+) °C i extracció a (\d+) °C, i l’aire nou surt a ([\d,]+) °C', lambda te, tx, ti: (ti - te) / (tx - te) * 100),
+        'terra': (r'és a (\d+) °C i l’ambient a (\d+) °C', lambda ts, ta: 8.92 * (ts - ta) ** 1.1),
     }
     for gid, (rx, fn) in rec.items():
         if gid not in r: fails.append(f'generador {gid}: ja no existeix (actualitza dev/t_calculs.py)'); continue
