@@ -1,0 +1,27 @@
+{
+  "serviceWorker": {
+    "file": "sw.js",
+    "what": "V (compendi-vN)",
+    "extra": "i, si hi ha un fitxer JS nou, afegeix-lo a SHELL",
+    "ignore": [
+      ".claude/",
+      ".github/",
+      ".githooks/",
+      "tests/",
+      "dev/",
+      ".md",
+      ".gitignore",
+      "package.json",
+      "package-lock.json",
+      "src/",
+      "build.py",
+      ".nojekyll"
+    ]
+  },
+  "protectedFiles": [
+    {
+      "file": "data/manual.json",
+      "why": "Es genera: edita src/ i executa python3 build.py."
+    }
+  ]
+}

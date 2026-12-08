@@ -36,6 +36,8 @@ No canviïs cap valor normatiu sense font oficial (BOE, text consolidat). Compro
 
 ## Com fer un canvi
 
+Ganxos de Claude Code (`.claude/settings.json` + `.claude/hooks/`): aturen commits a `main` i commits amb secrets, bloquegen l'edició a mà de `data/manual.json`, passen `node --check` a cada edició i recorden pujar `V` a `sw.js`.
+
 1. Branca nova, mai directament a `main`. Mostra el diff abans del commit.
 2. Contingut: edita `src/` i `python3 build.py`. Sintaxi: `for f in js/*.js sw.js; do node --check $f; done`.
 3. Figures: `python3 dev/fig_lint.py` → «0 problemes»; després `dev/shot.py` i mira la imatge.
