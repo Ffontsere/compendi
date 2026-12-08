@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node --check:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git checkout -b:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(python3 build.py)",
+      "Bash(python3 dev/proves.py)"
+    ],
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(wrangler deploy:*)",
+      "Bash(npx wrangler deploy:*)",
+      "Bash(wrangler secret:*)",
+      "Bash(npx wrangler secret:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.dev.vars)"
+    ]
+  }
+}
