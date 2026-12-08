@@ -9,7 +9,7 @@
   // opcions: correcta + errors típics; si dos surten iguals, se n'afegeixen de raonables
   function mk(qca, qes, c, wrongs, d, unit, eca, ees) {
     var u = unit ? ' ' + unit : '', seen = {}, o = [];
-    function add(v) { if (!isFinite(v) || v <= 0) return; var s = fmt(v, d) + u; if (!seen[s]) { seen[s] = 1; o.push(s); } }
+    function add(v) { if (!isFinite(v) || v <= 0 || +v.toFixed(d) === 0) return; /* una opció que s’arrodoneix a 0 no és creïble */ var s = fmt(v, d) + u; if (!seen[s]) { seen[s] = 1; o.push(s); } }
     add(c); wrongs.forEach(add);
     [2, 0.5, 1.5, 0.7, 3, 0.3].forEach(function (k) { if (o.length < 4) add(c * k); });
     o = o.slice(0, 4);

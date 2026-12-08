@@ -1,7 +1,7 @@
 """Proves de la Videoteca: llista, cerca, filtres, marca de vist (i sincronia), lliçó, suggeriment setmanal."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import OUT, BASE, launch_args
+from devenv import OUT, BASE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -67,7 +67,8 @@ async def main():
         await d.evaluate("MT.state().lang='es'; location.hash='#carrera'; location.hash='#videos'"); await d.wait_for_timeout(300)
         out['es_title'] = await d.evaluate("document.querySelector('h1').textContent")
         await shot(d, 'v_desk')
-        print(out); print('errors', errs)
+        print(out)
+        finish(errs, check(out, {'no_title_meta': [], 'tabs_overflow_page': False, 'player': True, 'payload_vids': True}))
         await b.close()
 
 asyncio.run(main())

@@ -1,7 +1,7 @@
 """Proves de la pestanya Eines: conversor obert, preferides (i sincronia), calculadores plegades, enllaços, navegació i dreceres."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import ROOT, OUT, BASE, launch_args
+from devenv import ROOT, OUT, BASE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -69,7 +69,9 @@ async def main():
         await shot(d, 'e_desk')
         man = json.load(open(os.path.join(ROOT, 'manifest.json')))
         out['shortcuts'] = [s['url'] for s in man['shortcuts']]
-        print(out); print('errors', errs)
+        print(out)
+        finish(errs, check(out, {'bnav_fits': True, 'hdr_fits': True, 'names_ok': True, 'closed_not_mounted': True, 'kv_mounted': True,
+            'all_mounted_ca': [], 'all_mounted_es': [], 'deep_open': True}))
         await b.close()
 
 asyncio.run(main())

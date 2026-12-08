@@ -1,7 +1,7 @@
 """Proves del diagnòstic guiat i del càlcul encadenat d'un circuit."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import OUT, BASE, launch_args
+from devenv import OUT, BASE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -69,7 +69,8 @@ async def main():
         out['dim_fuzz'] = await m.evaluate("""(()=>{var bad=0;for(var i=0;i<2000;i++){var x={P:1+Math.random()*500,dT:3+Math.random()*30,Lc:Math.random()*400,sing:Math.random()*80,dpEq:Math.random()*60,Rmax:50+Math.random()*400,aut:0.2+Math.random()*0.6,vmax:1.5,dn:0};var r=MT_DIM(x);
           if(![r.Q,r.dpCirc,r.kv,r.kvs,r.H,r.autR].every(isFinite)||r.H<=0) bad++;} return bad;})()""")
         for k, v in out.items(): print(k, v)
-        print('errors', errs[:10])
         await b.close()
+        finish(errs, check(out, {'diag_list': lambda n: n >= 7, 'tabs_overflow': False, 'leaves_ca': lambda n: n > 0 and n == out.get('leaves_es'),
+            'search_diag': True, 'dim_overflow': False, 'dim_bad': True, 'dim_fuzz': 0}))
 
 asyncio.run(main())

@@ -3,7 +3,7 @@ La síntesi del navegador se substitueix per una de falsa que registra el que di
 i acaba cada frase a l'instant, perquè la prova sigui ràpida i no depengui de les veus instal·lades."""
 import json
 from playwright.sync_api import sync_playwright
-from devenv import BASE, OUT, launch_args
+from devenv import BASE, OUT, launch_args, finish, check
 
 FAKE = """
 (function(){
@@ -95,4 +95,4 @@ with sync_playwright() as p:
     pg.click('#listen'); pg.wait_for_timeout(40); pg.click('[data-va=tog]'); pg.wait_for_timeout(100)
     pg.screenshot(path=OUT + '/veu_lesson_d.png')
     b.close()
-print('errors', errors)
+finish(errors)

@@ -2,7 +2,7 @@
 fitxa de camp, preguntes de consultes reals i sincronia (merge)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import OUT, BASE, SAMPLE, launch_args
+from devenv import OUT, BASE, SAMPLE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -103,7 +103,9 @@ async def main():
         out['carnot'] = await m.eval_on_selector_all('.fcard:not([hidden])', 'e=>e.length')
 
         for k, v in out.items(): print(k, v)
-        print('errors', errs[:10])
         await b.close()
+        finish(errs, check(out, {'gen': lambda g: g['n'] >= 20 and not g['bad'], 'gq': True, 'note_search': True, 'avui_general': True,
+            'general_answered': 20, 'progres_overflow': False, 'custom_listed': True, 'fitxa_tables': lambda n: n > 0, 'fitxa_overflow': False,
+            'cq_button': True, 'custom_deleted': True, 'formules': lambda n: n >= 40, 'carnot': lambda n: n >= 1}))
 
 asyncio.run(main())

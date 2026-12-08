@@ -327,7 +327,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
         var y = window.scrollY; vTools(v); window.scrollTo(0, y);
       };
     });
-    if (open && $('#t-' + open)) setTimeout(function () { $('#t-' + open).scrollIntoView(); }, 60);
+    if (open && $('#t-' + open)) setTimeout(function () { var e = $('#t-' + open); if (e) e.scrollIntoView(); }, 60);   // si ja s’ha canviat de pantalla, l’element no hi és
   }
 
   // ---------- AVUI ----------

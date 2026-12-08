@@ -1,0 +1,5 @@
+#!/bin/sh
+# Abans de publicar (push), passa totes les proves. S'activa un cop amb:  git config core.hooksPath dev/hooks
+# Per saltar-ho en una emergència:  git push --no-verify
+echo "Proves del Compendi abans del push..."
+python3 dev/proves.py || { echo "No es publica: arregla les proves que fallen."; exit 1; }

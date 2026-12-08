@@ -1,7 +1,7 @@
 """Sincronia de les consultes de correu: payload, retall del correu, fusió entre aparells i text de privacitat."""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import BASE, SAMPLE, launch_args
+from devenv import BASE, SAMPLE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 
@@ -54,7 +54,8 @@ async def main():
         out['tomb_in_payload'] = await m.evaluate("MT.payload().cases.some(c=>c.ts==2000&&c.del&&!c.mail)")
         out['tomb_beats_old_remote'] = await m.evaluate("""s=>{var r=JSON.parse(s);var x=MT.merge(MT.state(),{cases:[{ts:2000,m:3000,mail:'vell',r:r}]}).cases;return x.find(c=>c.ts==2000).del===1}""", sample)
         out['remote_tomb_deletes'] = await m.evaluate("""(()=>{var x=MT.merge(MT.state(),{cases:[{ts:1000,del:1,m:Date.now()+1000}]}).cases;return x.find(c=>c.ts==1000).del===1})()""")
-        print(out); print('errors', errs)
+        print(out)
+        finish(errs, check(out, {'older_remote_ignored': 'nou', 'edit_m': True, 'tomb_in_payload': True, 'tomb_beats_old_remote': True, 'remote_tomb_deletes': True}))
         await b.close()
 
 asyncio.run(main())

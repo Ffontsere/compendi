@@ -1,6 +1,6 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args
+from devenv import ROOT, OUT, SINGLE, BASE as _BASE, SAMPLE, launch_args, finish, check
 import asyncio
 from playwright.async_api import async_playwright
 BASE = _BASE
@@ -25,6 +25,6 @@ async def main():
         print('concepts', await m.eval_on_selector_all('.conc b', 'e=>e.map(x=>x.textContent)'))
         await m.click('#cfocus'); await m.goto(BASE + '#avui'); await m.wait_for_timeout(400)
         await m.screenshot(path='/tmp/avui_focus.png')
-        print('errors', errs)
+        finish(errs)
         await b.close()
 asyncio.run(main())
