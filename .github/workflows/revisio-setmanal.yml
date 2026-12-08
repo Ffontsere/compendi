@@ -7,6 +7,7 @@ on:
     - cron: '0 6 * * 1'   # 06:00 UTC = 7:00 a Madrid a l'hivern, 8:00 a l'estiu
   workflow_dispatch:
   push:
+    branches: [main]   # només main és el que es publica: en una branca la versió no pot coincidir
     paths:
       - dev/revisio_setmanal.py
       - .github/workflows/revisio-setmanal.yml

@@ -35,6 +35,23 @@ def get(url, intents=3):
     return darrer
 
 
+def versio(text):
+    m = re.search(r"compendi-v\d+", text)
+    return m.group() if m else None
+
+
+def espera_publicacio(viva, local, intents=10, pausa=30):
+    """Pages triga a publicar després d'un push: torna a mirar sw.js durant uns minuts abans d'avisar."""
+    for _ in range(intents):
+        if viva == local:
+            break
+        time.sleep(pausa)
+        codi, cos = get(WEB + 'sw.js')
+        if codi == 200:
+            viva = versio(cos) or viva
+    return viva
+
+
 def revisa_web():
     probs = []
     for cami, ha_de_tenir in (('', '<html'), ('data/manual.json', '"cursos"'), ('sw.js', 'compendi-v')):
@@ -44,10 +61,12 @@ def revisa_web():
         elif ha_de_tenir not in cos:
             probs.append(f'`{WEB + cami}` respon però el contingut no és l\'esperat.')
         elif cami == 'sw.js':
-            viva = re.search(r"compendi-v\d+", cos)
-            local = re.search(r"compendi-v\d+", (ARREL / 'sw.js').read_text())
-            if viva and local and viva.group() != local.group():
-                probs.append(f'La web publicada és la {viva.group()} però el repositori és a la {local.group()}: '
+            local = versio((ARREL / 'sw.js').read_text())
+            viva = versio(cos)
+            if viva and local:
+                viva = espera_publicacio(viva, local)
+            if viva and local and viva != local:
+                probs.append(f'La web publicada és la {viva} però el repositori és a la {local}: '
                              'GitHub Pages no ha publicat l\'últim canvi.')
     return probs
 
