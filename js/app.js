@@ -690,7 +690,9 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       var p = keys.length ? ok / keys.length : 0, e = ST.exams[aid] || { best: 0 };
       e.best = Math.max(e.best || 0, p); e.ts = Date.now(); ST.exams[aid] = e; save();
       v.innerHTML = '<div class="crumbs"><a href="#a/' + aid + '">' + esc(L(a).t) + '</a> › <span>' + tx('examRes') + '</span></div><div class="card done-box"><div class="big">' + Math.round(p * 100) + ' %</div><p><b>' + ok + '/' + keys.length + '</b></p><p>' + esc(p >= PASS ? tx('examPass') : tx('examFail')) + '</p></div>' +
-        '<div class="row"><a class="btn sec" href="#a/' + aid + '">' + esc(L(a).t) + '</a><span class="sp"></span><a class="btn" href="#ex/' + aid + '" onclick="setTimeout(function(){dispatchEvent(new HashChangeEvent(\'hashchange\'))},0)">' + tx('retry') + '</a></div>';
+        '<div class="row"><a class="btn sec" href="#a/' + aid + '">' + esc(L(a).t) + '</a><span class="sp"></span><a class="btn" href="#ex/' + aid + '" id="exr">' + tx('retry') + '</a></div>';
+      // el mateix hash no dispara hashchange: torna a començar l'examen a mà
+      $('#exr').onclick = function (e) { e.preventDefault(); vExam(v, aid); };
     }
     step();
   }
@@ -854,6 +856,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if (y + p.offsetHeight > innerHeight - 70) y = Math.max(8, r.top - p.offsetHeight - 8);
     p.style.left = x + 'px'; p.style.top = y + 'px';
   }
+  function ytFrame(id) { return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>'; }
   function onDocClick(e) {
     var t = e.target;
     var gl = t.closest('a.gl'); if (gl) { e.preventDefault(); showPop(gl); return; }
@@ -867,11 +870,11 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var vp = t.closest('[data-vplay]'); if (vp) {
       var row = vp.closest('.vrow'), ex = row && row.nextElementSibling;
       if (ex && ex.classList.contains('vid')) { ex.remove(); return; }
-      var pl = document.createElement('div'); pl.className = 'vid'; pl.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vp.dataset.vplay) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>';
+      var pl = document.createElement('div'); pl.className = 'vid'; pl.innerHTML = ytFrame(vp.dataset.vplay);
       row.parentNode.insertBefore(pl, row.nextSibling); return;
     }
     var vd = t.closest('.vid'); if (vd && !vd.querySelector('iframe')) {
-      vd.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vd.dataset.v) + '?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="YouTube"></iframe>'; return;
+      vd.innerHTML = ytFrame(vd.dataset.v); return;
     }
     if (POP && !t.closest('.pop')) closePop();
   }
@@ -1099,8 +1102,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function casesOut() { return loadCases().map(function (c) { var m = c.mail || ''; return m.length > CS_MAIL ? Object.assign({}, c, { mail: m.slice(0, CS_MAIL) + '\n[…]', t: 1 }) : c; }); }
   function mergeCases(x, y) {
     var by = {};
-    (x || []).forEach(function (c) { if (c && c.ts) by[c.ts] = c; });
-    (y || []).forEach(function (c) {
+    (Array.isArray(x) ? x : []).forEach(function (c) { if (c && c.ts) by[c.ts] = c; });
+    (Array.isArray(y) ? y : []).forEach(function (c) {
       if (!c || !c.ts || (!c.r && !c.del)) return; var o = by[c.ts];
       if (!o) { by[c.ts] = c; return; }
       if ((c.m || c.ts) > (o.m || o.ts)) by[c.ts] = c.t && !o.t && !c.del && !o.del ? Object.assign({}, c, { mail: o.mail, t: 0 }) : c;
@@ -1148,7 +1151,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
       '<div class="row" style="align-items:flex-end"><div class="field" style="flex:2;min-width:200px;margin:0">' + tx('anNotes') + '<input id="cn" placeholder="' + esc(tx('anNotesPh')) + '"></div>' +
       '<div class="field" style="flex:1;min-width:120px;margin:0">' + tx('anLang') + '<select id="cl"><option value="">' + tx('anAuto') + '</option><option value="ca">Català</option><option value="es">Castellano</option><option value="en">English</option></select></div>' +
       '<button class="btn" id="cgo">' + tx('anGo') + '</button></div></div><div id="cres"></div>';
-    var crow = function (c) { return '<tr><td><a href="#" data-case="' + c.ts + '">' + esc(c.r.assumpte || '—') + '</a></td><td class="num keep">' + new Date(c.ts).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; };
+    var crow = function (c) { return '<tr><td><a href="#" data-case="' + esc(c.ts) + '">' + esc(c.r.assumpte || '—') + '</a></td><td class="num keep">' + new Date(c.ts).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; };
     var pin = cases.filter(function (c) { return c.p; }), rec = cases.filter(function (c) { return !c.p; });
     if (pin.length) h += '<div class="sec-t">' + (es ? 'Consultas guardadas' : 'Consultes desades') + '</div><table class="tbl">' + pin.map(crow).join('') + '</table>';
     if (rec.length) h += '<div class="sec-t">' + tx('anHist') + '</div><table class="tbl">' + rec.map(crow).join('') + '</table>';
@@ -1233,28 +1236,40 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   }
 
   // ---------- AJUSTOS i SINCRONIA ----------
+  function objKeys(o) { return o && typeof o === 'object' ? Object.keys(o).filter(function (k) { return k !== '__proto__' && o[k] && typeof o[k] === 'object'; }) : []; }
   function merge(a, b) {
     var r = JSON.parse(JSON.stringify(a));
-    Object.keys(b.les || {}).forEach(function (k) { var x = r.les[k], y = b.les[k]; if (!x || (y.done && (!x.done || y.done < x.done))) r.les[k] = y; });
-    Object.keys(b.cards || {}).forEach(function (k) { var x = r.cards[k], y = b.cards[k]; if (!x || (y.ts || 0) > (x.ts || 0)) r.cards[k] = y; });
-    Object.keys(b.exams || {}).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
-    Object.keys(b.days || {}).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
+    objKeys(b.les).forEach(function (k) { var x = r.les[k], y = b.les[k]; if (!x || (y.done && (!x.done || y.done < x.done))) r.les[k] = y; });
+    objKeys(b.cards).forEach(function (k) { var x = r.cards[k], y = b.cards[k]; if (!x || (y.ts || 0) > (x.ts || 0)) r.cards[k] = y; });
+    objKeys(b.exams).forEach(function (k) { var x = r.exams[k], y = b.exams[k]; if (!x || y.best > x.best) r.exams[k] = y; });
+    objKeys(b.days).forEach(function (k) { var x = r.days[k] || { q: 0, l: 0, s: 0 }, y = b.days[k]; r.days[k] = { q: Math.max(x.q || 0, y.q || 0), l: Math.max(x.l || 0, y.l || 0), s: Math.max(x.s || 0, y.s || 0) }; });
     if (b.focus && (!r.focus || (b.focus.ts || 0) > (r.focus.ts || 0))) r.focus = b.focus;
-    ['custom', 'notes', 'vids', 'favs'].forEach(function (f) { r[f] = r[f] || {}; Object.keys(b[f] || {}).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
+    ['custom', 'notes', 'vids', 'favs'].forEach(function (f) { r[f] = r[f] || {}; objKeys(b[f]).forEach(function (k) { var x = r[f][k], y = b[f][k]; if (!x || (y.ts || 0) > (x.ts || 0)) r[f][k] = y; }); });
     if (b.weekly && (!r.weekly || (b.weekly.ts || 0) > (r.weekly.ts || 0))) r.weekly = b.weekly;
     r.cases = mergeCases(a.cases || loadCases(), b.cases);
     return r;
   }
   function applyMerge(m) { ST.les = m.les; ST.cards = m.cards; ST.exams = m.exams; ST.days = m.days; ST.focus = m.focus || null; ST.custom = m.custom || {}; ST.notes = m.notes || {}; ST.vids = m.vids || {}; ST.favs = m.favs || {}; ST.weekly = m.weekly || null; if (m.cases) saveCases(m.cases); ensureGen(); }
   function payload() { return { v: 2, les: ST.les, cards: ST.cards, exams: ST.exams, days: ST.days, focus: ST.focus || null, custom: ST.custom || {}, notes: ST.notes || {}, vids: ST.vids || {}, favs: ST.favs || {}, weekly: ST.weekly || null, cases: casesOut(), ts: Date.now() }; }
+  // null: encara no hi ha res desat; undefined: resposta que no s'entén
+  function remoteProgress(t) {
+    if (!t) return null;
+    var j; try { j = JSON.parse(t); } catch (e) { return undefined; }
+    if (j && typeof j === 'object' && 'value' in j) { j = j.value; if (typeof j === 'string') { try { j = JSON.parse(j); } catch (e) { return undefined; } } }
+    if (j === null) return null;
+    return j && typeof j === 'object' && j.les && typeof j.les === 'object' ? j : undefined;
+  }
   function sync(verbose) {
     var s = ST.sync; if (!s.code || !s.token) { if (verbose) toast(tx('syncOff')); return Promise.resolve(false); }
     var url = API + '/kv/' + encodeURIComponent('manual:progress:' + s.code.trim().toLowerCase()), H = { 'X-Auth-Token': s.token };
     return fetch(url, { headers: H, cache: 'no-store' }).then(function (r) {
       if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.text();
     }).then(function (t) {
-      var remote = null; try { remote = t ? JSON.parse(t) : null; if (remote && typeof remote.value === 'string') remote = JSON.parse(remote.value); } catch (e) { remote = null; }
-      if (remote && remote.les) applyMerge(merge(ST, remote));
+      // lkn-proxy torna {key, value}: value és l'objecte desat (o null si encara no n'hi ha cap).
+      // Si la resposta no s'entén, no es puja res: millor no sincronitzar que trepitjar el progrés de l'altre aparell.
+      var remote = remoteProgress(t);
+      if (remote === undefined) throw new Error(ST.lang === 'es' ? 'respuesta del servidor no reconocida' : 'resposta del servidor no reconeguda');
+      if (remote) applyMerge(merge(ST, remote));
       return fetch(url, { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, H), body: JSON.stringify(payload()) });
     }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -1333,6 +1348,6 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && D && ST.sync.code && ST.sync.token) sync(false); });
   }
-  window.MT = { state: function () { return ST; }, data: function () { return D; }, merge: merge, inline: inline, payload: payload };
+  window.MT = { state: function () { return ST; }, data: function () { return D; }, merge: merge, inline: inline, payload: payload, sync: sync };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
