@@ -1197,6 +1197,140 @@
 }
 }
 ]
+},
+{
+"id": "ai0",
+"lvl": "t",
+"ex": 1,
+"fx": "P = Pa + Pv   ·   HR = Pv / Psat(T) × 100   ·   x = 622 · Pv / (P − Pv)",
+"fig": "dalton",
+"sim": "rosada",
+"vid": "BqFVtlQa-2w",
+"pre": [
+"q7",
+"q3"
+],
+"ca": {
+"t": "Llei de Dalton: pressions parcials i aire humit",
+"s": "L’aire és una barreja de gasos i cadascun empeny pel seu compte. La part que empeny el vapor d’aigua explica la humitat i el punt de rosada.",
+"idea": "Penseu en una habitació amb dues persones que empenyen la mateixa porta: la força total és la suma del que fa cadascuna. A l’aire passa igual: l’aire sec empeny una part i el vapor d’aigua una altra de molt més petita.",
+"c": [
+"La **llei de Dalton** (1801) diu que en una barreja de gasos la pressió total és la suma de les **pressions parcials**: la que faria cada gas si ocupés tot sol el mateix volum. Cada gas es comporta com si els altres no hi fossin.",
+"L’aire humit és una barreja d’aire sec i vapor d’aigua: P = Pa + Pv. A nivell del mar P ≈ 101,3 kPa, i el vapor en sol aportar només entre 1 i 3 kPa. És poc, però és el que decideix si una paret o una canonada es mullen.",
+"Per a cada temperatura hi ha una **pressió de saturació** Psat(T): el màxim que pot empènyer el vapor abans de tornar-se aigua. Creix molt de pressa amb la temperatura: 1,23 kPa a 10 °C, 2,34 kPa a 20 °C, 3,17 kPa a 25 °C i 4,25 kPa a 30 °C.",
+"La **humitat relativa** és el quocient entre les dues: HR = Pv / Psat(T) × 100. Per això, si refredes l’aire sense treure-li aigua, Pv no canvia però Psat baixa, i la HR puja.",
+"El **punt de rosada** és la temperatura a la qual Psat es fa igual a la Pv que porta l’aire. Qualsevol superfície més freda condensa. Per trobar-lo, es busca a la taula quina temperatura té aquella pressió de saturació.",
+"La **humitat absoluta** surt també de Dalton: x = 622 · Pv / (P − Pv) en grams d’aigua per kg d’aire sec. El 622 és el quocient entre les masses molars de l’aigua i de l’aire (18 / 29) multiplicat per 1.000."
+],
+"ex": "Aire a 25 °C i 50 % d’HR: Psat(25 °C) = 3,17 kPa, i Pv = 0,50 × 3,17 = 1,58 kPa. L’aire sec empeny la resta: 101,3 − 1,58 ≈ 99,7 kPa. La humitat absoluta és 622 × 1,58 / 99,7 ≈ 9,9 g/kg, i el punt de rosada és la temperatura amb Psat = 1,58 kPa: ≈ 13,9 °C. Una canonada d’aigua freda a 12 °C sense aïllar degotarà.",
+"err": [
+"Pensar que la HR és la quantitat d’aigua de l’aire: és un percentatge respecte del màxim a aquella temperatura.",
+"Restar la pressió de vapor de la pressió del manòmetre: Dalton treballa amb pressions absolutes.",
+"Creure que escalfar l’aire li treu aigua: baixa la HR perquè puja Psat, però Pv i els grams per kg no canvien."
+],
+"rec": [
+"Pressió total = suma de pressions parcials.",
+"HR = Pv / Psat(T).",
+"Punt de rosada: on Psat(T) = Pv."
+],
+"font": "Llei de Dalton de les pressions parcials (John Dalton, 1801); ASHRAE Handbook, Fundamentals, cap. 1 (Psicrometria)."
+},
+"es": {
+"t": "Ley de Dalton: presiones parciales y aire húmedo",
+"s": "El aire es una mezcla de gases y cada uno empuja por su cuenta. La parte que empuja el vapor de agua explica la humedad y el punto de rocío.",
+"idea": "Pensad en una habitación con dos personas que empujan la misma puerta: la fuerza total es la suma de lo que hace cada una. En el aire pasa igual: el aire seco empuja una parte y el vapor de agua otra mucho más pequeña.",
+"c": [
+"La **ley de Dalton** (1801) dice que en una mezcla de gases la presión total es la suma de las **presiones parciales**: la que haría cada gas si ocupara él solo el mismo volumen. Cada gas se comporta como si los demás no estuvieran.",
+"El aire húmedo es una mezcla de aire seco y vapor de agua: P = Pa + Pv. A nivel del mar P ≈ 101,3 kPa, y el vapor suele aportar solo entre 1 y 3 kPa. Es poco, pero es lo que decide si una pared o una tubería se mojan.",
+"Para cada temperatura hay una **presión de saturación** Psat(T): lo máximo que puede empujar el vapor antes de volver a ser agua. Crece muy deprisa con la temperatura: 1,23 kPa a 10 °C, 2,34 kPa a 20 °C, 3,17 kPa a 25 °C y 4,25 kPa a 30 °C.",
+"La **humedad relativa** es el cociente entre las dos: HR = Pv / Psat(T) × 100. Por eso, si enfrías el aire sin quitarle agua, Pv no cambia pero Psat baja, y la HR sube.",
+"El **punto de rocío** es la temperatura a la que Psat se iguala a la Pv que lleva el aire. Cualquier superficie más fría condensa. Para encontrarlo, se busca en la tabla qué temperatura tiene esa presión de saturación.",
+"La **humedad absoluta** sale también de Dalton: x = 622 · Pv / (P − Pv) en gramos de agua por kg de aire seco. El 622 es el cociente entre las masas molares del agua y del aire (18 / 29) multiplicado por 1.000."
+],
+"ex": "Aire a 25 °C y 50 % de HR: Psat(25 °C) = 3,17 kPa, y Pv = 0,50 × 3,17 = 1,58 kPa. El aire seco empuja el resto: 101,3 − 1,58 ≈ 99,7 kPa. La humedad absoluta es 622 × 1,58 / 99,7 ≈ 9,9 g/kg, y el punto de rocío es la temperatura con Psat = 1,58 kPa: ≈ 13,9 °C. Una tubería de agua fría a 12 °C sin aislar goteará.",
+"err": [
+"Pensar que la HR es la cantidad de agua del aire: es un porcentaje respecto del máximo a esa temperatura.",
+"Restar la presión de vapor de la presión del manómetro: Dalton trabaja con presiones absolutas.",
+"Creer que calentar el aire le quita agua: baja la HR porque sube Psat, pero Pv y los gramos por kg no cambian."
+],
+"rec": [
+"Presión total = suma de presiones parciales.",
+"HR = Pv / Psat(T).",
+"Punto de rocío: donde Psat(T) = Pv."
+],
+"font": "Ley de Dalton de las presiones parciales (John Dalton, 1801); ASHRAE Handbook, Fundamentals, cap. 1 (Psicrometría)."
+},
+"q": [
+{
+"a": 2,
+"ca": {
+"q": "L’aire d’una sala és a 20 °C (Psat = 2,34 kPa) i el vapor hi té una pressió parcial d’1,40 kPa. Quina és la humitat relativa?",
+"o": [
+"40 %",
+"100 %",
+"60 %",
+"1,4 %"
+],
+"e": "HR = Pv / Psat = 1,40 / 2,34 ≈ 0,60, és a dir, un 60 %."
+},
+"es": {
+"q": "El aire de una sala está a 20 °C (Psat = 2,34 kPa) y el vapor tiene una presión parcial de 1,40 kPa. ¿Cuál es la humedad relativa?",
+"o": [
+"40 %",
+"100 %",
+"60 %",
+"1,4 %"
+],
+"e": "HR = Pv / Psat = 1,40 / 2,34 ≈ 0,60, es decir, un 60 %."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Segons la llei de Dalton, què passa amb la pressió total de l’aire humit?",
+"o": [
+"És la de l’aire sec",
+"La suma de l’aire sec i el vapor",
+"És la del vapor d’aigua",
+"És la mitjana de totes dues"
+],
+"e": "Cada gas de la barreja aporta la seva pressió parcial i la total n’és la suma: P = Pa + Pv."
+},
+"es": {
+"q": "Según la ley de Dalton, ¿qué pasa con la presión total del aire húmedo?",
+"o": [
+"Es la del aire seco",
+"La suma del aire seco y el vapor",
+"Es la del vapor de agua",
+"Es la media de ambas"
+],
+"e": "Cada gas de la mezcla aporta su presión parcial y la total es la suma: P = Pa + Pv."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Escalfes aire de 15 a 25 °C sense afegir-hi ni treure-hi aigua. Què passa amb la pressió parcial del vapor?",
+"o": [
+"No canvia",
+"Es dobla",
+"Baixa a la meitat",
+"Arriba a la de saturació"
+],
+"e": "Pv depèn de quanta aigua hi ha, no de la temperatura. El que puja és Psat, i per això baixa la HR."
+},
+"es": {
+"q": "Calientas aire de 15 a 25 °C sin añadir ni quitar agua. ¿Qué pasa con la presión parcial del vapor?",
+"o": [
+"No cambia",
+"Se duplica",
+"Baja a la mitad",
+"Llega a la de saturación"
+],
+"e": "Pv depende de cuánta agua hay, no de la temperatura. Lo que sube es Psat, y por eso baja la HR."
+}
+}
+]
 }
 ],
 "glossari": [
@@ -1498,6 +1632,42 @@
 "es": [
 "Inducción electromagnética",
 "Un campo magnético que varía genera tensión en un conductor (ley de Faraday). Hace girar los motores y funcionar los transformadores."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Llei de Dalton",
+"La pressió total d’una barreja de gasos és la suma de les pressions parcials de cada gas. A l’aire humit: P = Pa + Pv."
+],
+"es": [
+"Ley de Dalton",
+"La presión total de una mezcla de gases es la suma de las presiones parciales de cada gas. En el aire húmedo: P = Pa + Pv."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Pressió parcial",
+"La pressió que faria un gas d’una barreja si ocupés tot sol el volum. La del vapor d’aigua (Pv) marca la humitat de l’aire."
+],
+"es": [
+"Presión parcial",
+"La presión que haría un gas de una mezcla si ocupara él solo el volumen. La del vapor de agua (Pv) marca la humedad del aire."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Pressió de saturació",
+"La pressió parcial màxima que pot tenir el vapor d’aigua a una temperatura; per sobre, condensa. Creix molt amb la temperatura."
+],
+"es": [
+"Presión de saturación",
+"La presión parcial máxima que puede tener el vapor de agua a una temperatura; por encima, condensa. Crece mucho con la temperatura."
 ]
 }
 ]
