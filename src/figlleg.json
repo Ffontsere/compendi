@@ -353,6 +353,44 @@
    ]
   ]
  },
+ "dalton": {
+  "p": [
+   "La pressió de l’aire humit és la de l’aire sec més la del vapor. Dividint la pressió del vapor entre la màxima que admet a aquella temperatura surt la humitat relativa.",
+   "La presión del aire húmedo es la del aire seco más la del vapor. Dividiendo la presión del vapor entre la máxima que admite a esa temperatura sale la humedad relativa."
+  ],
+  "v": [
+   [
+    "Pa",
+    "pressió parcial de l’aire sec",
+    "presión parcial del aire seco",
+    "kPa"
+   ],
+   [
+    "Pv",
+    "pressió parcial del vapor d’aigua",
+    "presión parcial del vapor de agua",
+    "kPa"
+   ],
+   [
+    "P",
+    "pressió total",
+    "presión total",
+    "kPa"
+   ],
+   [
+    "Psat(25 °C)",
+    "pressió de saturació a 25 °C",
+    "presión de saturación a 25 °C",
+    "kPa"
+   ],
+   [
+    "HR",
+    "humitat relativa",
+    "humedad relativa",
+    "%"
+   ]
+  ]
+ },
  "faraday": {
   "p": [
    "La tensió de cada bobina és proporcional a les seves espires: amb 1.150 espires a 230 V, 120 espires donen 24 V. La tensió induïda és més gran quan el flux canvia més de pressa, no quan és més gran.",

@@ -467,4 +467,25 @@
     b += t(230, 224, T('amb corrent continu el flux no canvia: no hi ha tensió', 'con corriente continua el flujo no cambia: no hay tensión'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 236, b), cap: T('Llei de Faraday en un transformador: el flux que canvia al nucli indueix tensió a cada espira; la tensió és proporcional al nombre d’espires.', 'Ley de Faraday en un transformador: el flujo que cambia en el núcleo induce tensión en cada espira; la tensión es proporcional al número de espiras.') };
   };
+
+  F.dalton = function () {
+    var b = '';
+    function box_(x, lab, parts) {
+      var y = 40, w = 100, hh = 120, s = Hd(x + w / 2, 22, lab) + R(x, y, w, hh, { r: 4, f: '#fff', w: 1.6 });
+      var i, dots = parts.n, seed = 7;
+      for (i = 0; i < dots; i++) { seed = (seed * 37 + 11) % 101; var cx = x + 10 + (seed * 7 % 80), cy = y + 12 + ((seed * 13 + i * 17) % 96); s += circ(cx, cy, 3, { f: parts.c, s: parts.c, w: 0 }); }
+      return s;
+    }
+    b += box_(24, T('Aire sec', 'Aire seco'), { n: 30, c: C.mut });
+    b += box_(180, T('Vapor d’aigua', 'Vapor de agua'), { n: 4, c: C.ret });
+    b += box_(336, T('Aire humit', 'Aire húmedo'), { n: 30, c: C.mut });
+    var s2 = ''; [[352, 62], [380, 80], [420, 110], [368, 134], [405, 60]].forEach(function (p) { s2 += circ(p[0], p[1], 3.4, { f: C.ret, s: C.ret, w: 0 }); });
+    b += s2;
+    b += t(160, 106, '+', { s: 26, c: C.ink }) + t(316, 106, '=', { s: 26, c: C.ink });
+    b += mono(74, 180, 'Pa ≈ 99,7 kPa', { c: C.mut, w: 700 }) + mono(230, 180, 'Pv ≈ 1,6 kPa', { c: C.ret, w: 700 }) + mono(386, 180, 'P = 101,3 kPa', { w: 700 });
+    b += box(30, 198, 400, 44, '', '', { f: C.pale, s: C.ln });
+    b += mono(230, 216, 'HR = Pv / Psat(25 °C) = 1,6 / 3,17 ≈ 50 %', { w: 700, c: C.dk });
+    b += t(230, 234, T('el punt de rosada és la temperatura amb Psat = Pv: ≈ 14 °C', 'el punto de rocío es la temperatura con Psat = Pv: ≈ 14 °C'), { s: 11, c: C.mut });
+    return { svg: svg(460, 252, b), cap: T('Llei de Dalton: la pressió total de l’aire humit és la de l’aire sec més la del vapor.', 'Ley de Dalton: la presión total del aire húmedo es la del aire seco más la del vapor.') };
+  };
 })();

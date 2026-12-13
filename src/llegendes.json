@@ -2433,6 +2433,59 @@
    ]
   ]
  },
+ "ai0": {
+  "es": "P = Pa + Pv   ·   HR = Pv / Psat(T) × 100   ·   x = 622 · Pv / (P − Pv)",
+  "p": [
+   "La pressió de l’aire és la suma de la que fa l’aire sec i la que fa el vapor d’aigua. La humitat relativa compara la pressió del vapor amb el màxim que admet a aquella temperatura; quan s’hi arriba, l’aigua condensa.",
+   "La presión del aire es la suma de la que hace el aire seco y la que hace el vapor de agua. La humedad relativa compara la presión del vapor con el máximo que admite a esa temperatura; cuando se llega, el agua condensa."
+  ],
+  "v": [
+   [
+    "P",
+    "pressió total (absoluta) de l’aire humit",
+    "presión total (absoluta) del aire húmedo",
+    "kPa"
+   ],
+   [
+    "Pa",
+    "pressió parcial de l’aire sec",
+    "presión parcial del aire seco",
+    "kPa"
+   ],
+   [
+    "Pv",
+    "pressió parcial del vapor d’aigua",
+    "presión parcial del vapor de agua",
+    "kPa"
+   ],
+   [
+    "Psat(T)",
+    "pressió de saturació del vapor a la temperatura T",
+    "presión de saturación del vapor a la temperatura T",
+    "kPa"
+   ],
+   [
+    "HR",
+    "humitat relativa",
+    "humedad relativa",
+    "%"
+   ],
+   [
+    "x",
+    "humitat absoluta",
+    "humedad absoluta",
+    "g/kg aire sec",
+    "x",
+    "g/kg aire seco"
+   ],
+   [
+    "622",
+    "massa molar de l’aigua / la de l’aire (18 / 29) × 1.000",
+    "masa molar del agua / la del aire (18 / 29) × 1.000",
+    "g/kg"
+   ]
+  ]
+ },
  "el10": {
   "es": "ε = − N · ΔΦ / Δt   ·   transformador: V₂ / V₁ = N₂ / N₁",
   "p": [
