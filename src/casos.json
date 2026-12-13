@@ -2404,5 +2404,1325 @@
     "e": "Q = P / (1,163 · ΔT) = 30 / (1,163 × 30) ≈ 0,86 m³/h."
    }
   }
+ ],
+ "h2": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "La fitxa d’una bomba diu H = 6 m i el teu manòmetre diferencial mesura en kPa. Quants kPa són?",
+    "o": [
+     "≈ 60 kPa",
+     "≈ 0,6 kPa",
+     "≈ 600 kPa",
+     "≈ 6 kPa"
+    ],
+    "e": "1 m c.a. ≈ 9,81 kPa: 6 m ≈ 59 kPa ≈ 0,6 bar."
+   },
+   "es": {
+    "q": "La ficha de una bomba dice H = 6 m y tu manómetro diferencial mide en kPa. ¿Cuántos kPa son?",
+    "o": [
+     "≈ 60 kPa",
+     "≈ 0,6 kPa",
+     "≈ 600 kPa",
+     "≈ 6 kPa"
+    ],
+    "e": "1 m c.a. ≈ 9,81 kPa: 6 m ≈ 59 kPa ≈ 0,6 bar."
+   }
+  }
+ ],
+ "h5": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Edifici de radiadors amb termostàtiques i una distribució llarga on es perd molta pressió a les canonades. Quin mode poses a la bomba?",
+    "o": [
+     "Δp proporcional",
+     "Δp constant a l’alçada màxima",
+     "Marxa i paro cada hora",
+     "Velocitat constant al màxim"
+    ],
+    "e": "Quan bona part de la pèrdua és a la distribució, en baixar el cabal també baixa la pèrdua: el Δp proporcional baixa l’alçada i estalvia energia."
+   },
+   "es": {
+    "q": "Edificio de radiadores con termostáticas y una distribución larga donde se pierde mucha presión en las tuberías. ¿Qué modo pones en la bomba?",
+    "o": [
+     "Δp proporcional",
+     "Δp constante a la altura máxima",
+     "Marcha y paro cada hora",
+     "Velocidad constante al máximo"
+    ],
+    "e": "Cuando buena parte de la pérdida está en la distribución, al bajar el caudal también baja la pérdida: el Δp proporcional baja la altura y ahorra energía."
+   }
+  }
+ ],
+ "h6": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "No hi ha cabalímetre. El comptador d’energia marca 25 kW, i amb termòmetres de contacte llegeixes 60 °C a la impulsió i 50 °C al retorn. Quin cabal circula?",
+    "o": [
+     "≈ 2,9 m³/h",
+     "≈ 21 m³/h",
+     "≈ 0,21 m³/h",
+     "≈ 2,1 m³/h"
+    ],
+    "e": "Q = P / (1,163 · ΔT) = 25 / (1,163 × 10) ≈ 2,1 m³/h. Els termòmetres de contacte sobre tub aïllat poden marcar uns graus menys: pren-ho com una estimació."
+   },
+   "es": {
+    "q": "No hay caudalímetro. El contador de energía marca 25 kW, y con termómetros de contacto lees 60 °C en la impulsión y 50 °C en el retorno. ¿Qué caudal circula?",
+    "o": [
+     "≈ 2,9 m³/h",
+     "≈ 21 m³/h",
+     "≈ 0,21 m³/h",
+     "≈ 2,1 m³/h"
+    ],
+    "e": "Q = P / (1,163 · ΔT) = 25 / (1,163 × 10) ≈ 2,1 m³/h. Los termómetros de contacto sobre tubo aislado pueden marcar unos grados menos: tómalo como una estimación."
+   }
+  }
+ ],
+ "h8": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Arriba un comptador d’energia DN20 amb les connexions de rosca G 1. El lampista diu que s’han equivocat de mida. Té raó?",
+    "o": [
+     "No: G 1 vol dir exactament 20 mm",
+     "Sí: un DN20 sempre és rosca G ¾",
+     "Sí: cal retornar-lo i demanar un DN25",
+     "No: la rosca és una mida més gran"
+    ],
+    "e": "Els comptadors porten la rosca una mida més gran que el DN (DN15 → G ¾ B, DN20 → G 1 B) i es connecten al tub amb racords."
+   },
+   "es": {
+    "q": "Llega un contador de energía DN20 con conexiones de rosca G 1. El fontanero dice que se han equivocado de medida. ¿Tiene razón?",
+    "o": [
+     "No: G 1 quiere decir exactamente 20 mm",
+     "Sí: un DN20 siempre es rosca G ¾",
+     "Sí: hay que devolverlo y pedir un DN25",
+     "No: la rosca es una medida mayor"
+    ],
+    "e": "Los contadores llevan la rosca una medida mayor que el DN (DN15 → G ¾ B, DN20 → G 1 B) y se conectan al tubo con racores."
+   }
+  }
+ ],
+ "h9": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Un tram recte de 50 m perd 200 Pa/m i hi sumes un 30 % pels accessoris. Quina pèrdua total hi poses?",
+    "o": [
+     "13 kPa",
+     "1,3 kPa",
+     "130 kPa",
+     "10 kPa"
+    ],
+    "e": "50 m × 200 Pa/m = 10.000 Pa = 10 kPa; amb un 30 % d’accessoris, 10 × 1,3 = 13 kPa."
+   },
+   "es": {
+    "q": "Un tramo recto de 50 m pierde 200 Pa/m y le sumas un 30 % por los accesorios. ¿Qué pérdida total pones?",
+    "o": [
+     "13 kPa",
+     "1,3 kPa",
+     "130 kPa",
+     "10 kPa"
+    ],
+    "e": "50 m × 200 Pa/m = 10.000 Pa = 10 kPa; con un 30 % de accesorios, 10 × 1,3 = 13 kPa."
+   }
+  }
+ ],
+ "v1": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Canvies les vàlvules de 3 vies de tots els fan-coils per vàlvules de 2 vies i deixes la bomba antiga de velocitat fixa. Què passa a càrrega parcial?",
+    "o": [
+     "El cabal de la bomba es manté igual",
+     "El retorn s’escalfa més que la impulsió",
+     "El cabal baixa i el Δp a les vàlvules puja",
+     "La bomba deixa de girar sola"
+    ],
+    "e": "Amb 2 vies el sistema és de cabal variable: quan tanquen, la bomba fixa puja per la corba i les vàlvules reben massa pressió (soroll, mal control). Cal bomba electrònica o un by-pass diferencial."
+   },
+   "es": {
+    "q": "Cambias las válvulas de 3 vías de todos los fancoils por válvulas de 2 vías y dejas la bomba antigua de velocidad fija. ¿Qué pasa a carga parcial?",
+    "o": [
+     "El caudal de la bomba se mantiene igual",
+     "El retorno se calienta más que la impulsión",
+     "El caudal baja y el Δp en las válvulas sube",
+     "La bomba deja de girar sola"
+    ],
+    "e": "Con 2 vías el sistema es de caudal variable: cuando cierran, la bomba fija sube por la curva y las válvulas reciben demasiada presión (ruido, mal control). Hace falta bomba electrónica o un by-pass diferencial."
+   }
+  }
+ ],
+ "v4": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Has posat un regulador de Δp al retorn d’una columna, però quan les vàlvules tanquen el Δp de la columna continua pujant. Què revises primer?",
+    "o": [
+     "El color de la maneta del regulador",
+     "La purga dels radiadors de la planta baixa",
+     "El capil·lar a la impulsió de la mateixa columna",
+     "La temperatura de l’ACS"
+    ],
+    "e": "El regulador compara la pressió del retorn amb la de la impulsió a través del capil·lar. Si no està connectat, està tancat o va a una altra columna, no pot regular."
+   },
+   "es": {
+    "q": "Has puesto un regulador de Δp en el retorno de una columna, pero cuando las válvulas cierran el Δp de la columna sigue subiendo. ¿Qué revisas primero?",
+    "o": [
+     "El color de la maneta del regulador",
+     "La purga de los radiadores de la planta baja",
+     "El capilar a la impulsión de la misma columna",
+     "La temperatura del ACS"
+    ],
+    "e": "El regulador compara la presión del retorno con la de la impulsión a través del capilar. Si no está conectado, está cerrado o va a otra columna, no puede regular."
+   }
+  }
+ ],
+ "v8": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "L’amidament demana una vàlvula de zona DN20 amb Kvs 4 «o equivalent». Trobes una DN20 amb Kvs 2,5 molt més barata. És equivalent?",
+    "o": [
+     "No: el Kvs és diferent i canvia la pèrdua i el control",
+     "No es pot saber sense el color del cos",
+     "Sí: el que compta és el DN",
+     "Sí: un Kvs més baix sempre és millor"
+    ],
+    "e": "Dues vàlvules del mateix DN poden tenir Kvs molt diferents. Amb Kvs 2,5 la pèrdua al mateix cabal és (4/2,5)² ≈ 2,6 vegades més gran."
+   },
+   "es": {
+    "q": "La medición pide una válvula de zona DN20 con Kvs 4 «o equivalente». Encuentras una DN20 con Kvs 2,5 mucho más barata. ¿Es equivalente?",
+    "o": [
+     "No: el Kvs es distinto y cambia la pérdida y el control",
+     "No se puede saber sin el color del cuerpo",
+     "Sí: lo que cuenta es el DN",
+     "Sí: un Kvs más bajo siempre es mejor"
+    ],
+    "e": "Dos válvulas del mismo DN pueden tener Kvs muy distintos. Con Kvs 2,5 la pérdida al mismo caudal es (4/2,5)² ≈ 2,6 veces mayor."
+   }
+  },
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "L’amidament demana una bomba trifàsica de 400 V i l’equivalent que trobes fa el mateix punt de treball però és monofàsica de 230 V. Què fas?",
+    "o": [
+     "L’ofertes igual: el punt de treball és el que compta",
+     "Ho indiques: pot caldre canviar la línia elèctrica",
+     "Hi poses un variador i ja està",
+     "La descartes sense dir res"
+    ],
+    "e": "Una bomba equivalent ha de coincidir també en alimentació, distància entre brides i control. Un canvi de tensió afecta el quadre i la línia: cal dir-ho."
+   },
+   "es": {
+    "q": "La medición pide una bomba trifásica de 400 V y el equivalente que encuentras da el mismo punto de trabajo pero es monofásica de 230 V. ¿Qué haces?",
+    "o": [
+     "La ofertas igual: el punto de trabajo es lo que cuenta",
+     "Lo indicas: puede hacer falta cambiar la línea eléctrica",
+     "Le pones un variador y ya está",
+     "La descartas sin decir nada"
+    ],
+    "e": "Una bomba equivalente debe coincidir también en alimentación, distancia entre bridas y control. Un cambio de tensión afecta al cuadro y la línea: hay que decirlo."
+   }
+  }
+ ],
+ "v10": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Proposen posar una mescladora termostàtica a la sortida de l’acumulador perquè tota la xarxa d’ACS, amb recirculació, vagi a 45 °C. Què hi dius?",
+    "o": [
+     "No: la xarxa i el retorn han de ser per sobre de 50 °C",
+     "Bé: a 45 °C la legionel·la no creix",
+     "Només cal si la xarxa és de coure",
+     "Bé: així s’estalvia i no cal res més"
+    ],
+    "e": "El RD 487/2022 demana més de 50 °C als punts terminals i al retorn. La mescladora contra cremades es posa a prop dels punts de consum, no a la sortida de tota la xarxa."
+   },
+   "es": {
+    "q": "Proponen poner una mezcladora termostática a la salida del acumulador para que toda la red de ACS, con recirculación, vaya a 45 °C. ¿Qué dices?",
+    "o": [
+     "No: la red y el retorno deben estar por encima de 50 °C",
+     "Bien: a 45 °C la legionela no crece",
+     "Solo hace falta si la red es de cobre",
+     "Bien: así se ahorra y no hace falta nada más"
+    ],
+    "e": "El RD 487/2022 pide más de 50 °C en los puntos terminales y en el retorno. La mezcladora contra quemaduras se pone cerca de los puntos de consumo, no a la salida de toda la red."
+   }
+  }
+ ],
+ "b1": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Necessites moure 3 m³/h amb 5 m d’alçada en un circuit tancat de calefacció d’un bloc petit. Quin tipus de bomba és el normal?",
+    "o": [
+     "Un grup de pressió d’aigua de boca",
+     "Una bomba dosificadora d’èmbol",
+     "Un circulador de rotor humit",
+     "Una bomba submergible de drenatge"
+    ],
+    "e": "Per a cabals i alçades moderats en circuits tancats, el circulador de rotor humit (l’aigua refrigera el motor) és silenciós i no necessita manteniment de segellat."
+   },
+   "es": {
+    "q": "Necesitas mover 3 m³/h con 5 m de altura en un circuito cerrado de calefacción de un bloque pequeño. ¿Qué tipo de bomba es lo normal?",
+    "o": [
+     "Un grupo de presión de agua de consumo",
+     "Una bomba dosificadora de émbolo",
+     "Un circulador de rotor húmedo",
+     "Una bomba sumergible de drenaje"
+    ],
+    "e": "Para caudales y alturas moderados en circuitos cerrados, el circulador de rotor húmedo (el agua refrigera el motor) es silencioso y no necesita mantenimiento de sellado."
+   }
+  }
+ ],
+ "b2": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Dues bombes donen el teu punt de treball: en una cau al centre de la corba, en l’altra a l’extrem dret. Quina tries?",
+    "o": [
+     "La que hi arriba al centre de la corba",
+     "Qualsevol: si hi arriben són iguals",
+     "La que té el DN més gran",
+     "La de l’extrem dret, que és més petita"
+    ],
+    "e": "Al centre de la corba la bomba treballa a prop del seu millor rendiment. A l’extrem dret gasta més, fa més soroll i té més risc de cavitació."
+   },
+   "es": {
+    "q": "Dos bombas dan tu punto de trabajo: en una cae en el centro de la curva, en la otra en el extremo derecho. ¿Cuál eliges?",
+    "o": [
+     "La que llega en el centro de la curva",
+     "Cualquiera: si llegan son iguales",
+     "La que tiene el DN más grande",
+     "La del extremo derecho, que es más pequeña"
+    ],
+    "e": "En el centro de la curva la bomba trabaja cerca de su mejor rendimiento. En el extremo derecho gasta más, hace más ruido y tiene más riesgo de cavitación."
+   }
+  }
+ ],
+ "b4": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "La BMS ha d’engegar i aturar una bomba electrònica i saber si està en avaria. Què connectes?",
+    "o": [
+     "Només la sonda de temperatura",
+     "L’entrada de marxa externa i el relé d’alarma",
+     "Un senyal 0–10 V i res més",
+     "Un tall de l’alimentació a cada parada"
+    ],
+    "e": "La marxa/paro es fa per l’entrada de contacte de la bomba (no tallant-li la tensió cada vegada) i l’avaria es llegeix pel relé d’alarma."
+   },
+   "es": {
+    "q": "La BMS debe arrancar y parar una bomba electrónica y saber si está en avería. ¿Qué conectas?",
+    "o": [
+     "Solo la sonda de temperatura",
+     "La entrada de marcha externa y el relé de alarma",
+     "Una señal 0–10 V y nada más",
+     "Un corte de la alimentación en cada parada"
+    ],
+    "e": "La marcha/paro se hace por la entrada de contacto de la bomba (no cortándole la tensión cada vez) y la avería se lee por el relé de alarma."
+   }
+  }
+ ],
+ "p1": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "El gestor d’una xarxa de calor es queixa que el teu edifici retorna l’aigua a 60 °C. Per què li importa?",
+    "o": [
+     "No li importa: és un tema de confort",
+     "Amb poc ΔT cal més cabal i hi ha més pèrdues",
+     "Perquè l’aigua calenta corroeix el comptador",
+     "Perquè el comptador no mesura per sobre de 50 °C"
+    ],
+    "e": "Per a la mateixa potència, un ΔT petit obliga a moure més cabal (més bombeig) i el retorn calent perd més calor i baixa el rendiment de la central."
+   },
+   "es": {
+    "q": "El gestor de una red de calor se queja de que tu edificio devuelve el agua a 60 °C. ¿Por qué le importa?",
+    "o": [
+     "No le importa: es un tema de confort",
+     "Con poco ΔT hace falta más caudal y hay más pérdidas",
+     "Porque el agua caliente corroe el contador",
+     "Porque el contador no mide por encima de 50 °C"
+    ],
+    "e": "Para la misma potencia, un ΔT pequeño obliga a mover más caudal (más bombeo) y el retorno caliente pierde más calor y baja el rendimiento de la central."
+   }
+  }
+ ],
+ "e5": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Un plec demana comptadors per facturar calor i fred als habitatges. L’oferta porta un model amb MID només per a calor. Serveix?",
+    "o": [
+     "No: per a fred no hi ha comptadors",
+     "Sí: el MID de calor cobreix el fred",
+     "No: per facturar fred cal l’aprovació de fred",
+     "Sí: si és classe 2 serveix per a tot"
+    ],
+    "e": "Els comptadors de calor/fred tenen aprovacions pròpies. Si es factura el fred, el model ha de tenir-ne l’aprovació corresponent."
+   },
+   "es": {
+    "q": "Un pliego pide contadores para facturar calor y frío en las viviendas. La oferta lleva un modelo con MID solo para calor. ¿Sirve?",
+    "o": [
+     "No: para frío no hay contadores",
+     "Sí: el MID de calor cubre el frío",
+     "No: para facturar frío hace falta la aprobación de frío",
+     "Sí: si es clase 2 sirve para todo"
+    ],
+    "e": "Los contadores de calor/frío tienen aprobaciones propias. Si se factura el frío, el modelo debe tener la aprobación correspondiente."
+   }
+  }
+ ],
+ "e7": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Una urbanització té 200 comptadors repartits en 15 cases aïllades i no es vol fer obra de cablejat. Quina lectura proposes?",
+    "o": [
+     "LoRaWAN amb passarel·les",
+     "M-Bus cablejat entre cases",
+     "Polsos fins a un sol PLC",
+     "Modbus RTU entre cases"
+    ],
+    "e": "Amb edificis dispersos i sense cablejat, una ràdio de llarg abast com LoRaWAN cobreix tota la urbanització amb poques passarel·les."
+   },
+   "es": {
+    "q": "Una urbanización tiene 200 contadores repartidos en 15 casas aisladas y no se quiere hacer obra de cableado. ¿Qué lectura propones?",
+    "o": [
+     "LoRaWAN con pasarelas",
+     "M-Bus cableado entre casas",
+     "Pulsos hasta un solo PLC",
+     "Modbus RTU entre casas"
+    ],
+    "e": "Con edificios dispersos y sin cableado, una radio de largo alcance como LoRaWAN cubre toda la urbanización con pocas pasarelas."
+   }
+  }
+ ],
+ "c2": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Afegeixes un comptador nou a un bus Modbus RTU que funciona a 9600 8N1. El comptador ve de fàbrica a 19200 8E1. Què fas?",
+    "o": [
+     "Res: el mestre s’hi adapta sol",
+     "Posar-lo amb l’adreça 0",
+     "Canviar tot el bus a 19200 8E1",
+     "Configurar el comptador a 9600 8N1"
+    ],
+    "e": "Tots els equips del bus han de parlar igual. El més senzill és adaptar l’equip nou als paràmetres que ja fan servir els altres."
+   },
+   "es": {
+    "q": "Añades un contador nuevo a un bus Modbus RTU que funciona a 9600 8N1. El contador viene de fábrica a 19200 8E1. ¿Qué haces?",
+    "o": [
+     "Nada: el maestro se adapta solo",
+     "Ponerlo con la dirección 0",
+     "Cambiar todo el bus a 19200 8E1",
+     "Configurar el contador a 9600 8N1"
+    ],
+    "e": "Todos los equipos del bus deben hablar igual. Lo más sencillo es adaptar el equipo nuevo a los parámetros que ya usan los demás."
+   }
+  },
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Després d’una ampliació, dos comptadors del bus Modbus RTU fallen a estones i els altres no. Tots dos tenen l’adreça 5. Què passa?",
+    "o": [
+     "El bus va massa ràpid per a dos equips",
+     "Un dels dos està mal alimentat",
+     "Res: l’adreça repetida és normal",
+     "Responen alhora i les trames xoquen"
+    ],
+    "e": "Si dos esclaus tenen la mateixa adreça, tots dos contesten la mateixa pregunta i les respostes es barregen. Cada esclau ha de tenir una adreça única."
+   },
+   "es": {
+    "q": "Tras una ampliación, dos contadores del bus Modbus RTU fallan a ratos y los demás no. Los dos tienen la dirección 5. ¿Qué pasa?",
+    "o": [
+     "El bus va demasiado rápido para dos equipos",
+     "Uno de los dos está mal alimentado",
+     "Nada: la dirección repetida es normal",
+     "Responden a la vez y las tramas chocan"
+    ],
+    "e": "Si dos esclavos tienen la misma dirección, los dos contestan la misma pregunta y las respuestas se mezclan. Cada esclavo debe tener una dirección única."
+   }
+  }
+ ],
+ "c3": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "El manual d’un comptador dona la temperatura al holding register 40011 i compta des d’1. Quina adreça poses a la trama FC03?",
+    "o": [
+     "40011",
+     "40010",
+     "10",
+     "11"
+    ],
+    "e": "40001 és l’adreça 0, així que 40011 és l’adreça 10. Si poses 40011 l’equip pot tornar l’excepció 02 (adreça il·legal)."
+   },
+   "es": {
+    "q": "El manual de un contador da la temperatura en el holding register 40011 y cuenta desde 1. ¿Qué dirección pones en la trama FC03?",
+    "o": [
+     "40011",
+     "40010",
+     "10",
+     "11"
+    ],
+    "e": "40001 es la dirección 0, así que 40011 es la dirección 10. Si pones 40011 el equipo puede devolver la excepción 02 (dirección ilegal)."
+   }
+  }
+ ],
+ "c5": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "Una passarel·la Modbus TCP té tres comptadors RTU darrere. A la BMS, com distingeixes un comptador d’un altre?",
+    "o": [
+     "Per un port TCP diferent per a cada un",
+     "Pel Unit ID de cada petició a la passarel·la",
+     "No es pot: només se’n pot llegir un",
+     "Per una IP diferent per a cada comptador"
+    ],
+    "e": "La passarel·la té una sola IP (port 502). La BMS indica a quin esclau RTU vol parlar amb el Unit ID de la capçalera MBAP."
+   },
+   "es": {
+    "q": "Una pasarela Modbus TCP tiene tres contadores RTU detrás. En la BMS, ¿cómo distingues un contador de otro?",
+    "o": [
+     "Por un puerto TCP distinto para cada uno",
+     "Por el Unit ID de cada petición a la pasarela",
+     "No se puede: solo se puede leer uno",
+     "Por una IP distinta para cada contador"
+    ],
+    "e": "La pasarela tiene una sola IP (puerto 502). La BMS indica con qué esclavo RTU quiere hablar con el Unit ID de la cabecera MBAP."
+   }
+  }
+ ],
+ "c6": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Vols connectar un actuador Modbus RTU al mateix tram RS-485 on ja hi ha controladors BACnet MS/TP. Es pot?",
+    "o": [
+     "No: protocols diferents no poden compartir el bus",
+     "Només si la velocitat és 9600",
+     "Sí, si l’actuador té l’adreça més alta",
+     "Sí: tots dos són RS-485"
+    ],
+    "e": "RS-485 és només el medi físic. BACnet MS/TP i Modbus RTU parlen de manera diferent i s’interferirien: cal un bus separat o una passarel·la."
+   },
+   "es": {
+    "q": "Quieres conectar un actuador Modbus RTU al mismo tramo RS-485 donde ya hay controladores BACnet MS/TP. ¿Se puede?",
+    "o": [
+     "No: protocolos distintos no pueden compartir el bus",
+     "Solo si la velocidad es 9600",
+     "Sí, si el actuador tiene la dirección más alta",
+     "Sí: los dos son RS-485"
+    ],
+    "e": "RS-485 es solo el medio físico. BACnet MS/TP y Modbus RTU hablan de forma distinta y se interferirían: hace falta un bus separado o una pasarela."
+   }
+  }
+ ],
+ "c7": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Connectes 30 comptadors M-Bus nous al mestre i tots tenen l’adreça primària 0. Com els llegeixes?",
+    "o": [
+     "Tots alhora a l’adreça 0",
+     "Invertint la polaritat dels fils",
+     "Per adreça secundària, o canviant-ne la primària",
+     "No es pot: cal canviar-los"
+    ],
+    "e": "Amb tots a 0 no es poden distingir per primària. Es llegeixen per secundària (identificador de 8 bytes) o se’ls assigna una primària diferent a cada un."
+   },
+   "es": {
+    "q": "Conectas 30 contadores M-Bus nuevos al maestro y todos tienen la dirección primaria 0. ¿Cómo los lees?",
+    "o": [
+     "Todos a la vez en la dirección 0",
+     "Invirtiendo la polaridad de los hilos",
+     "Por dirección secundaria, o cambiando su primaria",
+     "No se puede: hay que cambiarlos"
+    ],
+    "e": "Con todos a 0 no se pueden distinguir por primaria. Se leen por secundaria (identificador de 8 bytes) o se asigna una primaria distinta a cada uno."
+   }
+  }
+ ],
+ "c9": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Un bus RS-485 de 25 equips dona errors aleatoris a tots. El cable fa estrella des del quadre i hi ha resistències de terminació a cada equip. Què arregles?",
+    "o": [
+     "Cablejar en cadena i terminar només els extrems",
+     "Baixar la velocitat a 1200 baud",
+     "Canviar l’adreça de tots els equips",
+     "Posar-hi més resistències de terminació"
+    ],
+    "e": "RS-485 vol una cadena (sense estrelles) amb una terminació (normalment 120 Ω) a cada extrem. Massa terminacions carreguen el bus i les estrelles creen reflexions."
+   },
+   "es": {
+    "q": "Un bus RS-485 de 25 equipos da errores aleatorios en todos. El cable hace estrella desde el cuadro y hay resistencias de terminación en cada equipo. ¿Qué arreglas?",
+    "o": [
+     "Cablear en cadena y terminar solo los extremos",
+     "Bajar la velocidad a 1200 baud",
+     "Cambiar la dirección de todos los equipos",
+     "Poner más resistencias de terminación"
+    ],
+    "e": "RS-485 quiere una cadena (sin estrellas) con una terminación (normalmente 120 Ω) en cada extremo. Demasiadas terminaciones cargan el bus y las estrellas crean reflexiones."
+   }
+  },
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "Un sol equip nou d’un bus RS-485 no respon. Adreça, velocitat i paritat són correctes i la resta funcionen. Què proves?",
+    "o": [
+     "Reiniciar tots els altres equips",
+     "Si té els fils A i B invertits",
+     "Canviar la paritat de tot el bus",
+     "Treure les terminacions dels extrems"
+    ],
+    "e": "Si els paràmetres són bons i només falla aquest, mira el seu cablejat: A/B invertits és la causa més freqüent. Després, prova’l aïllat amb un convertidor USB-RS485."
+   },
+   "es": {
+    "q": "Un solo equipo nuevo de un bus RS-485 no responde. Dirección, velocidad y paridad son correctas y el resto funcionan. ¿Qué pruebas?",
+    "o": [
+     "Reiniciar todos los demás equipos",
+     "Si tiene los hilos A y B invertidos",
+     "Cambiar la paridad de todo el bus",
+     "Quitar las terminaciones de los extremos"
+    ],
+    "e": "Si los parámetros son buenos y solo falla este, mira su cableado: A/B invertidos es la causa más frecuente. Después, pruébalo aislado con un convertidor USB-RS485."
+   }
+  }
+ ],
+ "c10": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "Lliures 80 comptadors wM-Bus i l’empresa de lectura rep els telegrames però no en pot treure les dades. Què falta?",
+    "o": [
+     "Canviar les bateries dels comptadors",
+     "Les claus de xifratge de cada comptador",
+     "Un cable M-Bus fins a cada comptador",
+     "Una antena més gran al receptor"
+    ],
+    "e": "Si els telegrames arriben, la ràdio funciona. Les dades van xifrades (AES-128) i sense el fitxer de claus de cada comptador no es poden llegir."
+   },
+   "es": {
+    "q": "Entregas 80 contadores wM-Bus y la empresa de lectura recibe los telegramas pero no puede sacar los datos. ¿Qué falta?",
+    "o": [
+     "Cambiar las baterías de los contadores",
+     "Las claves de cifrado de cada contador",
+     "Un cable M-Bus hasta cada contador",
+     "Una antena más grande en el receptor"
+    ],
+    "e": "Si los telegramas llegan, la radio funciona. Los datos van cifrados (AES-128) y sin el fichero de claves de cada contador no se pueden leer."
+   }
+  }
+ ],
+ "c11": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Configures una passarel·la a 192.168.1.50 amb màscara 255.255.255.0. La BMS és a 192.168.2.10, amb la mateixa màscara i sense router entremig. Es veuen?",
+    "o": [
+     "No: són xarxes diferents",
+     "Sí, si la passarel·la va per DHCP",
+     "Sí: el primer número coincideix",
+     "Sí, si fas servir el port 502"
+    ],
+    "e": "Amb 255.255.255.0 els tres primers números han de coincidir: 192.168.1 i 192.168.2 són xarxes diferents i cal una porta d’enllaç o canviar una de les IP."
+   },
+   "es": {
+    "q": "Configuras una pasarela en 192.168.1.50 con máscara 255.255.255.0. La BMS está en 192.168.2.10, con la misma máscara y sin router entre medio. ¿Se ven?",
+    "o": [
+     "No: son redes distintas",
+     "Sí, si la pasarela va por DHCP",
+     "Sí: el primer número coincide",
+     "Sí, si usas el puerto 502"
+    ],
+    "e": "Con 255.255.255.0 los tres primeros números deben coincidir: 192.168.1 y 192.168.2 son redes distintas y hace falta una puerta de enlace o cambiar una de las IP."
+   }
+  }
+ ],
+ "n2": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "L’amidament diu «vàlvula de 2 vies DN25» i el plec diu que totes les vàlvules de control seran PICV. Què fas?",
+    "o": [
+     "Ignores el plec: mana l’amidament",
+     "No ofertes aquesta partida",
+     "Ho fas constar i demanes aclariment",
+     "Ofertes la més barata de les dues"
+    ],
+    "e": "Si els documents es contradiuen, no triïs tu en silenci: indica la discrepància a l’oferta i demana quina val (o oferta les dues opcions)."
+   },
+   "es": {
+    "q": "La medición dice «válvula de 2 vías DN25» y el pliego dice que todas las válvulas de control serán PICV. ¿Qué haces?",
+    "o": [
+     "Ignoras el pliego: manda la medición",
+     "No ofertas esta partida",
+     "Lo haces constar y pides aclaración",
+     "Ofertas la más barata de las dos"
+    ],
+    "e": "Si los documentos se contradicen, no elijas tú en silencio: indica la discrepancia en la oferta y pide cuál vale (u oferta las dos opciones)."
+   }
+  }
+ ],
+ "u1": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "El comptador d’energia d’una subestació marca 1,2 MWh. Quants kWh són?",
+    "o": [
+     "120 kWh",
+     "12 kWh",
+     "1.200 kWh",
+     "1.200.000 kWh"
+    ],
+    "e": "Mega = 1.000 kilo: 1,2 MWh × 1.000 = 1.200 kWh."
+   },
+   "es": {
+    "q": "El contador de energía de una subestación marca 1,2 MWh. ¿Cuántos kWh son?",
+    "o": [
+     "120 kWh",
+     "12 kWh",
+     "1.200 kWh",
+     "1.200.000 kWh"
+    ],
+    "e": "Mega = 1.000 kilo: 1,2 MWh × 1.000 = 1.200 kWh."
+   }
+  }
+ ],
+ "u4": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Llegeixes 55 °C a la impulsió i 47 °C al retorn. Quin ΔT poses a la fórmula de la potència?",
+    "o": [
+     "102 K",
+     "328 K",
+     "8 K",
+     "281 K"
+    ],
+    "e": "Un salt de temperatura és igual en °C que en K: 55 − 47 = 8 K. Sumar 273 només cal per a temperatures absolutes."
+   },
+   "es": {
+    "q": "Lees 55 °C en la impulsión y 47 °C en el retorno. ¿Qué ΔT pones en la fórmula de la potencia?",
+    "o": [
+     "102 K",
+     "328 K",
+     "8 K",
+     "281 K"
+    ],
+    "e": "Un salto de temperatura es igual en °C que en K: 55 − 47 = 8 K. Sumar 273 solo hace falta para temperaturas absolutas."
+   }
+  }
+ ],
+ "q1": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Tens una galleda de 10 l d’aigua a 40 °C i una tassa de 0,25 l a 80 °C. Quina cedeix més calor en refredar-se fins a 20 °C?",
+    "o": [
+     "La galleda",
+     "La tassa",
+     "No es pot saber sense el material",
+     "Totes dues igual"
+    ],
+    "e": "Galleda: 10 kg × 20 K = 200 kcal. Tassa: 0,25 kg × 60 K = 15 kcal. Més temperatura no vol dir més calor: compta la massa."
+   },
+   "es": {
+    "q": "Tienes un cubo de 10 l de agua a 40 °C y una taza de 0,25 l a 80 °C. ¿Cuál cede más calor al enfriarse hasta 20 °C?",
+    "o": [
+     "El cubo",
+     "La taza",
+     "No se puede saber sin el material",
+     "Los dos igual"
+    ],
+    "e": "Cubo: 10 kg × 20 K = 200 kcal. Taza: 0,25 kg × 60 K = 15 kcal. Más temperatura no quiere decir más calor: cuenta la masa."
+   }
+  }
+ ],
+ "q2": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Has d’escalfar un acumulador de 300 l d’ACS de 10 a 60 °C. Quanta energia cal, sense pèrdues?",
+    "o": [
+     "≈ 174 kWh",
+     "≈ 62 kWh",
+     "≈ 1,7 kWh",
+     "≈ 17,4 kWh"
+    ],
+    "e": "Q = m · c · ΔT = 300 kg × 1,163 Wh/kg·K × 50 K ≈ 17.400 Wh ≈ 17,4 kWh."
+   },
+   "es": {
+    "q": "Debes calentar un acumulador de 300 l de ACS de 10 a 60 °C. ¿Cuánta energía hace falta, sin pérdidas?",
+    "o": [
+     "≈ 174 kWh",
+     "≈ 62 kWh",
+     "≈ 1,7 kWh",
+     "≈ 17,4 kWh"
+    ],
+    "e": "Q = m · c · ΔT = 300 kg × 1,163 Wh/kg·K × 50 K ≈ 17.400 Wh ≈ 17,4 kWh."
+   }
+  }
+ ],
+ "q3": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Un climatitzador refreda l’aire a la mateixa temperatura un dia sec i un dia molt humit. Per què la bateria freda dona més potència el dia humit?",
+    "o": [
+     "L’aire humit és més calent",
+     "El ventilador gira més ràpid",
+     "Ha de condensar vapor: és calor latent",
+     "L’aigua de la bateria s’escalfa sola"
+    ],
+    "e": "A més de refredar l’aire (calor sensible), la bateria condensa el vapor d’aigua, i això demana molta energia (calor latent). Per això surt aigua per la safata."
+   },
+   "es": {
+    "q": "Un climatizador enfría el aire a la misma temperatura un día seco y un día muy húmedo. ¿Por qué la batería fría da más potencia el día húmedo?",
+    "o": [
+     "El aire húmedo está más caliente",
+     "El ventilador gira más rápido",
+     "Debe condensar vapor: es calor latente",
+     "El agua de la batería se calienta sola"
+    ],
+    "e": "Además de enfriar el aire (calor sensible), la batería condensa el vapor de agua, y eso pide mucha energía (calor latente). Por eso sale agua por la bandeja."
+   }
+  }
+ ],
+ "q4": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Un venedor diu que el seu escalfador elèctric de resistència té un rendiment del 300 %. És possible?",
+    "o": [
+     "No: això només ho fa una bomba de calor",
+     "Sí: és el mateix que un COP de 3",
+     "Sí, si treballa a baixa temperatura",
+     "Sí, si la resistència és de coure"
+    ],
+    "e": "Una resistència converteix l’electricitat en calor com a màxim al 100 %. Una bomba de calor dona més calor que electricitat perquè la treu de l’aire o de l’aigua, sense crear energia."
+   },
+   "es": {
+    "q": "Un vendedor dice que su calentador eléctrico de resistencia tiene un rendimiento del 300 %. ¿Es posible?",
+    "o": [
+     "No: eso solo lo hace una bomba de calor",
+     "Sí: es lo mismo que un COP de 3",
+     "Sí, si trabaja a baja temperatura",
+     "Sí, si la resistencia es de cobre"
+    ],
+    "e": "Una resistencia convierte la electricidad en calor como máximo al 100 %. Una bomba de calor da más calor que electricidad porque lo saca del aire o del agua, sin crear energía."
+   }
+  }
+ ],
+ "tc1": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "Un radiador amagat darrere d’una cortina gruixuda escalfa poc l’habitació. Què hi perds sobretot?",
+    "o": [
+     "La calor latent de l’aigua",
+     "La conducció dins del tub",
+     "La convecció cap a l’estança",
+     "La radiació solar de la finestra"
+    ],
+    "e": "L’aire calent que puja del radiador queda atrapat entre la cortina i el vidre, i la radiació també la tapa la cortina. Bona part de la calor va a la finestra."
+   },
+   "es": {
+    "q": "Un radiador escondido detrás de una cortina gruesa calienta poco la habitación. ¿Qué pierdes sobre todo?",
+    "o": [
+     "El calor latente del agua",
+     "La conducción dentro del tubo",
+     "La convección hacia la estancia",
+     "La radiación solar de la ventana"
+    ],
+    "e": "El aire caliente que sube del radiador queda atrapado entre la cortina y el cristal, y la radiación también la tapa la cortina. Buena parte del calor va a la ventana."
+   }
+  }
+ ],
+ "tc4": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "A un intercanviador de plaques el primari entra a 70 °C i vols que el secundari en surti a 65 °C. És possible?",
+    "o": [
+     "No: ha de sortir a 70 °C exactes",
+     "Sí, a contracorrent",
+     "No: mai pot passar de 35 °C",
+     "Sí, però només en equicorrent"
+    ],
+    "e": "A contracorrent la sortida freda es pot acostar a l’entrada calenta (aquí 5 K d’aproximació). En equicorrent, la sortida freda no pot passar la sortida calenta."
+   },
+   "es": {
+    "q": "En un intercambiador de placas el primario entra a 70 °C y quieres que el secundario salga a 65 °C. ¿Es posible?",
+    "o": [
+     "No: debe salir a 70 °C exactos",
+     "Sí, a contracorriente",
+     "No: nunca puede pasar de 35 °C",
+     "Sí, pero solo en equicorriente"
+    ],
+    "e": "A contracorriente la salida fría puede acercarse a la entrada caliente (aquí 5 K de aproximación). En equicorriente, la salida fría no puede superar la salida caliente."
+   }
+  }
+ ],
+ "el1": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "La bobina d’un relé de 24 V té una resistència de 480 Ω. Quin corrent consumeix?",
+    "o": [
+     "20 mA",
+     "50 mA",
+     "11,5 A",
+     "0,5 A"
+    ],
+    "e": "Llei d’Ohm: I = V / R = 24 / 480 = 0,05 A = 50 mA."
+   },
+   "es": {
+    "q": "La bobina de un relé de 24 V tiene una resistencia de 480 Ω. ¿Qué corriente consume?",
+    "o": [
+     "20 mA",
+     "50 mA",
+     "11,5 A",
+     "0,5 A"
+    ],
+    "e": "Ley de Ohm: I = V / R = 24 / 480 = 0,05 A = 50 mA."
+   }
+  }
+ ],
+ "el2": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Una bomba antiga de 0,4 kW funciona les 24 h de tot l’any. Quanta energia gasta en un any?",
+    "o": [
+     "≈ 3.500 kWh",
+     "≈ 350 kWh",
+     "≈ 35.000 kWh",
+     "≈ 146 kWh"
+    ],
+    "e": "0,4 kW × 24 h × 365 dies = 3.504 kWh. Una bomba electrònica ben regulada en pot estalviar una bona part."
+   },
+   "es": {
+    "q": "Una bomba antigua de 0,4 kW funciona las 24 h de todo el año. ¿Cuánta energía gasta en un año?",
+    "o": [
+     "≈ 3.500 kWh",
+     "≈ 350 kWh",
+     "≈ 35.000 kWh",
+     "≈ 146 kWh"
+    ],
+    "e": "0,4 kW × 24 h × 365 días = 3.504 kWh. Una bomba electrónica bien regulada puede ahorrar una buena parte."
+   }
+  }
+ ],
+ "el5": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "La BMS ha d’engegar una bomba trifàsica de 7,5 kW. Pot fer-ho directament la sortida digital del controlador?",
+    "o": [
+     "No: cal fer-ho amb un senyal 4–20 mA",
+     "Sí: totes les sortides aguanten 400 V",
+     "No: la sortida mou un relé que activa el contactor",
+     "Sí, si la sortida és de 24 V"
+    ],
+    "e": "Una sortida digital només pot commutar corrents petits. Activa un relé o la bobina d’un contactor, i el contactor és qui commuta la potència del motor."
+   },
+   "es": {
+    "q": "La BMS debe arrancar una bomba trifásica de 7,5 kW. ¿Puede hacerlo directamente la salida digital del controlador?",
+    "o": [
+     "No: hay que hacerlo con una señal 4–20 mA",
+     "Sí: todas las salidas aguantan 400 V",
+     "No: la salida mueve un relé que activa el contactor",
+     "Sí, si la salida es de 24 V"
+    ],
+    "e": "Una salida digital solo puede conmutar corrientes pequeñas. Activa un relé o la bobina de un contactor, y el contactor es quien conmuta la potencia del motor."
+   }
+  }
+ ],
+ "ci1": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "En un edifici de 20 m amb calefacció de circuit tancat, cal una bomba amb 20 m d’alçada per pujar l’aigua fins a l’àtic?",
+    "o": [
+     "No: només ha de vèncer les pèrdues del circuit",
+     "Sí: ha de pujar els 20 m",
+     "Només si la caldera és a l’àtic",
+     "Sí, i 10 m més de marge"
+    ],
+    "e": "En circuit tancat, l’aigua que puja es compensa amb la que baixa. La bomba només venç les pèrdues per fregament; l’alçada la sosté la pressió estàtica."
+   },
+   "es": {
+    "q": "En un edificio de 20 m con calefacción de circuito cerrado, ¿hace falta una bomba de 20 m de altura para subir el agua hasta el ático?",
+    "o": [
+     "No: solo debe vencer las pérdidas del circuito",
+     "Sí: debe subir los 20 m",
+     "Solo si la caldera está en el ático",
+     "Sí, y 10 m más de margen"
+    ],
+    "e": "En circuito cerrado, el agua que sube se compensa con la que baja. La bomba solo vence las pérdidas por rozamiento; la altura la sostiene la presión estática."
+   }
+  }
+ ],
+ "ci2": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Una caldera amb bomba pròpia alimenta tres circuits amb bombes, sense separador. Quan arrenquen tots, els cabals fan coses estranyes. Solució típica?",
+    "o": [
+     "Pujar la pressió del vas d’expansió",
+     "Treure la bomba de la caldera",
+     "Posar tres calderes més",
+     "Separar-los amb un separador hidràulic"
+    ],
+    "e": "Les bombes en sèrie s’empenyen o es frenen entre elles. Un separador hidràulic (o un dipòsit d’inèrcia) desacobla el primari del secundari i cada bomba treballa sola."
+   },
+   "es": {
+    "q": "Una caldera con bomba propia alimenta tres circuitos con bombas, sin separador. Cuando arrancan todos, los caudales hacen cosas raras. ¿Solución típica?",
+    "o": [
+     "Subir la presión del vaso de expansión",
+     "Quitar la bomba de la caldera",
+     "Poner tres calderas más",
+     "Separarlos con un separador hidráulico"
+    ],
+    "e": "Las bombas en serie se empujan o se frenan entre ellas. Un separador hidráulico (o un depósito de inercia) desacopla el primario del secundario y cada bomba trabaja sola."
+   }
+  }
+ ],
+ "pr1": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Una caldera de gas de condensació gairebé no fa condensats: el retorn hi arriba a 65 °C. Per què?",
+    "o": [
+     "Els fums només condensen amb el retorn prou fred",
+     "El gas natural no té hidrogen",
+     "El sifó de condensats és massa gran",
+     "La caldera és massa petita"
+    ],
+    "e": "El vapor dels fums de gas natural condensa per sota d’uns 55 °C. Amb el retorn a 65 °C no hi arriba i la caldera treballa com una de convencional."
+   },
+   "es": {
+    "q": "Una caldera de gas de condensación casi no hace condensados: el retorno llega a 65 °C. ¿Por qué?",
+    "o": [
+     "Los humos solo condensan con el retorno bastante frío",
+     "El gas natural no tiene hidrógeno",
+     "El sifón de condensados es demasiado grande",
+     "La caldera es demasiado pequeña"
+    ],
+    "e": "El vapor de los humos de gas natural condensa por debajo de unos 55 °C. Con el retorno a 65 °C no llega y la caldera trabaja como una convencional."
+   }
+  }
+ ],
+ "pr2": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Una caldera de biomassa fa fum, dona poca potència i deixa incremats. El client ha comprat estella molt humida. Què passa?",
+    "o": [
+     "La caldera necessita més aire de ventilació",
+     "L’estella humida crema massa de pressa",
+     "La humitat augmenta el poder calorífic",
+     "L’aigua de l’estella es menja calor i refreda la flama"
+    ],
+    "e": "Primer cal evaporar l’aigua de l’estella: es perd calor, baixa la temperatura de la flama i la combustió és incompleta (fum i incremats)."
+   },
+   "es": {
+    "q": "Una caldera de biomasa hace humo, da poca potencia y deja inquemados. El cliente ha comprado astilla muy húmeda. ¿Qué pasa?",
+    "o": [
+     "La caldera necesita más aire de ventilación",
+     "La astilla húmeda quema demasiado deprisa",
+     "La humedad aumenta el poder calorífico",
+     "El agua de la astilla se come calor y enfría la llama"
+    ],
+    "e": "Primero hay que evaporar el agua de la astilla: se pierde calor, baja la temperatura de la llama y la combustión es incompleta (humo e inquemados)."
+   }
+  }
+ ],
+ "pr5": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "A l’agost, l’hotel tanca per vacances i la instal·lació solar tèrmica arriba a estancament. Per què?",
+    "o": [
+     "La bomba solar treballa massa",
+     "No hi ha consum: la calor no té on anar",
+     "L’anticongelant es congela",
+     "A l’estiu el sol escalfa menys"
+    ],
+    "e": "Sense consum, l’acumulador s’omple de calor i el captador ja no pot cedir-la: la temperatura puja fins a l’estancament. Cal un dissipador o tapar captadors."
+   },
+   "es": {
+    "q": "En agosto, el hotel cierra por vacaciones y la instalación solar térmica llega a estancamiento. ¿Por qué?",
+    "o": [
+     "La bomba solar trabaja demasiado",
+     "No hay consumo: el calor no tiene adónde ir",
+     "El anticongelante se congela",
+     "En verano el sol calienta menos"
+    ],
+    "e": "Sin consumo, el acumulador se llena de calor y el captador ya no puede cederlo: la temperatura sube hasta el estancamiento. Hace falta un disipador o tapar captadores."
+   }
+  }
+ ],
+ "ai2": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "A l’hivern l’aire de l’oficina és a 21 °C, però qui seu al costat d’una gran vidriera té fred. Per què?",
+    "o": [
+     "L’aire és massa sec",
+     "El termòstat mesura malament",
+     "Hi ha massa CO₂ a l’oficina",
+     "El vidre fred baixa la temperatura radiant"
+    ],
+    "e": "El cos també intercanvia calor per radiació amb les parets i vidres. Una vidriera freda baixa la temperatura operativa encara que l’aire sigui a 21 °C."
+   },
+   "es": {
+    "q": "En invierno el aire de la oficina está a 21 °C, pero quien se sienta junto a una gran cristalera tiene frío. ¿Por qué?",
+    "o": [
+     "El aire es demasiado seco",
+     "El termostato mide mal",
+     "Hay demasiado CO₂ en la oficina",
+     "El cristal frío baja la temperatura radiante"
+    ],
+    "e": "El cuerpo también intercambia calor por radiación con las paredes y cristales. Una cristalera fría baja la temperatura operativa aunque el aire esté a 21 °C."
+   }
+  }
+ ],
+ "co1": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "El llaç de temperatura d’impulsió oscil·la tota l’estona: la vàlvula obre i tanca del tot. Què proves primer?",
+    "o": [
+     "Pujar el guany al doble",
+     "Desconnectar la sonda",
+     "Reduir el guany o allargar la integral",
+     "Canviar la consigna cada hora"
+    ],
+    "e": "Un llaç que oscil·la sol estar massa «nerviós»: baixa el guany proporcional o fes més lenta l’acció integral i mira com respon."
+   },
+   "es": {
+    "q": "El lazo de temperatura de impulsión oscila todo el rato: la válvula abre y cierra del todo. ¿Qué pruebas primero?",
+    "o": [
+     "Subir la ganancia al doble",
+     "Desconectar la sonda",
+     "Reducir la ganancia o alargar la integral",
+     "Cambiar la consigna cada hora"
+    ],
+    "e": "Un lazo que oscila suele estar demasiado «nervioso»: baja la ganancia proporcional o haz más lenta la acción integral y mira cómo responde."
+   }
+  }
+ ],
+ "nr4": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "Has de comprovar a quina temperatura ha de tornar el retorn d’ACS per prevenir la legionel·la. Quina norma mires?",
+    "o": [
+     "El RD 487/2022",
+     "El RD 736/2020",
+     "La directiva MID",
+     "La IT 1.1.4.1.2 del RITE"
+    ],
+    "e": "El RD 487/2022 tracta la prevenció de la legionel·la. La IT 1.1.4.1.2 del RITE és el confort interior, el RD 736/2020 els comptadors i la MID els instruments de mesura."
+   },
+   "es": {
+    "q": "Debes comprobar a qué temperatura debe volver el retorno de ACS para prevenir la legionela. ¿Qué norma miras?",
+    "o": [
+     "El RD 487/2022",
+     "El RD 736/2020",
+     "La directiva MID",
+     "La IT 1.1.4.1.2 del RITE"
+    ],
+    "e": "El RD 487/2022 trata la prevención de la legionela. La IT 1.1.4.1.2 del RITE es el confort interior, el RD 736/2020 los contadores y la MID los instrumentos de medida."
+   }
+  }
+ ],
+ "nr2": [
+  {
+   "a": 2,
+   "cas": 1,
+   "ca": {
+    "q": "La instal·lació treballa a 3 bar i el vas d’expansió nou admet 6 bar com a màxim. La vàlvula de seguretat està tarada a 8 bar. Està bé?",
+    "o": [
+     "Sí: com més alt el tarat, més segur",
+     "No: ha de tarar a 3 bar exactes",
+     "No: ha de tarar per sota dels 6 bar del vas",
+     "Sí: és per sobre de la pressió de treball"
+    ],
+    "e": "La vàlvula de seguretat protegeix tots els equips: ha de tarar per sota de la pressió màxima del més feble (aquí el vas) i per sobre de la de treball."
+   },
+   "es": {
+    "q": "La instalación trabaja a 3 bar y el vaso de expansión nuevo admite 6 bar como máximo. La válvula de seguridad está tarada a 8 bar. ¿Está bien?",
+    "o": [
+     "Sí: cuanto más alto el tarado, más seguro",
+     "No: debe tarar a 3 bar exactos",
+     "No: debe tarar por debajo de los 6 bar del vaso",
+     "Sí: está por encima de la presión de trabajo"
+    ],
+    "e": "La válvula de seguridad protege todos los equipos: debe tarar por debajo de la presión máxima del más débil (aquí el vaso) y por encima de la de trabajo."
+   }
+  }
+ ],
+ "of3": [
+  {
+   "a": 0,
+   "cas": 1,
+   "ca": {
+    "q": "El client pregunta per què proposes PICV als fan-coils si una vàlvula normal és més barata. Què li expliques?",
+    "o": [
+     "Manté el cabal encara que canviï la pressió",
+     "Substitueix la bomba de la instal·lació",
+     "Fa que l’aigua surti més calenta",
+     "No cal: és només per marca"
+    ],
+    "e": "La PICV limita el cabal de disseny i regula alhora: l’equilibrat es manté sol quan obren i tanquen les altres vàlvules, i s’estalvia temps de posada en marxa."
+   },
+   "es": {
+    "q": "El cliente pregunta por qué propones PICV en los fancoils si una válvula normal es más barata. ¿Qué le explicas?",
+    "o": [
+     "Mantiene el caudal aunque cambie la presión",
+     "Sustituye la bomba de la instalación",
+     "Hace que el agua salga más caliente",
+     "No hace falta: es solo por marca"
+    ],
+    "e": "La PICV limita el caudal de diseño y regula a la vez: el equilibrado se mantiene solo cuando abren y cierran las otras válvulas, y se ahorra tiempo de puesta en marcha."
+   }
+  }
+ ],
+ "f6": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "Una xemeneia de caldera atmosfèrica tira bé a l’hivern i malament els dies calorosos. Per què?",
+    "o": [
+     "El vent sempre bufa més a l’estiu",
+     "El tiratge depèn de la diferència de densitat",
+     "A l’estiu els fums pesen més que a l’hivern",
+     "La caldera fa més fum a l’estiu"
+    ],
+    "e": "Els fums calents són menys densos que l’aire i pugen (Arquimedes). Com més calent és l’aire exterior, menys diferència de densitat hi ha i menys tiratge."
+   },
+   "es": {
+    "q": "Una chimenea de caldera atmosférica tira bien en invierno y mal los días calurosos. ¿Por qué?",
+    "o": [
+     "El viento siempre sopla más en verano",
+     "El tiro depende de la diferencia de densidad",
+     "En verano los humos pesan más que en invierno",
+     "La caldera hace más humo en verano"
+    ],
+    "e": "Los humos calientes son menos densos que el aire y suben (Arquímedes). Cuanto más caliente está el aire exterior, menos diferencia de densidad hay y menos tiro."
+   }
+  }
+ ],
+ "f7": [
+  {
+   "a": 3,
+   "cas": 1,
+   "ca": {
+    "q": "Mantens el mateix cabal però canvies un tram per un tub de la meitat de diàmetre. Quant puja la pèrdua de càrrega, aproximadament?",
+    "o": [
+     "4 vegades",
+     "2 vegades",
+     "8 vegades",
+     "≈ 32 vegades"
+    ],
+    "e": "Amb Darcy-Weisbach i el mateix cabal, Δp ∝ 1/D⁵ (si el factor de fricció gairebé no canvia): 2⁵ = 32. En realitat encara una mica més."
+   },
+   "es": {
+    "q": "Mantienes el mismo caudal pero cambias un tramo por un tubo de la mitad de diámetro. ¿Cuánto sube la pérdida de carga, aproximadamente?",
+    "o": [
+     "4 veces",
+     "2 veces",
+     "8 veces",
+     "≈ 32 veces"
+    ],
+    "e": "Con Darcy-Weisbach y el mismo caudal, Δp ∝ 1/D⁵ (si el factor de fricción casi no cambia): 2⁵ = 32. En realidad todavía algo más."
+   }
+  }
+ ],
+ "el9": [
+  {
+   "a": 1,
+   "cas": 1,
+   "ca": {
+    "q": "Un escalfador té dues resistències de 2 kW a 230 V connectades en paral·lel. Quin corrent total demana?",
+    "o": [
+     "≈ 35 A",
+     "≈ 17 A",
+     "≈ 8,7 A",
+     "≈ 4,3 A"
+    ],
+    "e": "En paral·lel les potències se sumen: 4 kW. I = P / V = 4.000 / 230 ≈ 17,4 A (cada resistència en porta ≈ 8,7)."
+   },
+   "es": {
+    "q": "Un calentador tiene dos resistencias de 2 kW a 230 V conectadas en paralelo. ¿Qué corriente total pide?",
+    "o": [
+     "≈ 35 A",
+     "≈ 17 A",
+     "≈ 8,7 A",
+     "≈ 4,3 A"
+    ],
+    "e": "En paralelo las potencias se suman: 4 kW. I = P / V = 4.000 / 230 ≈ 17,4 A (cada resistencia lleva ≈ 8,7)."
+   }
+  }
  ]
 }
