@@ -19,8 +19,9 @@ if (!app.requestSingleInstanceLock()) app.quit();
 // Peticions a altres hosts (lkn-proxy a workers.dev): net.fetch no hi posa l'Origin del renderer
 // i el worker respon 403 «Origin not allowed». Hi fixem l'origen de la web publicada.
 function forward(req) {
+  const u = new URL(req.url);
   const h = new Headers(req.headers);
-  h.set('Origin', 'https://' + HOST);
+  if (u.hostname.endsWith('.workers.dev')) h.set('Origin', 'https://' + HOST);
   const init = { method: req.method, headers: h, redirect: req.redirect, signal: req.signal, bypassCustomProtocolHandlers: true };
   if (req.body && req.method !== 'GET' && req.method !== 'HEAD') { init.body = req.body; init.duplex = 'half'; }
   return net.fetch(req.url, init);
@@ -69,6 +70,13 @@ app.whenReady().then(() => {
   const live = path.join(app.getPath('userData'), 'web-live'), next = path.join(app.getPath('userData'), 'web-next');
   WEB = updater.adopt(BUNDLED, live, next);
   protocol.handle('https', serve);
+  // YouTube no mostra el vídeo incrustat si no sap quin lloc l'incrusta (error 153, reproductor negre).
+  // Les peticions reenviades amb net.fetch perden el Referer, així que el posem a la càrrega de l'iframe (/embed/).
+  session.defaultSession.webRequest.onBeforeSendHeaders({ urls: ['https://*.youtube-nocookie.com/embed/*', 'https://*.youtube.com/embed/*'] }, (d, cb) => {
+    const h = d.requestHeaders;
+    if (!Object.keys(h).some(k => k.toLowerCase() === 'referer')) h['Referer'] = 'https://' + HOST + BASE;
+    cb({ requestHeaders: h });
+  });
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write'));
   Menu.setApplicationMenu(null);
   let win = createWindow();
