@@ -1,0 +1,54 @@
+name: App de Windows
+# Genera l'instal·lador .exe (Electron). Es publica com a Release amb una etiqueta desktop-vX.Y.Z
+# o manualment des d'Actions (workflow_dispatch). A les PR que toquen desktop/ només es compila.
+on:
+  push:
+    tags: ['desktop-v*']
+  pull_request:
+    paths: ['desktop/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versió (p. ex. 1.0.0); crea la Release desktop-v<versió>'
+        required: false
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - name: Versió
+        id: v
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then V="${GITHUB_REF_NAME#desktop-v}";
+          elif [ -n "${{ github.event.inputs.version }}" ]; then V="${{ github.event.inputs.version }}";
+          else V=""; fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if [ -n "$V" ]; then npm version "$V" --no-git-tag-version --allow-same-version; fi
+      - run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compendi-windows
+          path: |
+            desktop/dist/*.exe
+      - name: Release
+        if: steps.v.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="desktop-v${{ steps.v.outputs.version }}"
+          gh release create "$T" dist/*.exe --repo "$GITHUB_REPOSITORY" --title "Compendi per a Windows ${{ steps.v.outputs.version }}" --notes "Instal·lador (NSIS, sense administrador) i versió portàtil. Sense signatura de codi: Windows SmartScreen avisarà la primera vegada (Més informació, Executa igualment)." || gh release upload "$T" dist/*.exe --clobber --repo "$GITHUB_REPOSITORY"

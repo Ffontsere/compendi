@@ -25,3 +25,11 @@ Web: https://ffontsere.github.io/compendi/ (GitHub Pages des de `main`, carpeta 
 ## Serveis
 - Assistent: `https://lkn-proxy.ffontsere.workers.dev/api` (Claude Sonnet 5.5, Haiku de reserva, sempre amb `cache_control`).
 - Sincronia: `/kv/manual:progress:<nom>` amb la capçalera `X-Auth-Token`; la clau s'enganxa a Ajustos i no es desa enlloc del repositori.
+
+## App de Windows (`desktop/`)
+Embolcall Electron de la mateixa PWA, sense tocar l'app web. Serveix els fitxers locals amb l'origen `https://ffontsere.github.io/compendi/`, així funcionen sense connexió el CSP, el service worker, la sincronia i l'assistent (lkn-proxy).
+- Instal·lador: GitHub, pestanya Actions, «App de Windows», Run workflow (o etiqueta `desktop-vX.Y.Z`) → Release amb `Compendi-<versió>-nsis.exe` (instal·lador, sense administrador) i `-portable.exe`.
+- Sense signatura de codi: la primera vegada Windows SmartScreen diu «Windows ha protegit el seu PC»; cal prémer «Més informació» i «Executa igualment».
+- L'app porta una còpia de la web del moment de la versió: per rebre canvis nous cal generar una versió nova. Les dades (progrés) són locals; la sincronia les passa entre aparells.
+- Alternativa més simple: instal·lar la PWA des d'Edge o Chrome (icona d'instal·lar a la barra d'adreces, o Menú, Aplicacions, Instal·la Compendi).
+- Prova local: `cd desktop && npm ci && npm start`.

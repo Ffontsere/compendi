@@ -1,0 +1,34 @@
+{
+  "name": "compendi-desktop",
+  "version": "1.0.0",
+  "description": "Compendi d'Enginyeria Tèrmica per a Windows",
+  "author": "Francesc",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "prepare-web": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "dist": "node scripts/prepare.js && electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "cat.compendi.desktop",
+    "productName": "Compendi",
+    "copyright": "Compendi d'Enginyeria Tèrmica",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "web/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "Compendi-${version}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Compendi d'Enginyeria Tèrmica"
+    }
+  }
+}
