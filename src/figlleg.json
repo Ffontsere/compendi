@@ -390,5 +390,37 @@
     "%"
    ]
   ]
+ },
+ "faraday": {
+  "p": [
+   "La tensió de cada bobina és proporcional a les seves espires: amb 1.150 espires a 230 V, 120 espires donen 24 V. La tensió induïda és més gran quan el flux canvia més de pressa, no quan és més gran.",
+   "La tensión de cada bobina es proporcional a sus espiras: con 1.150 espiras a 230 V, 120 espiras dan 24 V. La tensión inducida es mayor cuando el flujo cambia más deprisa, no cuando es mayor."
+  ],
+  "v": [
+   [
+    "230 V i 24 V",
+    "tensió del primari i del secundari",
+    "tensión del primario y del secundario",
+    "V"
+   ],
+   [
+    "1.150 i 120",
+    "espires del primari i del secundari",
+    "espiras del primario y del secundario",
+    "—"
+   ],
+   [
+    "Φ",
+    "flux magnètic al nucli",
+    "flujo magnético en el núcleo",
+    "Wb"
+   ],
+   [
+    "ε",
+    "tensió induïda",
+    "tensión inducida",
+    "V"
+   ]
+  ]
  }
 }

@@ -444,6 +444,30 @@
     return { svg: svg(460, 245, b), cap: T('Lleis de Kirchhoff: en sèrie el corrent és el mateix; en paral·lel la tensió és la mateixa i els corrents se sumen.', 'Leyes de Kirchhoff: en serie la corriente es la misma; en paralelo la tensión es la misma y las corrientes se suman.') };
   };
 
+  F.faraday = function () {
+    var b = '', y0 = 40, y1 = 150;
+    // nucli de ferro
+    b += R(120, y0, 220, y1 - y0, { f: '#fff', s: C.ink, w: 1.6, r: 2 }) + R(150, y0 + 24, 160, y1 - y0 - 48, { f: '#fff', s: C.ink, w: 1.6, r: 0 });
+    b += t(230, y0 - 8, T('nucli de ferro', 'núcleo de hierro'), { s: 10.5, c: C.mut });
+    // bobines (espires)
+    function coil(x, n, c) { var s = ''; for (var i = 0; i < n; i++) s += '<ellipse cx="' + x + '" cy="' + (y0 + 34 + i * 12) + '" rx="13" ry="5" fill="none" stroke="' + c + '" stroke-width="1.8"/>'; return s; }
+    b += coil(135, 8, C.imp) + coil(325, 4, C.ret);
+    // flux
+    b += A(190, 74, 270, 74, 'teal', 1.8) + A(270, 120, 190, 120, 'teal', 1.8);
+    b += t(230, 94, 'Φ', { s: 15, w: 700, c: C.teal, it: 1 }) + t(230, 108, T('flux que canvia', 'flujo que cambia'), { s: 10.5, c: C.teal });
+    // primari
+    b += L(122, y0 + 34, 60, y0 + 34, C.imp, 2) + L(122, y0 + 34 + 84, 60, y0 + 34 + 84, C.imp, 2) + L(60, y0 + 34, 60, y0 + 118, C.imp, 2);
+    b += t(30, 90, '230 V', { s: 11, w: 700, c: C.imp, a: 'middle' }) + t(30, 104, '~', { s: 13, c: C.imp });
+    // secundari
+    b += L(338, y0 + 34, 400, y0 + 34, C.ret, 2) + L(338, y0 + 34 + 36, 400, y0 + 34 + 36, C.ret, 2) + L(400, y0 + 34, 400, y0 + 70, C.ret, 2);
+    b += t(430, 90, '24 V', { s: 11, w: 700, c: C.ret });
+    b += t(100, 176, T('primari: 1.150 espires', 'primario: 1.150 espiras'), { c: C.imp, s: 10.5 });
+    b += t(360, 176, T('secundari: 120 espires', 'secundario: 120 espiras'), { c: C.ret, s: 10.5 });
+    b += t(230, 206, T('V₂ / V₁ = N₂ / N₁ = 120 / 1.150 ≈ 0,104', 'V₂ / V₁ = N₂ / N₁ = 120 / 1.150 ≈ 0,104'), { s: 12, mono: 1, w: 700, c: C.dk });
+    b += t(230, 224, T('amb corrent continu el flux no canvia: no hi ha tensió', 'con corriente continua el flujo no cambia: no hay tensión'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 236, b), cap: T('Llei de Faraday en un transformador: el flux que canvia al nucli indueix tensió a cada espira; la tensió és proporcional al nombre d’espires.', 'Ley de Faraday en un transformador: el flujo que cambia en el núcleo induce tensión en cada espira; la tensión es proporcional al número de espiras.') };
+  };
+
   F.dalton = function () {
     var b = '';
     function box_(x, lab, parts) {
