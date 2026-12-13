@@ -77,7 +77,7 @@ app.whenReady().then(() => {
     if (!Object.keys(h).some(k => k.toLowerCase() === 'referer')) h['Referer'] = 'https://' + HOST + BASE;
     cb({ requestHeaders: h });
   });
-  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write'));
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write' || perm === 'fullscreen'));
   Menu.setApplicationMenu(null);
   let win = createWindow();
   // Amb connexió, baixa en segon pla la web publicada; s'estrena a la propera obertura. Sense connexió no passa res.
