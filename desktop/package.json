@@ -18,17 +18,40 @@
     "appId": "cat.compendi.desktop",
     "productName": "Compendi",
     "copyright": "Compendi d'Enginyeria Tèrmica",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "web/**/*", "package.json"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "web/**/*",
+      "package.json"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }],
-      "icon": "build/icon.png",
-      "artifactName": "Compendi-${version}-${target}.${ext}"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "shortcutName": "Compendi d'Enginyeria Tèrmica"
+      "shortcutName": "Compendi d'Enginyeria Tèrmica",
+      "artifactName": "Compendi-Instal-lador-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Compendi-Portable-${version}.${ext}"
     }
   }
 }
