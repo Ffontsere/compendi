@@ -3,9 +3,11 @@
 // així el CSP, el service worker, localStorage i l'origen que accepta lkn-proxy funcionen igual que a la web.
 const { app, BrowserWindow, protocol, net, shell, Menu, session } = require('electron');
 const fs = require('fs'), path = require('path');
+const updater = require('./updater');
 
 const HOST = 'ffontsere.github.io', BASE = '/compendi/';
-const WEB = path.join(__dirname, 'web');
+const BUNDLED = path.join(__dirname, 'web');   // còpia inclosa a l'instal·lador
+let WEB = BUNDLED;                              // carpeta que es serveix (es tria en arrencar)
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
@@ -63,10 +65,19 @@ function createWindow() {
 }
 
 app.whenReady().then(() => {
+  // Contingut: la còpia baixada de la web publicada si és igual o més nova que la de l'instal·lador.
+  const live = path.join(app.getPath('userData'), 'web-live'), next = path.join(app.getPath('userData'), 'web-next');
+  WEB = updater.adopt(BUNDLED, live, next);
   protocol.handle('https', serve);
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write'));
   Menu.setApplicationMenu(null);
   let win = createWindow();
+  // Amb connexió, baixa en segon pla la web publicada; s'estrena a la propera obertura. Sense connexió no passa res.
+  win.webContents.once('did-finish-load', () => setTimeout(() => {
+    updater.check('https://' + HOST + BASE, updater.versionOf(WEB), next,
+      (u) => net.fetch(u, { bypassCustomProtocolHandlers: true, cache: 'no-store', signal: AbortSignal.timeout(20000) }))
+      .then(r => console.log('actualització:', r), e => console.log('actualització: error', e.message));
+  }, 5000));
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) win = createWindow(); });
 });
