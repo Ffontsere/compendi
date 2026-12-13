@@ -1,0 +1,63 @@
+// Compendi d'Enginyeria Tèrmica: embolcall d'escriptori de la PWA (Electron).
+// L'app es serveix des de fitxers locals però amb l'origen https://ffontsere.github.io/compendi/,
+// així el CSP, el service worker, localStorage i l'origen que accepta lkn-proxy funcionen igual que a la web.
+const { app, BrowserWindow, protocol, net, shell, Menu, session } = require('electron');
+const fs = require('fs'), path = require('path');
+
+const HOST = 'ffontsere.github.io', BASE = '/compendi/';
+const WEB = path.join(__dirname, 'web');
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.webmanifest': 'application/manifest+json'
+};
+
+if (!app.requestSingleInstanceLock()) app.quit();
+
+function serve(req) {
+  const u = new URL(req.url);
+  if (u.hostname !== HOST) return net.fetch(req, { bypassCustomProtocolHandlers: true });
+  if (!u.pathname.startsWith(BASE)) return new Response('No trobat', { status: 404 });
+  const rel = decodeURIComponent(u.pathname.slice(BASE.length)) || 'index.html';
+  const file = path.normalize(path.join(WEB, rel));
+  if (file !== WEB && !file.startsWith(WEB + path.sep)) return new Response('Prohibit', { status: 403 });
+  try {
+    const body = fs.readFileSync(file);
+    return new Response(body, { headers: { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' } });
+  } catch (e) {
+    return new Response('No trobat', { status: 404 });
+  }
+}
+
+function isApp(url) {
+  try { const u = new URL(url); return u.hostname === HOST && u.pathname.startsWith(BASE); } catch (e) { return false; }
+}
+
+function createWindow() {
+  const win = new BrowserWindow({
+    width: 1200, height: 860, minWidth: 420, minHeight: 600,
+    backgroundColor: '#f2f3f1', title: "Compendi d'Enginyeria Tèrmica",
+    icon: path.join(__dirname, 'build', 'icon.png'),
+    autoHideMenuBar: true,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
+  });
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:/.test(url)) shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e, url) => {
+    if (!isApp(url)) { e.preventDefault(); if (/^https?:/.test(url)) shell.openExternal(url); }
+  });
+  win.loadURL('https://' + HOST + BASE + '#avui');
+  return win;
+}
+
+app.whenReady().then(() => {
+  protocol.handle('https', serve);
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write'));
+  Menu.setApplicationMenu(null);
+  let win = createWindow();
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) win = createWindow(); });
+});
+app.on('window-all-closed', () => app.quit());
