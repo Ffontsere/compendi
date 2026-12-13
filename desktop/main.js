@@ -14,9 +14,19 @@ const MIME = {
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
+// Peticions a altres hosts (lkn-proxy a workers.dev): net.fetch no hi posa l'Origin del renderer
+// i el worker respon 403 «Origin not allowed». Hi fixem l'origen de la web publicada.
+function forward(req) {
+  const h = new Headers(req.headers);
+  h.set('Origin', 'https://' + HOST);
+  const init = { method: req.method, headers: h, redirect: req.redirect, signal: req.signal, bypassCustomProtocolHandlers: true };
+  if (req.body && req.method !== 'GET' && req.method !== 'HEAD') { init.body = req.body; init.duplex = 'half'; }
+  return net.fetch(req.url, init);
+}
+
 function serve(req) {
   const u = new URL(req.url);
-  if (u.hostname !== HOST) return net.fetch(req, { bypassCustomProtocolHandlers: true });
+  if (u.hostname !== HOST) return forward(req);
   if (!u.pathname.startsWith(BASE)) return new Response('No trobat', { status: 404 });
   const rel = decodeURIComponent(u.pathname.slice(BASE.length)) || 'index.html';
   const file = path.normalize(path.join(WEB, rel));
