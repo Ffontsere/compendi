@@ -211,6 +211,7 @@ FORM = {
     'Equivalència de volum d’ACS': (100 * 35 / 50, '70 l'),
     'Pre-càrrega del vas': (15 / 10 + 0.3, '1,8 bar'),
     'Volum del vas d’expansió': (500 * (rho_w(10) / rho_w(80) - 1) / (1 - 2.3 / 3.5), '42 l'),
+    'Humitat relativa (Dalton)': (1.58 / 3.17 * 100, '50 %'),
     'Punt de rosada (aprox.)': (dew(25, 50), '13,9 °C'),
     'Llei d’Ohm': (0.001 * 1000, '1 V'),
     'Potència monofàsica': (3000 / (230 * 0.85), '15,3 A'),

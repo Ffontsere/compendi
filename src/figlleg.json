@@ -352,5 +352,75 @@
     "Pa"
    ]
   ]
+ },
+ "dalton": {
+  "p": [
+   "La pressió de l’aire humit és la de l’aire sec més la del vapor. Dividint la pressió del vapor entre la màxima que admet a aquella temperatura surt la humitat relativa.",
+   "La presión del aire húmedo es la del aire seco más la del vapor. Dividiendo la presión del vapor entre la máxima que admite a esa temperatura sale la humedad relativa."
+  ],
+  "v": [
+   [
+    "Pa",
+    "pressió parcial de l’aire sec",
+    "presión parcial del aire seco",
+    "kPa"
+   ],
+   [
+    "Pv",
+    "pressió parcial del vapor d’aigua",
+    "presión parcial del vapor de agua",
+    "kPa"
+   ],
+   [
+    "P",
+    "pressió total",
+    "presión total",
+    "kPa"
+   ],
+   [
+    "Psat(25 °C)",
+    "pressió de saturació a 25 °C",
+    "presión de saturación a 25 °C",
+    "kPa"
+   ],
+   [
+    "HR",
+    "humitat relativa",
+    "humedad relativa",
+    "%"
+   ]
+  ]
+ },
+ "faraday": {
+  "p": [
+   "La tensió de cada bobina és proporcional a les seves espires: amb 1.150 espires a 230 V, 120 espires donen 24 V. La tensió induïda és més gran quan el flux canvia més de pressa, no quan és més gran.",
+   "La tensión de cada bobina es proporcional a sus espiras: con 1.150 espiras a 230 V, 120 espiras dan 24 V. La tensión inducida es mayor cuando el flujo cambia más deprisa, no cuando es mayor."
+  ],
+  "v": [
+   [
+    "230 V i 24 V",
+    "tensió del primari i del secundari",
+    "tensión del primario y del secundario",
+    "V"
+   ],
+   [
+    "1.150 i 120",
+    "espires del primari i del secundari",
+    "espiras del primario y del secundario",
+    "—"
+   ],
+   [
+    "Φ",
+    "flux magnètic al nucli",
+    "flujo magnético en el núcleo",
+    "Wb"
+   ],
+   [
+    "ε",
+    "tensió induïda",
+    "tensión inducida",
+    "V"
+   ]
+  ]
  }
 }

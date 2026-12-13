@@ -443,4 +443,49 @@
     b += t(345, 182, T('tots reben 24 V;', 'todos reciben 24 V;'), { s: 10.5, c: C.mut }) + t(345, 197, T('els corrents se sumen al nus', 'las corrientes se suman en el nudo'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 245, b), cap: T('Lleis de Kirchhoff: en sèrie el corrent és el mateix; en paral·lel la tensió és la mateixa i els corrents se sumen.', 'Leyes de Kirchhoff: en serie la corriente es la misma; en paralelo la tensión es la misma y las corrientes se suman.') };
   };
+
+  F.faraday = function () {
+    var b = '', y0 = 40, y1 = 150;
+    // nucli de ferro
+    b += R(120, y0, 220, y1 - y0, { f: '#fff', s: C.ink, w: 1.6, r: 2 }) + R(150, y0 + 24, 160, y1 - y0 - 48, { f: '#fff', s: C.ink, w: 1.6, r: 0 });
+    b += t(230, y0 - 8, T('nucli de ferro', 'núcleo de hierro'), { s: 10.5, c: C.mut });
+    // bobines (espires)
+    function coil(x, n, c) { var s = ''; for (var i = 0; i < n; i++) s += '<ellipse cx="' + x + '" cy="' + (y0 + 34 + i * 12) + '" rx="13" ry="5" fill="none" stroke="' + c + '" stroke-width="1.8"/>'; return s; }
+    b += coil(135, 8, C.imp) + coil(325, 4, C.ret);
+    // flux
+    b += A(190, 74, 270, 74, 'teal', 1.8) + A(270, 120, 190, 120, 'teal', 1.8);
+    b += t(230, 94, 'Φ', { s: 15, w: 700, c: C.teal, it: 1 }) + t(230, 108, T('flux que canvia', 'flujo que cambia'), { s: 10.5, c: C.teal });
+    // primari
+    b += L(122, y0 + 34, 60, y0 + 34, C.imp, 2) + L(122, y0 + 34 + 84, 60, y0 + 34 + 84, C.imp, 2) + L(60, y0 + 34, 60, y0 + 118, C.imp, 2);
+    b += t(30, 90, '230 V', { s: 11, w: 700, c: C.imp, a: 'middle' }) + t(30, 104, '~', { s: 13, c: C.imp });
+    // secundari
+    b += L(338, y0 + 34, 400, y0 + 34, C.ret, 2) + L(338, y0 + 34 + 36, 400, y0 + 34 + 36, C.ret, 2) + L(400, y0 + 34, 400, y0 + 70, C.ret, 2);
+    b += t(430, 90, '24 V', { s: 11, w: 700, c: C.ret });
+    b += t(100, 176, T('primari: 1.150 espires', 'primario: 1.150 espiras'), { c: C.imp, s: 10.5 });
+    b += t(360, 176, T('secundari: 120 espires', 'secundario: 120 espiras'), { c: C.ret, s: 10.5 });
+    b += t(230, 206, T('V₂ / V₁ = N₂ / N₁ = 120 / 1.150 ≈ 0,104', 'V₂ / V₁ = N₂ / N₁ = 120 / 1.150 ≈ 0,104'), { s: 12, mono: 1, w: 700, c: C.dk });
+    b += t(230, 224, T('amb corrent continu el flux no canvia: no hi ha tensió', 'con corriente continua el flujo no cambia: no hay tensión'), { s: 10.5, c: C.mut });
+    return { svg: svg(460, 236, b), cap: T('Llei de Faraday en un transformador: el flux que canvia al nucli indueix tensió a cada espira; la tensió és proporcional al nombre d’espires.', 'Ley de Faraday en un transformador: el flujo que cambia en el núcleo induce tensión en cada espira; la tensión es proporcional al número de espiras.') };
+  };
+
+  F.dalton = function () {
+    var b = '';
+    function box_(x, lab, parts) {
+      var y = 40, w = 100, hh = 120, s = Hd(x + w / 2, 22, lab) + R(x, y, w, hh, { r: 4, f: '#fff', w: 1.6 });
+      var i, dots = parts.n, seed = 7;
+      for (i = 0; i < dots; i++) { seed = (seed * 37 + 11) % 101; var cx = x + 10 + (seed * 7 % 80), cy = y + 12 + ((seed * 13 + i * 17) % 96); s += circ(cx, cy, 3, { f: parts.c, s: parts.c, w: 0 }); }
+      return s;
+    }
+    b += box_(24, T('Aire sec', 'Aire seco'), { n: 30, c: C.mut });
+    b += box_(180, T('Vapor d’aigua', 'Vapor de agua'), { n: 4, c: C.ret });
+    b += box_(336, T('Aire humit', 'Aire húmedo'), { n: 30, c: C.mut });
+    var s2 = ''; [[352, 62], [380, 80], [420, 110], [368, 134], [405, 60]].forEach(function (p) { s2 += circ(p[0], p[1], 3.4, { f: C.ret, s: C.ret, w: 0 }); });
+    b += s2;
+    b += t(160, 106, '+', { s: 26, c: C.ink }) + t(316, 106, '=', { s: 26, c: C.ink });
+    b += mono(74, 180, 'Pa ≈ 99,7 kPa', { c: C.mut, w: 700 }) + mono(230, 180, 'Pv ≈ 1,6 kPa', { c: C.ret, w: 700 }) + mono(386, 180, 'P = 101,3 kPa', { w: 700 });
+    b += box(30, 198, 400, 44, '', '', { f: C.pale, s: C.ln });
+    b += mono(230, 216, 'HR = Pv / Psat(25 °C) = 1,6 / 3,17 ≈ 50 %', { w: 700, c: C.dk });
+    b += t(230, 234, T('el punt de rosada és la temperatura amb Psat = Pv: ≈ 14 °C', 'el punto de rocío es la temperatura con Psat = Pv: ≈ 14 °C'), { s: 11, c: C.mut });
+    return { svg: svg(460, 252, b), cap: T('Llei de Dalton: la pressió total de l’aire humit és la de l’aire sec més la del vapor.', 'Ley de Dalton: la presión total del aire húmedo es la del aire seco más la del vapor.') };
+  };
 })();

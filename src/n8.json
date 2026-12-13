@@ -1197,6 +1197,294 @@
 }
 }
 ]
+},
+{
+"id": "ai0",
+"lvl": "t",
+"ex": 1,
+"fx": "P = Pa + Pv   ·   HR = Pv / Psat(T) × 100   ·   x = 622 · Pv / (P − Pv)",
+"fig": "dalton",
+"sim": "rosada",
+"vid": "BqFVtlQa-2w",
+"pre": [
+"q7",
+"q3"
+],
+"ca": {
+"t": "Llei de Dalton: pressions parcials i aire humit",
+"s": "L’aire és una barreja de gasos i cadascun empeny pel seu compte. La part que empeny el vapor d’aigua explica la humitat i el punt de rosada.",
+"idea": "Penseu en una habitació amb dues persones que empenyen la mateixa porta: la força total és la suma del que fa cadascuna. A l’aire passa igual: l’aire sec empeny una part i el vapor d’aigua una altra de molt més petita.",
+"c": [
+"La **llei de Dalton** (1801) diu que en una barreja de gasos la pressió total és la suma de les **pressions parcials**: la que faria cada gas si ocupés tot sol el mateix volum. Cada gas es comporta com si els altres no hi fossin.",
+"L’aire humit és una barreja d’aire sec i vapor d’aigua: P = Pa + Pv. A nivell del mar P ≈ 101,3 kPa, i el vapor en sol aportar només entre 1 i 3 kPa. És poc, però és el que decideix si una paret o una canonada es mullen.",
+"Per a cada temperatura hi ha una **pressió de saturació** Psat(T): el màxim que pot empènyer el vapor abans de tornar-se aigua. Creix molt de pressa amb la temperatura: 1,23 kPa a 10 °C, 2,34 kPa a 20 °C, 3,17 kPa a 25 °C i 4,25 kPa a 30 °C.",
+"La **humitat relativa** és el quocient entre les dues: HR = Pv / Psat(T) × 100. Per això, si refredes l’aire sense treure-li aigua, Pv no canvia però Psat baixa, i la HR puja.",
+"El **punt de rosada** és la temperatura a la qual Psat es fa igual a la Pv que porta l’aire. Qualsevol superfície més freda condensa. Per trobar-lo, es busca a la taula quina temperatura té aquella pressió de saturació.",
+"La **humitat absoluta** surt també de Dalton: x = 622 · Pv / (P − Pv) en grams d’aigua per kg d’aire sec. El 622 és el quocient entre les masses molars de l’aigua i de l’aire (18 / 29) multiplicat per 1.000."
+],
+"ex": "Aire a 25 °C i 50 % d’HR: Psat(25 °C) = 3,17 kPa, i Pv = 0,50 × 3,17 = 1,58 kPa. L’aire sec empeny la resta: 101,3 − 1,58 ≈ 99,7 kPa. La humitat absoluta és 622 × 1,58 / 99,7 ≈ 9,9 g/kg, i el punt de rosada és la temperatura amb Psat = 1,58 kPa: ≈ 13,9 °C. Una canonada d’aigua freda a 12 °C sense aïllar degotarà.",
+"err": [
+"Pensar que la HR és la quantitat d’aigua de l’aire: és un percentatge respecte del màxim a aquella temperatura.",
+"Restar la pressió de vapor de la pressió del manòmetre: Dalton treballa amb pressions absolutes.",
+"Creure que escalfar l’aire li treu aigua: baixa la HR perquè puja Psat, però Pv i els grams per kg no canvien."
+],
+"rec": [
+"Pressió total = suma de pressions parcials.",
+"HR = Pv / Psat(T).",
+"Punt de rosada: on Psat(T) = Pv."
+],
+"font": "Llei de Dalton de les pressions parcials (John Dalton, 1801); ASHRAE Handbook, Fundamentals, cap. 1 (Psicrometria)."
+},
+"es": {
+"t": "Ley de Dalton: presiones parciales y aire húmedo",
+"s": "El aire es una mezcla de gases y cada uno empuja por su cuenta. La parte que empuja el vapor de agua explica la humedad y el punto de rocío.",
+"idea": "Pensad en una habitación con dos personas que empujan la misma puerta: la fuerza total es la suma de lo que hace cada una. En el aire pasa igual: el aire seco empuja una parte y el vapor de agua otra mucho más pequeña.",
+"c": [
+"La **ley de Dalton** (1801) dice que en una mezcla de gases la presión total es la suma de las **presiones parciales**: la que haría cada gas si ocupara él solo el mismo volumen. Cada gas se comporta como si los demás no estuvieran.",
+"El aire húmedo es una mezcla de aire seco y vapor de agua: P = Pa + Pv. A nivel del mar P ≈ 101,3 kPa, y el vapor suele aportar solo entre 1 y 3 kPa. Es poco, pero es lo que decide si una pared o una tubería se mojan.",
+"Para cada temperatura hay una **presión de saturación** Psat(T): lo máximo que puede empujar el vapor antes de volver a ser agua. Crece muy deprisa con la temperatura: 1,23 kPa a 10 °C, 2,34 kPa a 20 °C, 3,17 kPa a 25 °C y 4,25 kPa a 30 °C.",
+"La **humedad relativa** es el cociente entre las dos: HR = Pv / Psat(T) × 100. Por eso, si enfrías el aire sin quitarle agua, Pv no cambia pero Psat baja, y la HR sube.",
+"El **punto de rocío** es la temperatura a la que Psat se iguala a la Pv que lleva el aire. Cualquier superficie más fría condensa. Para encontrarlo, se busca en la tabla qué temperatura tiene esa presión de saturación.",
+"La **humedad absoluta** sale también de Dalton: x = 622 · Pv / (P − Pv) en gramos de agua por kg de aire seco. El 622 es el cociente entre las masas molares del agua y del aire (18 / 29) multiplicado por 1.000."
+],
+"ex": "Aire a 25 °C y 50 % de HR: Psat(25 °C) = 3,17 kPa, y Pv = 0,50 × 3,17 = 1,58 kPa. El aire seco empuja el resto: 101,3 − 1,58 ≈ 99,7 kPa. La humedad absoluta es 622 × 1,58 / 99,7 ≈ 9,9 g/kg, y el punto de rocío es la temperatura con Psat = 1,58 kPa: ≈ 13,9 °C. Una tubería de agua fría a 12 °C sin aislar goteará.",
+"err": [
+"Pensar que la HR es la cantidad de agua del aire: es un porcentaje respecto del máximo a esa temperatura.",
+"Restar la presión de vapor de la presión del manómetro: Dalton trabaja con presiones absolutas.",
+"Creer que calentar el aire le quita agua: baja la HR porque sube Psat, pero Pv y los gramos por kg no cambian."
+],
+"rec": [
+"Presión total = suma de presiones parciales.",
+"HR = Pv / Psat(T).",
+"Punto de rocío: donde Psat(T) = Pv."
+],
+"font": "Ley de Dalton de las presiones parciales (John Dalton, 1801); ASHRAE Handbook, Fundamentals, cap. 1 (Psicrometría)."
+},
+"q": [
+{
+"a": 2,
+"ca": {
+"q": "L’aire d’una sala és a 20 °C (Psat = 2,34 kPa) i el vapor hi té una pressió parcial d’1,40 kPa. Quina és la humitat relativa?",
+"o": [
+"40 %",
+"100 %",
+"60 %",
+"1,4 %"
+],
+"e": "HR = Pv / Psat = 1,40 / 2,34 ≈ 0,60, és a dir, un 60 %."
+},
+"es": {
+"q": "El aire de una sala está a 20 °C (Psat = 2,34 kPa) y el vapor tiene una presión parcial de 1,40 kPa. ¿Cuál es la humedad relativa?",
+"o": [
+"40 %",
+"100 %",
+"60 %",
+"1,4 %"
+],
+"e": "HR = Pv / Psat = 1,40 / 2,34 ≈ 0,60, es decir, un 60 %."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Segons la llei de Dalton, què passa amb la pressió total de l’aire humit?",
+"o": [
+"És la de l’aire sec",
+"La suma de l’aire sec i el vapor",
+"És la del vapor d’aigua",
+"És la mitjana de totes dues"
+],
+"e": "Cada gas de la barreja aporta la seva pressió parcial i la total n’és la suma: P = Pa + Pv."
+},
+"es": {
+"q": "Según la ley de Dalton, ¿qué pasa con la presión total del aire húmedo?",
+"o": [
+"Es la del aire seco",
+"La suma del aire seco y el vapor",
+"Es la del vapor de agua",
+"Es la media de ambas"
+],
+"e": "Cada gas de la mezcla aporta su presión parcial y la total es la suma: P = Pa + Pv."
+}
+},
+{
+"a": 0,
+"ca": {
+"q": "Escalfes aire de 15 a 25 °C sense afegir-hi ni treure-hi aigua. Què passa amb la pressió parcial del vapor?",
+"o": [
+"No canvia",
+"Es dobla",
+"Baixa a la meitat",
+"Arriba a la de saturació"
+],
+"e": "Pv depèn de quanta aigua hi ha, no de la temperatura. El que puja és Psat, i per això baixa la HR."
+},
+"es": {
+"q": "Calientas aire de 15 a 25 °C sin añadir ni quitar agua. ¿Qué pasa con la presión parcial del vapor?",
+"o": [
+"No cambia",
+"Se duplica",
+"Baja a la mitad",
+"Llega a la de saturación"
+],
+"e": "Pv depende de cuánta agua hay, no de la temperatura. Lo que sube es Psat, y por eso baja la HR."
+}
+}
+]
+},
+{
+"id": "el10",
+"lvl": "t",
+"ex": 1,
+"fx": "ε = − N · ΔΦ / Δt   ·   transformador: V₂ / V₁ = N₂ / N₁",
+"fig": "faraday",
+"sim": "",
+"vid": "pQp6bmJPU_0",
+"pre": [
+"el3"
+],
+"ca": {
+"t": "Llei de Faraday: la inducció electromagnètica",
+"s": "Un camp magnètic que canvia fa aparèixer una tensió en la bobina que travessa. D’aquí surten el transformador de maniobra, el motor d’inducció de les bombes i la pinça amperimètrica.",
+"idea": "És com una turbina en un riu: l’aigua quieta no la fa girar, cal que corri. Un imant quiet al costat d’una bobina no fa res; el que genera tensió és el canvi.",
+"c": [
+"La **llei de Faraday** (1831): quan el flux magnètic que travessa una bobina canvia, entre els seus extrems apareix una tensió. Com més espires té la bobina i com més de pressa canvia el flux, més tensió: ε = − N · ΔΦ / Δt.",
+"El signe menys és la **llei de Lenz**: el corrent induït s’oposa sempre al canvi que l’ha creat. Per això una dinamo costa més de girar quan alimenta alguna cosa, i per això una bobina que es desconnecta (relé, contactor, electrovàlvula) fa un pic de tensió que es protegeix amb un díode o un varistor.",
+"Sense canvi no hi ha tensió. Per això el **transformador** només funciona amb corrent altern: el primari crea un flux que canvia 50 vegades per segon, el nucli de ferro el porta al secundari i a cada espira de totes dues bobines hi apareix la mateixa tensió. Així, V₂ / V₁ = N₂ / N₁. La potència es manté: si la tensió baixa, el corrent puja.",
+"El **motor d’inducció** de les bombes i els ventiladors funciona igual: el trifàsic fa girar un camp magnètic a l’estator, aquest camp indueix corrents al rotor i el rotor el segueix. Sempre gira una mica més a poc a poc que el camp (el lliscament): si anés igual de ràpid, el rotor no veuria cap canvi i no s’hi induiria res.",
+"Altres aplicacions en una instal·lació: la **pinça amperimètrica** d’altern (el cable que abraça fa de primari), el **cabalímetre electromagnètic** (l’aigua que es mou dins d’un camp magnètic genera una tensió proporcional a la velocitat) i les plaques d’inducció."
+],
+"ex": "Transformador de maniobra de 230/24 V i 60 VA: la relació d’espires és 24 / 230 ≈ 0,104. Si el primari té 1.150 espires, el secundari en té unes 120. Al secundari pot donar 60 / 24 = 2,5 A, i al primari agafa només 60 / 230 ≈ 0,26 A.",
+"err": [
+"Connectar un transformador a corrent continu: el flux no canvia, no transforma res i el primari s’escalfa fins a cremar-se.",
+"Pensar que un transformador dona energia: baixa la tensió però puja el corrent en la mateixa proporció.",
+"Desconnectar bobines sense protecció: el pic de tensió induït fa espurnes i malmet contactes i sortides del controlador."
+],
+"rec": [
+"Sense canvi de flux no hi ha tensió.",
+"V₂ / V₁ = N₂ / N₁.",
+"Transformador i motor d’inducció: només amb altern."
+],
+"font": "M. Faraday (1831); H. Lenz (1834); IEC 61558 (seguretat dels transformadors)."
+},
+"es": {
+"t": "Ley de Faraday: la inducción electromagnética",
+"s": "Un campo magnético que cambia hace aparecer una tensión en la bobina que atraviesa. De aquí salen el transformador de maniobra, el motor de inducción de las bombas y la pinza amperimétrica.",
+"idea": "Es como una turbina en un río: el agua quieta no la hace girar, tiene que correr. Un imán quieto al lado de una bobina no hace nada; lo que genera tensión es el cambio.",
+"c": [
+"La **ley de Faraday** (1831): cuando el flujo magnético que atraviesa una bobina cambia, entre sus extremos aparece una tensión. Cuantas más espiras tiene la bobina y cuanto más deprisa cambia el flujo, más tensión: ε = − N · ΔΦ / Δt.",
+"El signo menos es la **ley de Lenz**: la corriente inducida se opone siempre al cambio que la ha creado. Por eso una dinamo cuesta más de girar cuando alimenta algo, y por eso una bobina que se desconecta (relé, contactor, electroválvula) produce un pico de tensión que se protege con un diodo o un varistor.",
+"Sin cambio no hay tensión. Por eso el **transformador** solo funciona con corriente alterna: el primario crea un flujo que cambia 50 veces por segundo, el núcleo de hierro lo lleva al secundario y en cada espira de las dos bobinas aparece la misma tensión. Así, V₂ / V₁ = N₂ / N₁. La potencia se mantiene: si la tensión baja, la corriente sube.",
+"El **motor de inducción** de las bombas y los ventiladores funciona igual: la trifásica hace girar un campo magnético en el estátor, este campo induce corrientes en el rotor y el rotor lo sigue. Siempre gira un poco más despacio que el campo (el deslizamiento): si fuera igual de rápido, el rotor no vería ningún cambio y no se induciría nada.",
+"Otras aplicaciones en una instalación: la **pinza amperimétrica** de alterna (el cable que abraza hace de primario), el **caudalímetro electromagnético** (el agua que se mueve dentro de un campo magnético genera una tensión proporcional a la velocidad) y las placas de inducción."
+],
+"ex": "Transformador de maniobra de 230/24 V y 60 VA: la relación de espiras es 24 / 230 ≈ 0,104. Si el primario tiene 1.150 espiras, el secundario tiene unas 120. En el secundario puede dar 60 / 24 = 2,5 A, y en el primario toma solo 60 / 230 ≈ 0,26 A.",
+"err": [
+"Conectar un transformador a corriente continua: el flujo no cambia, no transforma nada y el primario se calienta hasta quemarse.",
+"Pensar que un transformador da energía: baja la tensión pero sube la corriente en la misma proporción.",
+"Desconectar bobinas sin protección: el pico de tensión inducido hace chispas y daña contactos y salidas del controlador."
+],
+"rec": [
+"Sin cambio de flujo no hay tensión.",
+"V₂ / V₁ = N₂ / N₁.",
+"Transformador y motor de inducción: solo con alterna."
+],
+"font": "M. Faraday (1831); H. Lenz (1834); IEC 61558 (seguridad de los transformadores)."
+},
+"q": [
+{
+"a": 0,
+"ca": {
+"q": "Per què un transformador no funciona amb corrent continu?",
+"o": [
+"Perquè el flux no canvia i no s’indueix tensió",
+"Perquè el nucli de ferro no deixa passar el continu",
+"Perquè el continu té massa tensió per al primari",
+"Perquè el secundari només accepta el corrent altern"
+],
+"e": "Llei de Faraday: només un flux que canvia indueix tensió. Amb continu el flux és constant."
+},
+"es": {
+"q": "¿Por qué un transformador no funciona con corriente continua?",
+"o": [
+"Porque el flujo no cambia y no se induce tensión",
+"Porque el núcleo de hierro no deja pasar la continua",
+"Porque la continua tiene demasiada tensión para el primario",
+"Porque el secundario solo acepta la corriente alterna"
+],
+"e": "Ley de Faraday: solo un flujo que cambia induce tensión. Con continua el flujo es constante."
+}
+},
+{
+"a": 1,
+"ca": {
+"q": "Un transformador de 230/24 V té 1.150 espires al primari. Quantes en té el secundari?",
+"o": [
+"24",
+"120",
+"480",
+"11.000"
+],
+"e": "N₂ = N₁ · V₂ / V₁ = 1.150 × 24 / 230 = 120 espires."
+},
+"es": {
+"q": "Un transformador de 230/24 V tiene 1.150 espiras en el primario. ¿Cuántas tiene el secundario?",
+"o": [
+"24",
+"120",
+"480",
+"11.000"
+],
+"e": "N₂ = N₁ · V₂ / V₁ = 1.150 × 24 / 230 = 120 espiras."
+}
+},
+{
+"a": 2,
+"ca": {
+"q": "Un transformador de 230/24 V dona 2,5 A al secundari. Quin corrent agafa, aproximadament, del primari?",
+"o": [
+"2,5 A",
+"24 A",
+"0,26 A",
+"0,01 A"
+],
+"e": "La potència es manté: 24 × 2,5 = 60 VA, i 60 / 230 ≈ 0,26 A."
+},
+"es": {
+"q": "Un transformador de 230/24 V da 2,5 A en el secundario. ¿Qué corriente toma, aproximadamente, del primario?",
+"o": [
+"2,5 A",
+"24 A",
+"0,26 A",
+"0,01 A"
+],
+"e": "La potencia se mantiene: 24 × 2,5 = 60 VA, y 60 / 230 ≈ 0,26 A."
+}
+},
+{
+"a": 3,
+"ca": {
+"q": "Per què el rotor d’un motor d’inducció gira una mica més a poc a poc que el camp?",
+"o": [
+"Perquè el variador li treu velocitat",
+"Perquè els coixinets el frenen sempre",
+"Perquè la xarxa no arriba als 50 Hz",
+"Perquè si no, no hi hauria canvi i no s’induiria"
+],
+"e": "El lliscament és necessari: el rotor ha de veure un camp que canvia perquè s’hi indueixin corrents (Faraday)."
+},
+"es": {
+"q": "¿Por qué el rotor de un motor de inducción gira un poco más despacio que el campo?",
+"o": [
+"Porque el variador le quita velocidad",
+"Porque los cojinetes lo frenan siempre",
+"Porque la red no llega a los 50 Hz",
+"Porque si no, no habría cambio y no se induciría"
+],
+"e": "El deslizamiento es necesario: el rotor tiene que ver un campo que cambia para que se induzcan corrientes (Faraday)."
+}
+}
+]
 }
 ],
 "glossari": [
@@ -1490,7 +1778,7 @@
 },
 {
 "m": "a05",
-"f": "el7",
+"f": "el10",
 "ca": [
 "Inducció electromagnètica",
 "Un camp magnètic que varia genera tensió en un conductor (llei de Faraday). Fa girar els motors i funcionar els transformadors."
@@ -1498,6 +1786,90 @@
 "es": [
 "Inducción electromagnética",
 "Un campo magnético que varía genera tensión en un conductor (ley de Faraday). Hace girar los motores y funcionar los transformadores."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Llei de Dalton",
+"La pressió total d’una barreja de gasos és la suma de les pressions parcials de cada gas. A l’aire humit: P = Pa + Pv."
+],
+"es": [
+"Ley de Dalton",
+"La presión total de una mezcla de gases es la suma de las presiones parciales de cada gas. En el aire húmedo: P = Pa + Pv."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Pressió parcial",
+"La pressió que faria un gas d’una barreja si ocupés tot sol el volum. La del vapor d’aigua (Pv) marca la humitat de l’aire."
+],
+"es": [
+"Presión parcial",
+"La presión que haría un gas de una mezcla si ocupara él solo el volumen. La del vapor de agua (Pv) marca la humedad del aire."
+]
+},
+{
+"m": "a13",
+"f": "ai0",
+"ca": [
+"Pressió de saturació",
+"La pressió parcial màxima que pot tenir el vapor d’aigua a una temperatura; per sobre, condensa. Creix molt amb la temperatura."
+],
+"es": [
+"Presión de saturación",
+"La presión parcial máxima que puede tener el vapor de agua a una temperatura; por encima, condensa. Crece mucho con la temperatura."
+]
+},
+{
+"m": "a05",
+"f": "el10",
+"ca": [
+"Llei de Faraday",
+"Quan el flux magnètic que travessa una bobina canvia, hi apareix una tensió: ε = − N · ΔΦ / Δt."
+],
+"es": [
+"Ley de Faraday",
+"Cuando el flujo magnético que atraviesa una bobina cambia, aparece una tensión: ε = − N · ΔΦ / Δt."
+]
+},
+{
+"m": "a05",
+"f": "el10",
+"ca": [
+"Llei de Lenz",
+"El corrent induït s’oposa al canvi que l’ha creat; és el signe menys de la llei de Faraday."
+],
+"es": [
+"Ley de Lenz",
+"La corriente inducida se opone al cambio que la ha creado; es el signo menos de la ley de Faraday."
+]
+},
+{
+"m": "a05",
+"f": "el10",
+"ca": [
+"Transformador",
+"Dues bobines sobre un nucli de ferro que canvien la tensió d’un corrent altern: V₂ / V₁ = N₂ / N₁."
+],
+"es": [
+"Transformador",
+"Dos bobinas sobre un núcleo de hierro que cambian la tensión de una corriente alterna: V₂ / V₁ = N₂ / N₁."
+]
+},
+{
+"m": "a05",
+"f": "el10",
+"ca": [
+"Lliscament",
+"Diferència de velocitat entre el camp giratori i el rotor d’un motor d’inducció; sense lliscament no hi ha parell."
+],
+"es": [
+"Deslizamiento",
+"Diferencia de velocidad entre el campo giratorio y el rotor de un motor de inducción; sin deslizamiento no hay par."
 ]
 }
 ]

@@ -2432,5 +2432,103 @@
     "mm²"
    ]
   ]
+ },
+ "ai0": {
+  "es": "P = Pa + Pv   ·   HR = Pv / Psat(T) × 100   ·   x = 622 · Pv / (P − Pv)",
+  "p": [
+   "La pressió de l’aire és la suma de la que fa l’aire sec i la que fa el vapor d’aigua. La humitat relativa compara la pressió del vapor amb el màxim que admet a aquella temperatura; quan s’hi arriba, l’aigua condensa.",
+   "La presión del aire es la suma de la que hace el aire seco y la que hace el vapor de agua. La humedad relativa compara la presión del vapor con el máximo que admite a esa temperatura; cuando se llega, el agua condensa."
+  ],
+  "v": [
+   [
+    "P",
+    "pressió total (absoluta) de l’aire humit",
+    "presión total (absoluta) del aire húmedo",
+    "kPa"
+   ],
+   [
+    "Pa",
+    "pressió parcial de l’aire sec",
+    "presión parcial del aire seco",
+    "kPa"
+   ],
+   [
+    "Pv",
+    "pressió parcial del vapor d’aigua",
+    "presión parcial del vapor de agua",
+    "kPa"
+   ],
+   [
+    "Psat(T)",
+    "pressió de saturació del vapor a la temperatura T",
+    "presión de saturación del vapor a la temperatura T",
+    "kPa"
+   ],
+   [
+    "HR",
+    "humitat relativa",
+    "humedad relativa",
+    "%"
+   ],
+   [
+    "x",
+    "humitat absoluta",
+    "humedad absoluta",
+    "g/kg aire sec",
+    "x",
+    "g/kg aire seco"
+   ],
+   [
+    "622",
+    "massa molar de l’aigua / la de l’aire (18 / 29) × 1.000",
+    "masa molar del agua / la del aire (18 / 29) × 1.000",
+    "g/kg"
+   ]
+  ]
+ },
+ "el10": {
+  "es": "ε = − N · ΔΦ / Δt   ·   transformador: V₂ / V₁ = N₂ / N₁",
+  "p": [
+   "Una bobina només genera tensió quan el camp magnètic que la travessa canvia, i en genera més com més espires té i com més de pressa canvia. En un transformador, la tensió de cada bobina és proporcional al seu nombre d’espires.",
+   "Una bobina solo genera tensión cuando el campo magnético que la atraviesa cambia, y genera más cuantas más espiras tiene y cuanto más deprisa cambia. En un transformador, la tensión de cada bobina es proporcional a su número de espiras."
+  ],
+  "v": [
+   [
+    "ε",
+    "tensió induïda",
+    "tensión inducida",
+    "V"
+   ],
+   [
+    "N",
+    "nombre d’espires de la bobina",
+    "número de espiras de la bobina",
+    "—"
+   ],
+   [
+    "ΔΦ",
+    "canvi del flux magnètic",
+    "cambio del flujo magnético",
+    "Wb"
+   ],
+   [
+    "Δt",
+    "temps en què canvia",
+    "tiempo en que cambia",
+    "s"
+   ],
+   [
+    "V₁, V₂",
+    "tensió del primari i del secundari",
+    "tensión del primario y del secundario",
+    "V"
+   ],
+   [
+    "N₁, N₂",
+    "espires del primari i del secundari",
+    "espiras del primario y del secundario",
+    "—"
+   ]
+  ]
  }
 }
