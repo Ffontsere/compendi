@@ -72,7 +72,7 @@ if not RAPID:
                     ('t_fase3', 'repàs general, notes, punts febles, fitxa'), ('t_fase4', 'diagnòstic guiat i dimensiona'),
                     ('t_videos', 'videoteca'), ('t_eines', 'pestanya Eines i preferides'), ('t_veu', 'mode veu'), ('t_cases', 'consultes sincronitzades'),
                     ('t_sync', 'sincronia entre dos aparells (lkn-proxy simulat)'), ('t_csp', 'web real amb el CSP: cap recurs bloquejat'),
-                    ('t_casos', 'casos d’obra i exàmens')):
+                    ('t_casos', 'casos d’obra i exàmens'), ('t_disseny', 'composició: barra lateral, marge, cartela i progrés')):
         step(f'{t}: {desc}', [py, f'dev/{t}.py'])
 
 bad = [n for n, g in results if not g]
