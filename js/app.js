@@ -416,7 +416,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var a = D.assig.find(function (x) { return x.id === id; }); if (!a) return vCareer(v);
     var c = courseOf(id), s = aStats(a);
     var h = '<div class="crumbs"><a href="#carrera">' + tx('career') + '</a> › <span>' + tx('course') + ' ' + c.n + ' · ' + esc(L(c).t) + '</span></div>' +
-      '<div class="row" style="align-items:flex-start"><div style="flex:1"><span class="tag" style="background:' + c.bg + ';color:' + c.col + '">' + a.id.toUpperCase() + ', ' + CREDITS + ' ' + tx('credits') + '</span><h1>' + esc(L(a).t) + '</h1><p class="lead">' + esc(L(a).d) + '</p></div>' +
+      '<div class="row" style="align-items:flex-start"><div style="flex:1"><span class="tag" style="background:' + c.bg + ';color:var(--text)">' + a.id.toUpperCase() + ', ' + CREDITS + ' ' + tx('credits') + '</span><h1>' + esc(L(a).t) + '</h1><p class="lead">' + esc(L(a).d) + '</p></div>' +
       '<div class="ring" style="--p:' + Math.round(s.d / Math.max(1, s.n) * 100) + '"><b>' + Math.round(s.d / Math.max(1, s.n) * 100) + '%</b></div></div><div class="lessons">';
     a.l.filter(visible).forEach(function (lid, i) {
       var l = D.lessons[lid], dn = isDone(lid);
