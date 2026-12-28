@@ -268,7 +268,7 @@ mark{background:#fff1b8;color:inherit;border-radius:2px;padding:0 1px}
 .letters{top:54px}
 #gl .sec-t{margin:14px 0 0;padding:4px 13px;background:var(--bg-col);border:1px solid var(--border);border-bottom:0}
 
-/* Marca: ex-libris (icons/mark.svg, inclosa a app.js com MARK) */
+/* Marca (icons/mark.svg, inclosa a app.js com MARK) */
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;border-right:1px solid rgba(255,255,255,.15);padding-right:14px;white-space:nowrap}
 .brand .mk{width:34px;height:28px;border-radius:4px;background:var(--lkn-teal);display:grid;place-items:center;font:500 12px "IBM Plex Mono",monospace;letter-spacing:-.02em}
 .brand .bt{font-weight:700;font-size:14.5px}
@@ -600,8 +600,7 @@ h2,.sect{font-size:21px;font-weight:700;letter-spacing:-.015em}
 /* capçalera i barra lateral clares */
 .hdr{background:var(--card);color:var(--text);border-bottom:1px solid var(--border)}
 .brand{color:var(--text);border-right-color:var(--border)}.brand .bt{font-size:18px;font-weight:700;letter-spacing:-.02em}
-/* el logo antic s'amaga a la capçalera fins que hi hagi el nou */
-.brand .mk{display:none}
+.brand .mk{width:34px;height:34px}
 .hsearch{color:var(--text2)}.hsearch svg{stroke:currentColor;top:11px;opacity:.8}
 .hsearch input{height:38px;border-radius:10px;background:var(--soft);border-color:transparent;color:var(--text)}
 .hsearch input::placeholder{color:var(--text3)}.hsearch input:focus{border-color:var(--lkn-teal)}
@@ -653,14 +652,13 @@ h2,.sect{font-size:21px;font-weight:700;letter-spacing:-.015em}
 .ft,.tbl.dcand{border-radius:12px;overflow:hidden}
 @media (max-width:520px){.subj:has(.tag) .strip{display:none}}
 @media (max-width:760px){
-  /* sense logo ni text, la marca només deixaria un buit */
-  .brand{display:none}h1,.lesson h1{font-size:30px}.hdr{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+  h1,.lesson h1{font-size:30px}.hdr{padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
   .agenda>div:last-child{margin-top:18px}.fig .cart div:last-child{border-top-color:var(--border)}
 }
 @media (min-width:761px){.modal{border-radius:18px}}
 @media (min-width:1000px){
   .hdr{padding:0;border-bottom:0;border-right:1px solid var(--border)}
-  .hdr .brand{border-bottom:0;padding:22px 22px 10px}.hdr .brand .bt{font-size:18px}
+  .hdr .brand{border-bottom:0;padding:18px 14px 6px 16px;gap:11px}.hdr .brand .mk{width:40px;height:40px}.hdr .brand .bt{font-size:16.5px}
   .tabs{padding:0 10px}.tabs a{border-left:0;border-radius:10px;padding:8px 12px;margin-bottom:2px;color:var(--text2);font-weight:600}
   .tabs a.on{background:var(--lkn-teal);color:#fff}
   .hcur,.hft{border-top-color:var(--border)}.hc-t{margin:0 22px 6px}.hc-t,.hcur a em{color:var(--text3)}

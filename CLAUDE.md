@@ -6,7 +6,7 @@ PWA **personal** d'en Francesc (no de LKN) per aprendre i consultar conceptes HV
 
 ## Identitat
 
-- Nom: «Compendi d'Enginyeria Tèrmica» (es: «Compendio de Ingeniería Térmica»), curt «Compendi», marca «§».
+- Nom: «Compendi d'Enginyeria Tèrmica» (es: «Compendio de Ingeniería Térmica»), curt «Compendi». Logo «Cinta» (triat el 28/12/2026): C blanca de cinta amb un punt taronja sobre blau; es genera amb `dev/logo/cinta.py` i `dev/icons.py`.
 - **Cap logo ni marca de LKN.** No facis servir «CET» (es confon amb el CTE).
 
 ## Estructura
