@@ -177,7 +177,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var dk = dayKey(); ST.days[dk] = ST.days[dk] || { q: 0, l: 0, s: 0 }; ST.days[dk].l++;
     // les preguntes de la lliçó entren al repàs
     D.lessons[id].q.forEach(function (_, i) { var k = id + '.' + i; if (!ST.cards[k]) ST.cards[k] = newCard(); });
-    ensureGen(); save();
+    ensureGen(); save(); chromeStats();
   }
 
   // ---------- glossari: enllaç automàtic ----------
@@ -239,14 +239,39 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     document.body.innerHTML =
       '<header class="hdr"><a class="brand" href="#avui" aria-label="Compendi"><span class="mk">' + MARK + '</span><span class="bt" id="h-sub"></span></a>' +
       '<div class="hsearch">' + IC.search + '<input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>' +
-      '<nav class="tabs" id="tabs"></nav><button class="hbtn" id="lang" title="Idioma / Idioma"></button><a class="hbtn hset" id="hset" href="#ajustos">' + IC.settings + '</a></header>' +
-      '<main id="v"></main><nav class="bnav" id="bnav"></nav>';
+      '<nav class="tabs" id="tabs"></nav><nav class="hcur" id="hcur"></nav><div class="hft"><button class="hbtn" id="lang" title="Idioma / Idioma"></button><a class="hbtn hset" id="hset" href="#ajustos">' + IC.settings + '</a></div></header>' +
+      '<div class="tbar" id="tbar"></div><main id="v"></main><nav class="bnav" id="bnav"></nav>';
     $('#lang').onclick = function () { ST.lang = ST.lang === 'ca' ? 'es' : 'ca'; save(true); route(); };
     var qt = null;
     $('#q').addEventListener('input', function () { clearTimeout(qt); var v = this.value; qt = setTimeout(function () { if (v.trim().length >= 2) location.hash = '#cerca/' + encodeURIComponent(v.trim()); }, 260); });
     $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { this.blur(); location.hash = '#cerca/' + encodeURIComponent(this.value.trim()); } });
     document.addEventListener('click', onDocClick);
     document.addEventListener('change', function (e) { var c = e.target; if (c.matches && c.matches('[data-vseen]')) { setSeen(c.dataset.vseen, c.checked); if (vRefresh && $('#vl')) vRefresh(); } });
+  }
+  // curs de la pantalla oberta (barra lateral): assignatura, lliçó, examen o #carrera/<curs>
+  function routeCourse() {
+    var p = decodeURIComponent(location.hash.slice(1)).split('/'), a = p[0] === 'l' ? D.lessons[p[1]] && assigOf(p[1]) : p[0] === 'a' || p[0] === 'ex' ? D.assig.find(function (x) { return x.id === p[1]; }) : null;
+    return a ? a.c : p[0] === 'carrera' ? p[1] : '';
+  }
+  function cStats(c) {
+    var s = { n: 0, d: 0, pass: 0, as: 0 };
+    D.assig.forEach(function (a) { if (a.c !== c.id) return; var x = aStats(a); s.n += x.n; s.d += x.d; s.as++; if (x.pass) s.pass++; });
+    return s;
+  }
+  // barra lateral (cursos) i barra superior (on ets, ratxa i lliçons fetes): només es veuen a l'escriptori
+  function chromeStats() {
+    var es = ST.lang === 'es', rc = routeCourse(), vis = D.order.filter(visible), cr = $('#v .crumbs');
+    $('#hcur').setAttribute('aria-label', es ? 'Cursos' : 'Cursos');
+    $('#hcur').innerHTML = '<b class="hc-t">Cursos</b>' + D.cursos.map(function (c) {
+      var s = cStats(c); if (!s.n) return '';
+      return '<a href="#carrera/' + c.id + '" class="' + (rc === c.id ? 'on' : '') + '"><i style="background:' + c.col + '"></i><span>' + esc(L(c).t) + '</span><em>' + s.d + '/' + s.n + '</em></a>';
+    }).join('');
+    var on = $('#tabs .on'), h1 = $('#v h1');
+    $('#tbar').innerHTML = '<div class="tb-l">' + (cr ? cr.innerHTML : '<b>' + esc(on ? on.textContent : h1 ? h1.textContent : '') + '</b>') + '</div><span>' + (es ? 'Racha de ' : 'Ratxa de ') + streak() + (streak() === 1 ? (es ? ' día' : ' dia') : (es ? ' días' : ' dies')) + '</span><span>' + vis.filter(isDone).length + (es ? ' de ' : ' de ') + vis.length + ' ' + tx('lessons') + '</span>';
+  }
+  // una marca per lliçó, plena si està feta
+  function strip(ids, col) {
+    return '<span class="strip" aria-hidden="true">' + ids.map(function (id) { return '<i style="background:' + col + '"' + (isDone(id) ? '' : ' class="no"') + '></i>'; }).join('') + '</span>';
   }
   function chrome(cur) {
     $('#h-sub').textContent = tx('sub'); $('#q').placeholder = tx('search'); $('#lang').textContent = ST.lang === 'ca' ? 'ES' : 'CA';
@@ -255,6 +280,8 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     $('#tabs').innerHTML = h;
     var hs = $('#hset'); hs.title = tx('settings'); hs.setAttribute('aria-label', tx('settings')); hs.classList.toggle('on', cur === 'ajustos');
     $('#bnav').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '" class="' + (cur === n[0] ? 'on' : '') + '">' + IC[n[1]] + '<span>' + tx(n[1]) + '</span></a>'; }).join('');
+    document.body.dataset.v = decodeURIComponent(location.hash.slice(1)).split('/')[0] || 'avui';
+    chromeStats();
   }
 
   // ---------- encaminador ----------
@@ -267,7 +294,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     FIG.lang = ST.lang;
     try {
       if (p[0] === 'avui' || p[0] === '') vToday(v);
-      else if (p[0] === 'carrera') vCareer(v);
+      else if (p[0] === 'carrera') { vCareer(v); if (p[1]) setTimeout(function () { var e = document.getElementById('c-' + p[1]); if (e) e.scrollIntoView(); }, 60); }
       else if (p[0] === 'a') { vSubject(v, p[1]); cur = 'carrera'; }
       else if (p[0] === 'l') { vLesson(v, p[1]); cur = 'carrera'; if (p[2] === 'sim') { chrome(cur); setTimeout(function () { var e = $('#sim'); if (e) e.scrollIntoView(); }, 60); return; } }
       else if (p[0] === 'ex') { vExam(v, p[1]); cur = 'carrera'; }
@@ -308,16 +335,16 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
         '<button class="fav' + (f ? ' on' : '') + '" data-fav="' + id + '" title="' + (f ? (es ? 'Quitar de preferidas' : 'Treu de preferides') : (es ? 'Marcar como preferida' : 'Marca com a preferida')) + '" aria-pressed="' + f + '">' + IC.star + '</button></summary>' +
         '<div class="tb"></div>' + (les[id] ? '<p class="tl">' + (es ? 'Lo explica: ' : 'Ho explica: ') + '<a href="#l/' + les[id] + '">' + esc(L(D.lessons[les[id]]).t) + '</a></p>' : '') + '</details>';
     }
-    var h = '<h1>' + tx('tools') + '</h1><div id="t-unitats" class="tconv"></div>';
+    var h = '<h1>' + tx('tools') + '</h1><div class="tcols"><div><div id="t-unitats" class="tconv"></div>';
     h += '<div class="sec-t">' + (es ? 'Calculadoras preferidas' : 'Calculadores preferides') + '</div>' +
       (fav.length ? fav.map(item).join('') : '<p class="muted ftn">' + (es ? 'Marca con la estrella las que más uses: saldrán aquí, abiertas.' : 'Marca amb l’estrella les que facis servir més: sortiran aquí, obertes.') + '</p>');
-    h += '<div class="sec-t">' + (fav.length ? (es ? 'Otras calculadoras' : 'Altres calculadores') : (es ? 'Calculadoras' : 'Calculadores')) + '</div>' + rest.map(item).join('');
+    h += '</div><div><div class="sec-t">' + (fav.length ? (es ? 'Otras calculadoras' : 'Altres calculadores') : (es ? 'Calculadoras' : 'Calculadores')) + '</div>' + rest.map(item).join('');
     h += '<div class="sec-t">' + (es ? 'En la instalación' : 'A la instal·lació') + '</div><table class="tbl tools">' + [
       ['#dimensiona', es ? 'Dimensiona un circuito' : 'Dimensiona un circuit', es ? 'De la potencia a la bomba y la válvula' : 'De la potència a la bomba i la vàlvula'],
       ['#diag', es ? 'Diagnóstico de averías' : 'Diagnòstic d’avaries', es ? 'Qué comprobar, en orden' : 'Què comprovar, en ordre'],
       ['#fitxa', es ? 'Ficha de campo' : 'Fitxa de camp', es ? 'Valores de referencia, para imprimir' : 'Valors de referència, per imprimir'],
       ['#formules', es ? 'Formulario' : 'Formulari', es ? 'Todas las fórmulas con ejemplo' : 'Totes les fórmules amb exemple']
-    ].map(function (r) { return '<tr><td><a href="' + r[0] + '"><b>' + esc(r[1]) + '</b></a></td><td class="keep">' + esc(r[2]) + '</td></tr>'; }).join('') + '</table>';
+    ].map(function (r) { return '<tr><td><a href="' + r[0] + '"><b>' + esc(r[1]) + '</b></a></td><td class="keep">' + esc(r[2]) + '</td></tr>'; }).join('') + '</table></div></div>';
     v.innerHTML = h;
     SIM.mount('unitats', $('#t-unitats'), ST.lang);
     function mountIn(d) { var b = $('.tb', d); if (d.open && !b.firstChild) SIM.mount(d.dataset.sim, b, ST.lang); }
@@ -337,7 +364,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var nx = nextLesson(), due = dueCards().length, dk = dayKey(), td = ST.days[dk] && ST.days[dk].s;
     var vis = D.order.filter(visible), dn = vis.filter(isDone).length, last = ST.last && D.lessons[ST.last] ? ST.last : null;
     var es = ST.lang === 'es';
-    var h = '<section class="today"><h1>' + tx('sessT') + (td ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</h1><ul class="todo">';
+    var h = '<h1>' + tx('sessT') + (td ? ' <span class="tag ok">' + (es ? 'hecha' : 'feta') + '</span>' : '') + '</h1><div class="agenda"><div><section class="today"><ul class="todo">';
     h += '<li><span class="n">' + Math.min(due, SESSION_Q) + '</span><span>' + (es ? 'preguntas de repaso' : 'preguntes de repàs') + (due > SESSION_Q ? ' <span class="muted">(' + due + ' ' + (es ? 'pendientes en total' : 'pendents en total') + ')</span>' : '') + '</span></li>';
     var exd = examsDue();
     exd.forEach(function (a) { h += '<li><span class="n">!</span><span>' + tx('examPend') + ': <a href="#ex/' + a.id + '">' + a.id.toUpperCase() + ' ' + esc(L(a).t) + '</a> <span class="muted">(' + (es ? 'ya has hecho todas las lecciones' : 'ja has fet totes les lliçons') + ')</span></span></li>'; });
@@ -349,17 +376,22 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     if (ST.focus && ST.focus.ids && ST.focus.ids.length) {
       h += '<div class="sec-t">' + tx('focusT') + ': ' + esc(ST.focus.t) + ' <a href="#" id="rmf" style="text-transform:none;letter-spacing:0">' + tx('remFocus') + '</a></div><table class="tbl" style="margin-bottom:12px">' + ST.focus.ids.filter(function (id) { return D.lessons[id]; }).map(function (id) { return '<tr><td><a href="#l/' + id + '">' + esc(L(D.lessons[id]).t) + '</a></td><td class="num">' + (isDone(id) ? '✓' : '') + '</td></tr>'; }).join('') + '</table>';
     }
-    h += '<div class="kpis"><span>' + (es ? 'Racha' : 'Ratxa') + ' <b>' + streak() + '</b> ' + (es ? 'días' : 'dies') + '</span><span>' + tx('lessonsDone') + ' <b>' + dn + '/' + vis.length + '</b></span><span>' + tx('credits') + ' <b>' + credits() + '/120</b></span><span>' + (es ? 'preguntas vistas' : 'preguntes vistes') + ' <b>' + Object.keys(ST.cards).length + '</b></span><span><a href="#progres">' + (es ? 'Puntos débiles' : 'Punts febles') + '</a></span></div>';
-    h += '<div class="sec-t">' + tx('progress') + '</div><table class="tbl">';
+    h += '<div class="kpis"><div><b>' + streak() + '</b><span>' + (es ? 'días seguidos' : 'dies seguits') + '</span></div><div><b>' + dn + '/' + vis.length + '</b><span>' + tx('lessonsDone') + '</span></div><div><b>' + credits() + '/120</b><span>' + tx('credits') + '</span></div><div><b>' + Object.keys(ST.cards).length + '</b><span>' + (es ? 'preguntas vistas' : 'preguntes vistes') + '</span></div></div>';
+    h += '<h2 class="sect">' + (es ? 'Progreso por cursos' : 'Progrés per cursos') + '</h2>';
     D.cursos.forEach(function (c) {
-      var as = D.assig.filter(function (a) { return a.c === c.id; }), n = 0, d = 0, pass = 0;
-      as.forEach(function (a) { var s = aStats(a); n += s.n; d += s.d; if (s.pass) pass++; });
-      if (!n) return;
-      h += '<tr><td><span class="sw" style="background:' + c.col + '"></span><a href="#carrera">' + c.n + '. ' + esc(L(c).t) + '</a></td><td class="pb"><div class="bar"><i style="width:' + (d / n * 100) + '%;background:' + c.col + '"></i></div></td><td class="num">' + d + '/' + n + '</td><td class="num">' + pass + '/' + as.length + ' ' + (es ? 'aprob.' : 'aprov.') + '</td></tr>';
+      var s = cStats(c), ids = []; if (!s.n) return;
+      D.assig.forEach(function (a) { if (a.c === c.id) ids = ids.concat(a.l.filter(visible)); });
+      h += '<a class="cr" href="#carrera/' + c.id + '"><b>' + c.n + '. ' + esc(L(c).t) + '</b>' + strip(ids, c.col) + '<span class="num">' + s.d + '/' + s.n + '</span></a>';
     });
-    h += '</table>';
+    h += '</div><div>';
+    // punts febles: les tres assignatures amb menys encerts (mínim 5 respostes)
+    var by = {};
+    Object.keys(ST.cards).forEach(function (k) { if (!qValid(k)) return; var lid = qLesson(k), a = lid && assigOf(lid), c = ST.cards[k]; if (!a) return; by[a.id] = by[a.id] || { n: 0, ok: 0 }; by[a.id].n += c.n || 0; by[a.id].ok += c.ok || 0; });
+    var weak = D.assig.filter(function (a) { return by[a.id] && by[a.id].n >= 5 && by[a.id].ok < by[a.id].n; }).sort(function (a, b) { return by[a.id].ok / by[a.id].n - by[b.id].ok / by[b.id].n; }).slice(0, 3);
+    h += '<h2 class="sect">' + (es ? 'Puntos débiles' : 'Punts febles') + '</h2>' + (weak.length ? '<table class="tbl">' + weak.map(function (a) { return '<tr><td><a href="#a/' + a.id + '">' + esc(L(a).t) + '</a></td><td class="num keep">' + Math.round(by[a.id].ok / by[a.id].n * 100) + ' %</td></tr>'; }).join('') + '</table>' : '<p class="muted ftn">' + (es ? 'Saldrán aquí cuando hayas respondido más preguntas.' : 'Sortiran aquí quan hagis respost més preguntes.') + '</p>') + '<p class="ftn"><a href="#progres">' + (es ? 'Aciertos por asignatura' : 'Encerts per assignatura') + '</a></p>';
     var recent = Object.keys(ST.les).filter(function (k) { return ST.les[k].done && D.lessons[k]; }).sort(function (a, b) { return ST.les[b].done - ST.les[a].done; }).slice(0, 5);
-    if (recent.length) h += '<div class="sec-t">' + (es ? 'Últimas lecciones' : 'Últimes lliçons') + '</div><table class="tbl">' + recent.map(function (k) { return '<tr><td><a href="#l/' + k + '">' + esc(L(D.lessons[k]).t) + '</a></td><td class="num">' + new Date(ST.les[k].done).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; }).join('') + '</table>';
+    if (recent.length) h += '<h2 class="sect">' + (es ? 'Últimas lecciones' : 'Últimes lliçons') + '</h2><table class="tbl">' + recent.map(function (k) { return '<tr><td><a href="#l/' + k + '">' + esc(L(D.lessons[k]).t) + '</a></td><td class="num keep">' + new Date(ST.les[k].done).toLocaleDateString(es ? 'es-ES' : 'ca-ES') + '</td></tr>'; }).join('') + '</table>';
+    h += '</div></div>';
     v.innerHTML = h;
     var rf = $('#rmf'); if (rf) rf.onclick = function (e) { e.preventDefault(); ST.focus = null; save(); vToday(v); };
   }
@@ -367,16 +399,18 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   // ---------- CARRERA ----------
   function vCareer(v) {
     var h = '<h1>' + tx('yourCourses') + '</h1><p class="lead">' + esc(tx('mapIntro')) + '</p>';
+    h += '<div class="cus">';
     D.cursos.forEach(function (c) {
-      h += '<section class="course"><div class="course-h"><div class="course-n" style="background:' + c.col + '">' + c.n + '</div><div><h2>' + esc(L(c).t) + '</h2><p>' + esc(L(c).d) + '</p></div></div>';
+      var t = cStats(c); if (!t.n) return;
+      h += '<section class="cu" id="c-' + c.id + '"><h2 class="sect"><i style="background:' + c.col + '"></i>' + c.n + '. ' + esc(L(c).t) + '<span>' + t.d + '/' + t.n + '</span></h2><p>' + esc(L(c).d) + '</p>';
       D.assig.filter(function (a) { return a.c === c.id; }).forEach(function (a) {
         var s = aStats(a); if (!s.n) return;
-        h += '<a class="subj" href="#a/' + a.id + '"><span class="code mono">' + a.id.toUpperCase() + '</span><span class="nm"><b>' + esc(L(a).t) + '</b><small>' + s.n + ' ' + tx('lessons') + (s.best != null ? ', ' + tx('exam').toLowerCase() + ' ' + Math.round(s.best * 100) + ' %' : '') + '</small></span>' +
-          '<span class="st">' + (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : s.d === s.n ? '<span class="tag warn">' + tx('examPend') + '</span>' : '<span class="tag">' + s.d + '/' + s.n + '</span>') + '<span class="bar"><i style="width:' + (s.d / s.n * 100) + '%;background:' + c.col + '"></i></span></span></a>';
+        h += '<a class="subj" href="#a/' + a.id + '"><b>' + esc(L(a).t) + '</b>' + (s.pass ? '<span class="tag ok">' + tx('passed') + '</span>' : s.d === s.n ? '<span class="tag warn">' + tx('examPend') + '</span>' : '') +
+          strip(a.l.filter(visible), c.col) + '<span class="num">' + s.d + '/' + s.n + '</span></a>';
       });
       h += '</section>';
     });
-    v.innerHTML = h;
+    v.innerHTML = h + '</div>';
   }
   function vSubject(v, id) {
     var a = D.assig.find(function (x) { return x.id === id; }); if (!a) return vCareer(v);
@@ -404,22 +438,28 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var h = '<article class="lesson"><div class="crumbs"><a href="#carrera">' + tx('course') + ' ' + c.n + '</a> › <a href="#a/' + a.id + '">' + esc(L(a).t) + '</a></div>' +
       '<div class="row"><span class="tag ' + l.lvl + '">' + tx(l.lvl === 'b' ? 'basic' : 'tech') + '</span>' + (isDone(id) ? '<span class="tag ok">✓ ' + tx('isDone') + '</span>' : '') + (window.VEU && VEU.ok ? '<span class="sp"></span><button class="btn sec sm" id="listen">' + VEU.ICON + (ST.lang === 'es' ? 'Escucha' : 'Escolta') + '</button>' : '') + '</div>' +
       '<h1>' + esc(T.t) + '</h1><p class="lead">' + esc(T.s) + '</p>';
+    h = h.replace('<article class="lesson">', '<article class="lesson"><div class="l-main">');
     if (l.pre && l.pre.length) h += '<div class="pre"><span class="muted">' + tx('needs') + '</span>' + l.pre.filter(function (p) { return D.lessons[p]; }).map(function (p) { return '<a href="#l/' + p + '" class="' + (isDone(p) ? 'ok' : '') + '">' + (isDone(p) ? '✓ ' : '') + esc(L(D.lessons[p]).t) + '</a>'; }).join('') + '</div>';
     if (T.idea) h += '<div class="idea"><b class="lab">' + tx('idea') + '</b>' + inline(T.idea) + '</div>';
     var paras = T.c || [], figAt = Math.min(1, paras.length);
     h += '<div class="body">';
     paras.forEach(function (p, i) {
-      if (i === figAt && l.fig) h += figHtml(l.fig);
+      if (i === figAt && l.fig) h += figHtml(l.fig, figNum(id), a);
       h += '<p>' + inline(p, used) + '</p>';
     });
-    if (l.fig && figAt >= paras.length) h += figHtml(l.fig);
+    if (l.fig && figAt >= paras.length) h += figHtml(l.fig, figNum(id), a);
+    if (l.fx) h += '<div class="eq"><div>' + eqLines(fxOf(l)) + '</div><span>(1)</span></div>';
     h += '</div>';
-    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + '</small>' + fxHtml(fxOf(l)) + plaHtml(l.fxp) + legHtml(l.fxv) + '</div>';
-    if (T.ex) h += '<div class="box" data-sp="ex"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
+    if (T.ex) h += '<div class="box ex" data-sp="ex"><h3>' + tx('example') + '</h3>' + inline(T.ex, used) + '</div>';
+    // marge: a l'escriptori queda fix a la dreta; al mòbil va després de l'exemple
+    h += '</div><aside class="rail">';
+    if (l.fx) h += '<div class="fx"><small>' + tx('formula') + ' (1)</small>' + eqLines(fxOf(l)) + plaHtml(l.fxp) + legHtml(l.fxv) + '</div>';
+    if (T.rec && T.rec.length) h += '<div class="box rec" data-sp="rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
+    if (T.err && T.err.length) h += '<div class="box err" data-sp="err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
+    if (l.sim) h += '<div class="box"><h3>' + (ST.lang === 'es' ? 'Herramienta relacionada' : 'Eina relacionada') + '</h3><button class="btn sec sm" id="gosim">' + esc(((SIM.names || {})[l.sim] || [tx('tools'), tx('tools')])[ST.lang === 'es' ? 1 : 0]) + '</button></div>';
+    h += '</aside><div class="l-more">';
     if (l.sim) h += '<div id="sim"></div>';
     if (l.vid) h += '<div class="vid" data-v="' + esc(l.vid) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(l.vid) + '/hqdefault.jpg"><div class="play"><span>' + IC.play + tx('video') + '</span></div></div><div class="vnote">' + vMeta(l.vid) + tx('vnote') + ' ' + vSeenBox(l.vid) + ' <a href="#videos">' + tx('vlib') + '</a></div>';
-    if (T.err && T.err.length) h += '<div class="box err" data-sp="err"><h3>' + tx('errors') + '</h3><ul>' + T.err.map(function (x) { return '<li>' + inline(x, used) + '</li>'; }).join('') + '</ul></div>';
-    if (T.rec && T.rec.length) h += '<div class="box rec" data-sp="rec"><h3>' + tx('recap') + '</h3><ul>' + T.rec.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     // preguntes de comprovació
     if (l.q.length) { h += '<h2>' + tx('check') + '</h2>'; l.q.forEach(function (q, i) { h += quizHtml(id, i, l.q.length); }); }
     var gens = window.GEN ? Object.keys(GEN.list).filter(function (g) { return GEN.list[g].l === id; }) : [];
@@ -434,9 +474,10 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     var al = a.l.filter(visible), sa = aStats(a);
     if (!sa.pass && al[al.length - 1] === id) h += '<div class="card exnext" style="border-left-color:' + c.col + '"><b>' + (ST.lang === 'es' ? 'Última lección de ' : 'Última lliçó de ') + a.id.toUpperCase() + '.</b> ' + (sa.d === sa.n ? (ST.lang === 'es' ? 'Ya puedes hacer el examen de la asignatura: se aprueba con un 70 % y da 6 créditos.' : 'Ja pots fer l’examen de l’assignatura: s’aprova amb un 70 % i dona 6 crèdits.') : (ST.lang === 'es' ? 'Cuando acabes todas las lecciones, haz el examen de la asignatura: se aprueba con un 70 % y da 6 créditos.' : 'Quan acabis totes les lliçons, fes l’examen de l’assignatura: s’aprova amb un 70 % i dona 6 crèdits.')) + '<div class="row" style="margin-top:8px"><a class="btn sm" href="#ex/' + a.id + '">' + tx('examGo') + '</a></div></div>';
     h += '<div class="lnav">' + (ix > 0 ? '<a class="btn sec" href="#l/' + ord[ix - 1] + '">' + tx('prev') + '</a>' : '<span style="flex:1"></span>') + (ix < ord.length - 1 ? '<a class="btn" href="#l/' + ord[ix + 1] + '">' + tx('nextL') + '</a>' : '') + '</div>';
-    h += '<div class="askbar"><button class="btn askbtn" data-ask="open">' + IC.ask.replace('<svg', '<svg width="18" height="18"') + tx('askBtn') + '</button></div></article>';
+    h += '</div><div class="askbar"><button class="btn askbtn" data-ask="open">' + IC.ask.replace('<svg', '<svg width="18" height="18"') + tx('askBtn') + '</button></div></article>';
     v.innerHTML = h;
     if (l.sim && window.SIM) SIM.mount(l.sim, $('#sim'), ST.lang);
+    var gs = $('#gosim'); if (gs) gs.onclick = function () { $('#sim').scrollIntoView({ block: 'start' }); };
     var mk = $('#mk'); if (mk) mk.onclick = function () { markDone(id); toast(tx('isDone')); vLesson(v, id); };
     bindQuiz(v, function (key, ok) { grade(key, ok); save(); var all = $$('.quiz', v).filter(function (q) { return !q.closest('#gq'); }).every(function (q) { return q.dataset.answered; }); if (all && !isDone(id)) { markDone(id); var b = $('#mk'); if (b) b.outerHTML = '<span class="tag ok">✓ ' + tx('isDone') + '</span>'; } });
     if (gens.length) {
@@ -555,10 +596,22 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
     return esc(f).replace(/(^|[^\p{L}\p{N}&;#°])((?:Δ)?(?:[A-Zρηλνφσεαβ]|[a-zA-Z][₀-₉]+))(?![\p{L}\p{N}])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; })
       .replace(/([=·×+−*(]\s?)([a-z])(?![\p{L}\p{N}/])/gu, function (m, a, v) { return a + '<i>' + v + '</i>'; });
   }
-  function figHtml(fid) {
+  // la fórmula pot portar diverses igualtats: una per línia (separades per espais, o per « · » si cada tros és una igualtat)
+  function eqLines(f) {
+    var out = [];
+    String(f).split(/\s{2,}·\s{2,}|\s{3,}/).forEach(function (x) { var t = x.split(' · '); out = out.concat(t.length > 1 && t.every(function (y) { return /[=≈:≤∝]/.test(y); }) ? t : [x]); });
+    return out.map(function (x) { return '<div>' + fxHtml(x.trim()) + '</div>'; }).join('');
+  }
+  // número de figura: curs i ordre dins del curs (3.6), igual en qualsevol nivell
+  function figNum(lid) {
+    var c = courseOf(assigOf(lid).id), k = 0;
+    D.assig.some(function (a) { return a.c === c.id && a.l.some(function (x) { if (D.lessons[x] && D.lessons[x].fig) k++; return x === lid; }); });
+    return c.n + '.' + k;
+  }
+  function figHtml(fid, num, a) {
     var r = FIG.render(fid, ST.lang); if (!r || !r.svg) return '';
-    var fl = (D.figleg || {})[fid];
-    return '<figure class="fig"><div class="fsc">' + r.svg + '</div>' + (r.cap ? '<figcaption>' + esc(r.cap) + '</figcaption>' : '') + (fl ? '<div class="figl">' + plaHtml(fl.p) + legHtml(fl.v) + '</div>' : '') + '</figure>';
+    var fl = (D.figleg || {})[fid], es = ST.lang === 'es';
+    return '<figure class="fig"><div class="plate"><div class="fsc">' + r.svg + '</div><figcaption class="cart"><div><small>Figura</small><b>' + num + '</b></div><div><small>' + (es ? 'Título' : 'Títol') + '</small><b>' + esc(r.cap || '') + '</b></div><div><small>' + tx('subject') + '</small><b>' + a.id.toUpperCase() + ' ' + esc(L(a).t) + '</b></div></figcaption></div>' + (fl ? '<div class="figl">' + plaHtml(fl.p) + legHtml(fl.v) + '</div>' : '') + '</figure>';
   }
   function quizHtml(lid, i, tot, label) { return quizK(lid + '.' + i, label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)); }
   function quizK(key, label) {
