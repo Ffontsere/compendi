@@ -9,7 +9,7 @@
   };
   var FIG = { lang: 'ca', C: C, F: {}, crop: {} };
   // FIG.crop: retall vertical de cada figura [y, alçada], generat per dev/fig_crop.py
-  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[27,211],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"inercia":[19,213],"legionella":[30,199],"xarxa":[14,243],"uta":[21,185],"bms":[22,212],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[22,148],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
+  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[27,211],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"legionella":[30,199],"xarxa":[14,243],"uta":[21,185],"bms":[22,212],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[2,208],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
   function T(ca, es) { return FIG.lang === 'es' ? es : ca; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var DEFS = ['ink', 'imp', 'ret', 'teal', 'mut', 'acs', 'afs', 'ref'].map(function (k) {
@@ -60,14 +60,23 @@
   function circ(x, y, r, o) { o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || C.fill) + '" stroke="' + (o.s || C.ink) + '" stroke-width="' + (o.w || 1.5) + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>'; }
   // bomba: cercle amb triangle; dir = angle de sortida (0 = dreta)
   function pump(x, y, r, dir) {
+    // símbol ISO: cercle amb triangle ple que toca la circumferència i apunta a la sortida
     r = r || 15; dir = dir || 0;
+    var a = r * .5, c = r * .866;
     return '<g transform="rotate(' + dir + ' ' + x + ' ' + y + ')">' + circ(x, y, r, { f: '#fff', w: 2 }) +
-      '<path d="M' + (x - r * .55) + ',' + (y - r * .7) + ' L' + (x + r * .85) + ',' + y + ' L' + (x - r * .55) + ',' + (y + r * .7) + ' z" fill="' + C.ink + '"/></g>';
+      '<path d="M' + (x + r) + ',' + y + ' L' + (x - a) + ',' + (y - c) + ' L' + (x - a) + ',' + (y + c) + ' z" fill="' + C.ink + '"/></g>';
   }
   // vàlvula de tall (dos triangles); rot en graus
   function valve(x, y, o) {
     o = o || {}; var s = o.s || 9, c = o.c || C.ink, f = o.f || '#fff';
     return '<g transform="rotate(' + (o.rot || 0) + ' ' + x + ' ' + y + ')"><path d="M' + (x - s) + ',' + (y - s * .8) + ' L' + (x + s) + ',' + (y + s * .8) + ' L' + (x + s) + ',' + (y - s * .8) + ' L' + (x - s) + ',' + (y + s * .8) + ' z" fill="' + f + '" stroke="' + c + '" stroke-width="1.6"/></g>';
+  }
+  // vàlvula de 3 vies (ISO): dues vies horitzontals A/AB i la tercera, B, per sota
+  function valve3(x, y, o) {
+    o = o || {}; var s = o.s || 11, k = s * .8, c = o.c || C.ink;
+    function tri(p) { return '<path d="M' + p.join(' L') + ' z" fill="#fff" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>'; }
+    return tri([(x - s) + ',' + (y - k), x + ',' + y, (x - s) + ',' + (y + k)]) + tri([(x + s) + ',' + (y - k), x + ',' + y, (x + s) + ',' + (y + k)]) +
+      tri([(x - k) + ',' + (y + s + 2), x + ',' + (y + 2), (x + k) + ',' + (y + s + 2)]);
   }
   function act(x, y, lab) { // actuador sobre vàlvula
     return L(x, y - 6, x, y - 18, C.ink, 1.5) + R(x - 10, y - 30, 20, 12, { r: 2, f: C.pale }) + (lab ? t(x, y - 34, lab, { s: 10, c: C.mut }) : '');
@@ -140,7 +149,7 @@
     return s;
   }
   function cap(ca, es) { return T(ca, es); }
-  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler, legend: legend };
+  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, valve3: valve3, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler, legend: legend };
   FIG.render = function (id, lang) {
     FIG.lang = lang || 'ca';
     var f = FIG.F[id];

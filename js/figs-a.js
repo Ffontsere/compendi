@@ -121,6 +121,7 @@
       b += L(x - 6, 14, x - 6, base, C.ink, 1.2) + L(x + 6, 14, x + 6, base, C.ink, 1.2);
       b += '<rect x="' + (x - 5) + '" y="' + (14 + lvl) + '" width="10" height="' + (base - 14 - lvl) + '" fill="' + C.ret + '" fill-opacity=".45"/>';
     });
+    b += L(85, 82, 230, 82, C.mut, .8, { dash: '3 3' }) + L(158, 36, 158, 82, C.mut, 1, { mk: 'mut', mks: 'mut' }) + t(164, 62, 'Δp = ½·ρ·(v₂² − v₁²)', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 });
     b += L(85, 36, 375, 36, C.mut, .8, { dash: '3 3' }) + lead(375, 46, 410, 46, T('pèrdua', 'pérdida'), { c: C.mut, s: 10 });
     b += t(85, 252, T('pressió alta', 'presión alta'), { s: 11 }) + t(230, 252, T('pressió baixa', 'presión baja'), { s: 11, c: C.imp, w: 700 }) + t(375, 252, T('es recupera', 'se recupera'), { s: 11 });
     return { svg: svg(460, 265, b), cap: T('On l’aigua va més ràpida, la pressió baixa (efecte Venturi). Els tubs verticals fan de manòmetre.', 'Donde el agua va más rápida, la presión baja (efecto Venturi). Los tubos verticales hacen de manómetro.') };

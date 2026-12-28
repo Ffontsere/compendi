@@ -156,10 +156,10 @@
     b += Hd(75, 18, T('2 vies', '2 vías')) + P('M15,90 L135,90', C.imp, 6) + h.valve(75, 90, { s: 11 }) + h.act(75, 90);
     b += t(75, 134, T('obre o tanca', 'abre o cierra'), { s: 11, c: C.mut }) + t(75, 150, T('cabal variable', 'caudal variable'), { s: 11, w: 700 });
     b += Hd(230, 18, T('3 vies mescladora', '3 vías mezcladora'));
-    b += P('M168,90 L218,90', C.imp, 6) + P('M230,150 L230,102', C.ret, 6) + P('M242,90 L292,90', '#9b72c9', 6) + circ(230, 90, 11, { f: '#fff', w: 1.6 }) + h.act(230, 79);
+    b += P('M168,90 L218,90', C.imp, 6) + P('M230,150 L230,114', C.ret, 6) + P('M242,90 L292,90', '#9b72c9', 6) + h.valve3(230, 90, { s: 11 }) + h.act(230, 79);
     b += mono(172, 82, 'A', { w: 700 }) + mono(242, 146, 'B', { w: 700 }) + mono(286, 82, 'AB', { w: 700 }) + t(230, 172, T('2 entrades → 1 sortida', '2 entradas → 1 salida'), { s: 11, c: C.mut });
     b += Hd(385, 18, T('3 vies diversora', '3 vías diversora'));
-    b += P('M325,90 L373,90', C.imp, 6) + P('M397,90 L445,90', C.imp, 6) + P('M385,102 L385,150', C.imp, 6) + circ(385, 90, 11, { f: '#fff', w: 1.6 }) + h.act(385, 79);
+    b += P('M325,90 L373,90', C.imp, 6) + P('M397,90 L445,90', C.imp, 6) + P('M385,114 L385,150', C.imp, 6) + h.valve3(385, 90, { s: 11 }) + h.act(385, 79);
     b += mono(331, 82, 'AB', { w: 700 }) + mono(440, 82, 'A', { w: 700 }) + mono(397, 146, 'B', { w: 700 }) + t(385, 172, T('1 entrada → 2 sortides', '1 entrada → 2 salidas'), { s: 11, c: C.mut });
     return { svg: svg(460, 186, b), cap: T('Les vàlvules de 3 vies reparteixen o barregen el cabal sense tallar-lo.', 'Las válvulas de 3 vías reparten o mezclan el caudal sin cortarlo.') };
   };
