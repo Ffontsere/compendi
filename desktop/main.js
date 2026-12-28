@@ -49,7 +49,7 @@ function isApp(url) {
 function createWindow() {
   const win = new BrowserWindow({
     width: 1200, height: 860, minWidth: 420, minHeight: 600,
-    backgroundColor: '#f2f3f1', title: "Compendi d'Enginyeria Tèrmica",
+    backgroundColor: '#f1f5fd', title: "Compendi d'Enginyeria Tèrmica",
     icon: path.join(__dirname, 'build', 'icon.png'),
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
