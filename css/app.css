@@ -454,3 +454,6 @@ body.has-vbar .askbar{display:none}
 .lv .opt b{display:inline-block;width:1.4em;color:var(--text3)}
 .lesson .row .btn svg{flex:none}
 @media print{.vbar{display:none!important}}
+/* esquemes: al mòbil es mantenen llegibles (text mínim ~9 px) i es desplacen en horitzontal */
+.fsc{overflow-x:auto}
+@media (max-width:520px){.fig{padding:8px}.fig .fsc .fsvg{min-width:430px;max-width:none;margin:0}}

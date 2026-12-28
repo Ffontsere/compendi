@@ -7,7 +7,9 @@
     ink: '#172b24', mut: '#6b7f78', ln: '#c3ccd0', pale: '#eef3f1', fill: '#ffffff', y: '#e8a317',
     ref: '#8e5bb5', hot: '#f6d7d5', cold: '#d7e6f7', gr: '#e7f4ee'
   };
-  var FIG = { lang: 'ca', C: C, F: {} };
+  var FIG = { lang: 'ca', C: C, F: {}, crop: {} };
+  // FIG.crop: retall vertical de cada figura [y, alçada], generat per dev/fig_crop.py
+  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[24,214],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"legionella":[30,199],"xarxa":[14,243],"plaques":[18,208],"uta":[21,185],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[2,208],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
   function T(ca, es) { return FIG.lang === 'es' ? es : ca; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var DEFS = ['ink', 'imp', 'ret', 'teal', 'mut', 'acs', 'afs', 'ref'].map(function (k) {
@@ -17,19 +19,26 @@
     body = '<g font-family="IBM Plex Sans,Segoe UI,sans-serif">' + body + '</g>';
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label || '') + '" class="fsvg"><defs>' + DEFS + '</defs>' + body + '</svg>';
   }
+  function shade(hex) { // versió més fosca d'un color #rrggbb
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, k = .72;
+    return '#' + [r, g, b].map(function (v) { return ('0' + Math.round(v * k).toString(16)).slice(-2); }).join('');
+  }
   // canonada amb flux animat (la direcció del path és la del flux)
   function P(d, c, w, flow) {
     // canonada: traç sòlid i fletxes de sentit (estil esquema de principi)
     w = Math.max(2.6, (w || 6) * 0.6);
-    var s = '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w.toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>';
+    // carcassa fosca sota el color: la canonada es llegeix com a tub, no com a línia
+    var s = '<path d="' + d + '" fill="none" stroke="' + shade(c) + '" stroke-width="' + (w + 2.2).toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w.toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>';
     if (flow === false) return s;
     var pts = [], re = /([ML])\s*(-?[\d.]+)[ ,](-?[\d.]+)/g, m;
     while ((m = re.exec(d))) pts.push([+m[2], +m[3]]);
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy);
       if (len < 46) continue;
-      var mx = a[0] + dx / 2, my = a[1] + dy / 2, ang = Math.atan2(dy, dx) * 180 / Math.PI, k = w * 1.35;
-      s += '<path d="M' + (-k) + ',' + (-k) + ' L' + k + ',0 L' + (-k) + ',' + k + ' z" fill="' + c + '" stroke="#fff" stroke-width="1" transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')"/>';
+      var mx = a[0] + dx / 2, my = a[1] + dy / 2, ang = Math.atan2(dy, dx) * 180 / Math.PI, k = w * 1.35 + 2.2;
+      s += '<path d="M' + (-k) + ',' + (-k) + ' L' + k + ',0 L' + (-k) + ',' + k + ' z" fill="' + shade(c) + '" stroke="#fff" stroke-width="1.2" transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')"/>';
     }
     return s;
   }
@@ -42,7 +51,7 @@
   function t(x, y, s, o) {
     o = o || {};
     return '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 13) + '" fill="' + (o.c || C.ink) + '" text-anchor="' + (o.a || 'middle') + '" font-weight="' + Math.min(o.w || 400, 700) + '"' +
-      (o.it ? ' font-style="italic"' : '') + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.mono ? ' font-family="IBM Plex Mono,monospace"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') + '>' + esc(s) + '</text>';
+      (o.it ? ' font-style="italic"' : '') + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#fff" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"' : '') + (o.mono ? ' font-family="IBM Plex Mono,monospace"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') + '>' + esc(s) + '</text>';
   }
   function R(x, y, w, h, o) {
     o = o || {};
@@ -51,14 +60,23 @@
   function circ(x, y, r, o) { o = o || {}; return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (o.f || C.fill) + '" stroke="' + (o.s || C.ink) + '" stroke-width="' + (o.w || 1.5) + '"' + (o.cls ? ' class="' + o.cls + '"' : '') + '/>'; }
   // bomba: cercle amb triangle; dir = angle de sortida (0 = dreta)
   function pump(x, y, r, dir) {
+    // símbol ISO: cercle amb triangle ple que toca la circumferència i apunta a la sortida
     r = r || 15; dir = dir || 0;
+    var a = r * .5, c = r * .866;
     return '<g transform="rotate(' + dir + ' ' + x + ' ' + y + ')">' + circ(x, y, r, { f: '#fff', w: 2 }) +
-      '<path d="M' + (x - r * .55) + ',' + (y - r * .7) + ' L' + (x + r * .85) + ',' + y + ' L' + (x - r * .55) + ',' + (y + r * .7) + ' z" fill="' + C.ink + '"/></g>';
+      '<path d="M' + (x + r) + ',' + y + ' L' + (x - a) + ',' + (y - c) + ' L' + (x - a) + ',' + (y + c) + ' z" fill="' + C.ink + '"/></g>';
   }
   // vàlvula de tall (dos triangles); rot en graus
   function valve(x, y, o) {
     o = o || {}; var s = o.s || 9, c = o.c || C.ink, f = o.f || '#fff';
     return '<g transform="rotate(' + (o.rot || 0) + ' ' + x + ' ' + y + ')"><path d="M' + (x - s) + ',' + (y - s * .8) + ' L' + (x + s) + ',' + (y + s * .8) + ' L' + (x + s) + ',' + (y - s * .8) + ' L' + (x - s) + ',' + (y + s * .8) + ' z" fill="' + f + '" stroke="' + c + '" stroke-width="1.6"/></g>';
+  }
+  // vàlvula de 3 vies (ISO): dues vies horitzontals A/AB i la tercera, B, per sota
+  function valve3(x, y, o) {
+    o = o || {}; var s = o.s || 11, k = s * .8, c = o.c || C.ink;
+    function tri(p) { return '<path d="M' + p.join(' L') + ' z" fill="#fff" stroke="' + c + '" stroke-width="1.6" stroke-linejoin="round"/>'; }
+    return tri([(x - s) + ',' + (y - k), x + ',' + y, (x - s) + ',' + (y + k)]) + tri([(x + s) + ',' + (y - k), x + ',' + y, (x + s) + ',' + (y + k)]) +
+      tri([(x - k) + ',' + (y + s + 2), x + ',' + (y + 2), (x + k) + ',' + (y + s + 2)]);
   }
   function act(x, y, lab) { // actuador sobre vàlvula
     return L(x, y - 6, x, y - 18, C.ink, 1.5) + R(x - 10, y - 30, 20, 12, { r: 2, f: C.pale }) + (lab ? t(x, y - 34, lab, { s: 10, c: C.mut }) : '');
@@ -98,8 +116,8 @@
     return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o.w || 2.2) + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + ' stroke-linecap="round"/>';
   }
 
-  // capçalera petita en majúscules
-  function H(x, y, s, a, c) { return t(x, y, String(s).toUpperCase(), { s: 10.5, w: 700, c: c || C.mut, a: a || 'middle', ls: '.06em' }); }
+  // capçalera de bloc: negreta en minúscula normal (sense majúscules espaiades)
+  function H(x, y, s, a, c) { return t(x, y, String(s), { s: 12, w: 700, c: c || C.ink, a: a || 'middle' }); }
   // cota amb marques als extrems
   function dim(x1, y1, x2, y2, lab, o) {
     o = o || {};
@@ -110,7 +128,7 @@
   // línia de referència amb text
   function lead(x1, y1, x2, y2, lab, o) {
     o = o || {};
-    return L(x1, y1, x2, y2, C.mut, .9) + circ(x1, y1, 1.8, { f: C.mut, s: C.mut, w: 0 }) + t(x2 + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), y2 + 4, lab, { s: o.s || 11, a: o.a || 'start', c: o.c || C.ink, w: o.w });
+    return L(x1, y1, x2, y2, C.mut, .9) + circ(x1, y1, 1.8, { f: C.mut, s: C.mut, w: 0 }) + t(x2 + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), y2 + 4, lab, { s: o.s || 11, a: o.a || 'start', c: o.c || C.ink, w: o.w, halo: 1 });
   }
   // equip: caixa amb nom
   function box(x, y, w, hh, lab, sub, o) {
@@ -121,13 +139,27 @@
   function radiator(x, y, w, hh) { w = w || 36; hh = hh || 26; var s = R(x, y, w, hh, { f: '#fff', w: 1.4, r: 1 }); for (var i = 1; i < 6; i++) s += L(x + i * w / 6, y + 3, x + i * w / 6, y + hh - 3, C.ink, .9); return s; }
   // generador de calor (caldera / bescanvi): caixa amb flama esquemàtica
   function boiler(x, y, w, hh, lab) { return box(x, y, w, hh, '', '', {}) + '<path d="M' + (x + w / 2) + ',' + (y + hh * .28) + ' c' + (w * .18) + ',' + (hh * .18) + ' ' + (w * .16) + ',' + (hh * .38) + ' 0,' + (hh * .44) + ' c' + (-w * .16) + ',' + (-hh * .06) + ' ' + (-w * .18) + ',' + (-hh * .26) + ' 0,' + (-hh * .44) + 'z" fill="none" stroke="' + C.imp + '" stroke-width="1.4"/>' + (lab ? t(x + w / 2, y + hh + 14, lab, { s: 11 }) : ''); }
+  // llegenda de colors de canonada: items = [clau de color, text]
+  function legend(y, items, x0) {
+    var x = x0 == null ? 20 : x0, s = '';
+    items.forEach(function (it) {
+      s += L(x, y, x + 20, y, C[it[0]], 3.4) + t(x + 26, y + 4, it[1], { s: 10.5, c: C.mut, a: 'start' });
+      x += 26 + String(it[1]).length * 5.6 + 18;
+    });
+    return s;
+  }
   function cap(ca, es) { return T(ca, es); }
-  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler };
+  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, valve3: valve3, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler, legend: legend };
   FIG.render = function (id, lang) {
     FIG.lang = lang || 'ca';
     var f = FIG.F[id];
     if (!f) return '';
-    try { var r = f(); return typeof r === 'string' ? { svg: r, cap: '' } : r; } catch (e) { return { svg: '', cap: '' }; }
+    try {
+      var r = f(); if (typeof r === 'string') r = { svg: r, cap: '' };
+      var c = FIG.crop[id];
+      if (c && r.svg) r.svg = r.svg.replace(/viewBox="0 0 (\d+) (\d+)"/, 'viewBox="0 ' + c[0] + ' $1 ' + c[1] + '"');
+      return r;
+    } catch (e) { return { svg: '', cap: '' }; }
   };
   window.FIG = FIG;
 })();

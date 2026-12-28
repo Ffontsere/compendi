@@ -110,7 +110,7 @@
     var b = venturi(0);
     b += t(85, 165, 'A₁ · v₁', { s: 12, mono: 1 }) + t(230, 165, 'A₂ · v₂', { s: 12, mono: 1, c: C.imp, w: 700 }) + t(375, 165, 'A₁ · v₁', { s: 12, mono: 1 });
     b += t(85, 181, T('secció gran, lent', 'sección grande, lento'), { s: 11, c: C.mut }) + t(230, 181, T('secció petita, ràpid', 'sección pequeña, rápido'), { s: 11, c: C.imp }) + t(375, 181, T('secció gran, lent', 'sección grande, lento'), { s: 11, c: C.mut });
-    b += box(160, 14, 140, 28, '', '', { f: C.pale, s: C.ln }) + mono(230, 33, 'Q = v · A = ' + T('constant', 'constante'), { s: 12, w: 700, c: C.dk });
+    b += box(110, 14, 240, 28, '', '', { f: C.pale, s: C.ln }) + mono(230, 33, 'Q = v · A = ' + T('constant', 'constante'), { s: 12, w: 700, c: C.dk });
     return { svg: svg(460, 195, b), cap: T('El mateix cabal passa més de pressa per on el tub és estret.', 'El mismo caudal pasa más rápido por donde el tubo es estrecho.') };
   };
 
@@ -121,6 +121,7 @@
       b += L(x - 6, 14, x - 6, base, C.ink, 1.2) + L(x + 6, 14, x + 6, base, C.ink, 1.2);
       b += '<rect x="' + (x - 5) + '" y="' + (14 + lvl) + '" width="10" height="' + (base - 14 - lvl) + '" fill="' + C.ret + '" fill-opacity=".45"/>';
     });
+    b += L(85, 82, 230, 82, C.mut, .8, { dash: '3 3' }) + L(112, 36, 112, 82, C.mut, 1, { mk: 'mut', mks: 'mut' }) + t(119, 56, 'Δp =', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 }) + t(119, 70, '½ρ(v₂²−v₁²)', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 });
     b += L(85, 36, 375, 36, C.mut, .8, { dash: '3 3' }) + lead(375, 46, 410, 46, T('pèrdua', 'pérdida'), { c: C.mut, s: 10 });
     b += t(85, 252, T('pressió alta', 'presión alta'), { s: 11 }) + t(230, 252, T('pressió baixa', 'presión baja'), { s: 11, c: C.imp, w: 700 }) + t(375, 252, T('es recupera', 'se recupera'), { s: 11 });
     return { svg: svg(460, 265, b), cap: T('On l’aigua va més ràpida, la pressió baixa (efecte Venturi). Els tubs verticals fan de manòmetre.', 'Donde el agua va más rápida, la presión baja (efecto Venturi). Los tubos verticales hacen de manómetro.') };
@@ -201,7 +202,7 @@
     b += L(246, 88, 274, 88, C.ink, 2.4) + L(252, 112, 268, 112, C.ink, 4) + t(282, 104, 'V', { s: 13, w: 700, c: C.imp, a: 'start' }) + t(262, 84, '+', { s: 10, a: 'start' });
     b += R(316, 42, 46, 16, { f: '#fff', w: 1.6, r: 0 }) + t(339, 36, 'R (Ω)', { s: 11, w: 700 });
     b += A(350, 150, 310, 150, 'imp', 1.6) + t(330, 168, 'I (A)', { s: 11, w: 700, c: C.imp });
-    b += R(40, 188, 380, 32, { f: C.pale, s: C.ln, w: 1 }) + mono(230, 208, T('pressió↔tensió · cabal↔corrent · estrenyiment↔resistència', 'presión↔tensión · caudal↔corriente · estrechamiento↔resistencia'), { s: 10.5, c: C.dk });
+    b += R(40, 188, 380, 32, { f: C.pale, s: C.ln, w: 1 }) + mono(230, 208, T('pressió↔tensió, cabal↔corrent, estrenyiment↔resistència', 'presión↔tensión, caudal↔corriente, estrechamiento↔resistencia'), { s: 10.5, c: C.dk });
     b += mono(230, 238, 'V = R · I', { s: 13, w: 700, c: C.dk });
     return { svg: svg(460, 248, b), cap: T('La llei d’Ohm explicada amb un circuit d’aigua.', 'La ley de Ohm explicada con un circuito de agua.') };
   };
@@ -213,8 +214,8 @@
       for (var i = 0; i <= 120; i++) { var x = x0 + i / 120 * w; d += (i ? ' L' : 'M') + x.toFixed(1) + ',' + (y0 - amp * Math.sin(i / 120 * 4 * Math.PI + ph)).toFixed(1); }
       return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="1.8"/>';
     }
-    b += Hd(x0, 16, T('Monofàsic · 230 V fase–neutre', 'Monofásico · 230 V fase–neutro'), 'start') + L(x0, 62, x0 + w, 62, C.ln, 1) + L(x0, 28, x0, 96, C.ink, 1) + sine(62, 30, 0, C.imp);
-    b += Hd(x0, 126, T('Trifàsic · 400 V entre fases', 'Trifásico · 400 V entre fases'), 'start') + L(x0, 175, x0 + w, 175, C.ln, 1) + L(x0, 138, x0, 212, C.ink, 1);
+    b += Hd(x0, 16, T('Monofàsic, 230 V fase–neutre', 'Monofásico, 230 V fase–neutro'), 'start') + L(x0, 62, x0 + w, 62, C.ln, 1) + L(x0, 28, x0, 96, C.ink, 1) + sine(62, 30, 0, C.imp);
+    b += Hd(x0, 126, T('Trifàsic, 400 V entre fases', 'Trifásico, 400 V entre fases'), 'start') + L(x0, 175, x0 + w, 175, C.ln, 1) + L(x0, 138, x0, 212, C.ink, 1);
     b += sine(175, 30, 0, '#7a5230') + sine(175, 30, -2.094, C.ink) + sine(175, 30, -4.189, C.mut);
     b += mono(x0 + w, 228, 'L1 ', { a: 'end', c: '#7a5230', w: 700 }) + mono(x0 + w - 30, 228, 'L2', { a: 'end', w: 700 }) + mono(x0 + w - 60, 228, 'L3', { a: 'end', c: C.mut, w: 700 });
     b += t(x0, 228, T('fases desfasades 120°: potència contínua', 'fases desfasadas 120°: potencia continua'), { s: 10.5, c: C.mut, a: 'start' });
@@ -223,13 +224,13 @@
 
   F.rele = function () {
     var b = R(14, 26, 180, 160, { f: '#fff', s: C.teal, dash: '5 4', w: 1.2 }) + R(220, 26, 226, 160, { f: '#fff', s: C.imp, dash: '5 4', w: 1.2 });
-    b += Hd(104, 18, T('Control · 24 V', 'Control · 24 V'), 'middle', C.teal) + Hd(333, 18, T('Potència · 230 V', 'Potencia · 230 V'), 'middle', C.imp);
+    b += Hd(104, 18, T('Control, 24 V', 'Control, 24 V'), 'middle', C.teal) + Hd(333, 18, T('Potència, 230 V', 'Potencia, 230 V'), 'middle', C.imp);
     // circuit de control: termòstat + bobina
     b += L(50, 50, 50, 160, C.ink, 1.4) + L(150, 50, 150, 160, C.ink, 1.4) + L(50, 50, 80, 50, C.ink, 1.4) + L(80, 50, 104, 40, C.ink, 1.6) + L(106, 50, 150, 50, C.ink, 1.4) + t(92, 70, T('termòstat', 'termostato'), { s: 10, c: C.mut });
-    b += L(50, 160, 82, 160, C.ink, 1.4) + R(82, 150, 36, 20, { f: '#fff', w: 1.6, r: 0 }) + L(118, 160, 150, 160, C.ink, 1.4) + t(100, 182, 'K1 · A1/A2', { s: 10, mono: 1 });
+    b += L(50, 160, 82, 160, C.ink, 1.4) + R(82, 150, 36, 20, { f: '#fff', w: 1.6, r: 0 }) + L(118, 160, 150, 160, C.ink, 1.4) + t(100, 182, 'K1, A1/A2', { s: 10, mono: 1 });
     // circuit de potència: contacte K1 + motor
     b += t(240, 54, 'L', { s: 11, w: 700, a: 'start' }) + t(240, 166, 'N', { s: 11, w: 700, a: 'start' });
-    b += L(255, 50, 300, 50, C.ink, 1.4) + L(300, 50, 324, 38, C.ink, 1.6) + L(326, 50, 380, 50, C.ink, 1.4) + L(380, 50, 380, 85, C.ink, 1.4) + t(312, 72, 'K1 · 13/14', { s: 10, mono: 1 });
+    b += L(255, 50, 300, 50, C.ink, 1.4) + L(300, 50, 324, 38, C.ink, 1.6) + L(326, 50, 380, 50, C.ink, 1.4) + L(380, 50, 380, 85, C.ink, 1.4) + t(312, 72, 'K1, 13/14', { s: 10, mono: 1 });
     b += circ(380, 105, 20, { f: '#fff', w: 1.6 }) + t(380, 110, 'M', { s: 14, w: 700 }) + L(380, 125, 380, 160, C.ink, 1.4) + L(255, 160, 380, 160, C.ink, 1.4) + t(410, 110, T('bomba', 'bomba'), { s: 10, c: C.mut, a: 'start' });
     b += '<path d="M118,160 C200,160 200,50 300,46" fill="none" stroke="' + C.mut + '" stroke-width="1" stroke-dasharray="4 3"/>';
     b += t(230, 205, T('Un senyal petit (bobina) tanca un contacte que engega una càrrega gran.', 'Una señal pequeña (bobina) cierra un contacto que arranca una carga grande.'), { s: 11, c: C.dk });
@@ -240,11 +241,11 @@
     var b = '', x0 = 50, y0 = 200, w = 160, hh = 150;
     b += h.axes(x0, y0, w, hh, '°C', 'Ω') + t(x0 + w / 2, 22, 'Pt1000', { s: 12, w: 700, c: C.dk });
     b += h.plot(function (T_) { return 1000 * (1 + 0.003851 * T_); }, x0, y0, w, hh, 0, 100, 1500, C.teal);
-    b += mono(x0 + w, y0 - 1385 / 1500 * hh - 8, '1.385 Ω · 100°', { a: 'end' }) + mono(x0 + 6, y0 - 1000 / 1500 * hh + 16, '1.000 Ω · 0°', { a: 'start' });
+    b += mono(x0 + w, y0 - 1385 / 1500 * hh - 8, '1.385 Ω a 100°', { a: 'end' }) + mono(x0 + 6, y0 - 1000 / 1500 * hh + 16, '1.000 Ω a 0°', { a: 'start' });
     var x1 = 280;
     b += h.axes(x1, y0, w, hh, '°C', 'kΩ') + t(x1 + w / 2, 22, 'NTC 10 kΩ', { s: 12, w: 700, c: C.dk });
     b += h.plot(function (T_) { return 10 * Math.exp(3950 * (1 / (T_ + 273.15) - 1 / 298.15)); }, x1, y0, w, hh, 0, 100, 35, C.imp);
-    b += mono(x1 + 8, 64, '≈ 33 kΩ · 0°', { a: 'start' }) + mono(x1 + w, y0 - 40, '≈ 0,7 kΩ · 100°', { a: 'end' });
+    b += mono(x1 + 8, 64, '≈ 33 kΩ a 0°', { a: 'start' }) + mono(x1 + w, y0 - 40, '≈ 0,7 kΩ a 100°', { a: 'end' });
     b += t(230, 248, T('Pt: puja en línia recta. NTC: baixa en corba.', 'Pt: sube en línea recta. NTC: baja en curva.'), { s: 11, c: C.mut });
     return { svg: svg(460, 256, b), cap: T('Com canvia la resistència de cada tipus de sonda amb la temperatura.', 'Cómo cambia la resistencia de cada tipo de sonda con la temperatura.') };
   };
@@ -256,8 +257,8 @@
     b += '<rect x="' + x0 + '" y="' + (y0 - hh * .2) + '" width="' + w + '" height="' + (hh * .2) + '" fill="' + C.imp + '" fill-opacity=".07"/>';
     b += t(X(70), y0 - hh * .1 + 4, T('zona d’avaria (cable tallat)', 'zona de avería (cable cortado)'), { s: 10.5, c: C.imp });
     [0, 20, 40, 60, 80, 100].forEach(function (p) { b += mono(X(p), y0 + 14, p, { c: C.mut }); });
-    b += mono(x0 - 6, y0 + 4, '0 V', { a: 'end', c: C.mut }) + mono(x0 - 6, y0 - hh * .2 + 4, '2 V · 4 mA', { a: 'end', c: C.mut, s: 9.5 }) + mono(x0 - 6, y0 - hh + 4, '10 V · 20 mA', { a: 'end', c: C.mut, s: 9.5 });
-    b += lead(X(45), y0 - hh * .45, X(52), y0 - hh * .32, '0–10 V', { c: C.teal, w: 700 }) + lead(X(40), y0 - hh * .52, X(20), y0 - hh * .7, '2–10 V · 4–20 mA', { c: C.imp, w: 700, a: 'end' });
+    b += mono(x0 - 6, y0 + 4, '0 V', { a: 'end', c: C.mut }) + mono(x0 - 6, y0 - hh * .2 + 4, '2 V o 4 mA', { a: 'end', c: C.mut, s: 9.5 }) + mono(x0 - 6, y0 - hh + 4, '10 V o 20 mA', { a: 'end', c: C.mut, s: 9.5 });
+    b += lead(X(45), y0 - hh * .45, X(52), y0 - hh * .32, '0–10 V', { c: C.teal, w: 700 }) + lead(X(40), y0 - hh * .52, X(20), y0 - hh * .7, '2–10 V o 4–20 mA', { c: C.imp, w: 700, a: 'end' });
     return { svg: svg(460, 230, b), cap: T('Senyals analògics: amb «zero viu» (2 V o 4 mA), un 0 vol dir avaria, no 0 %.', 'Señales analógicas: con «cero vivo» (2 V o 4 mA), un 0 significa avería, no 0 %.') };
   };
 
@@ -274,9 +275,9 @@
     b += h.plot(cop(-5), x0, y0, w, hh, xa, xb, ym, C.ret);
     b += h.plot(function (ti) { return cop(7)(ti) * 0.5; }, x0, y0, w, hh, xa, xb, ym, C.imp, { dash: '5 4', w: 1.6 });
     [[35, 11.0], [55, 6.8]].forEach(function (p) { b += circ(X(p[0]), Y(p[1]), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(p[0]) + 7, Y(p[1]) - 6, p[1].toFixed(1).replace('.', ','), { a: 'start', w: 700, c: C.imp }); });
-    b += lead(X(44), Y(cop(7)(44)), X(48), Y(11.6), T('màxim, exterior a 7 °C', 'máximo, exterior a 7 °C'), { c: C.imp, s: 10.5 });
-    b += lead(X(50), Y(cop(-5)(50)), X(51), Y(4.7), T('màxim, exterior a −5 °C', 'máximo, exterior a −5 °C'), { c: C.ret, s: 10.5 });
-    b += lead(X(38), Y(cop(7)(38) * 0.5), X(41), Y(2.0), T('màquina real ≈ 50 % del màxim', 'máquina real ≈ 50 % del máximo'), { c: C.mut, s: 10.5 });
+    [[C.imp, null, T('màxim, exterior a 7 °C', 'máximo, exterior a 7 °C')], [C.ret, null, T('màxim, exterior a −5 °C', 'máximo, exterior a −5 °C')], [C.imp, '5 4', T('màquina real ≈ 50 % del màxim', 'máquina real ≈ 50 % del máximo')]].forEach(function (k, n) {
+      b += L(x0 + 150, 26 + n * 16, x0 + 176, 26 + n * 16, k[0], 2.2, { dash: k[1] }) + t(x0 + 184, 30 + n * 16, k[2], { s: 10.5, a: 'start' });
+    });
     return { svg: svg(460, 262, b), cap: T('El COP de Carnot baixa quan puja la temperatura d’impulsió o baixa l’exterior: com més salt, menys COP.', 'El COP de Carnot baja cuando sube la temperatura de impulsión o baja la exterior: cuanto más salto, menos COP.') };
   };
 
@@ -351,7 +352,7 @@
     b += h.plot(dp(0.0273), x0, y0, w, hh, 0, 1.3, pm, C.imp, { xb: vm });
     b += h.plot(dp(0.0539), x0, y0, w, hh, 0, vm, pm, C.ret);
     b += t(x0 + 8, Y(300) + 14, T('zona habitual: 100–300 Pa/m', 'zona habitual: 100–300 Pa/m'), { a: 'start', s: 10.5, c: C.dk });
-    b += lead(X(1.2), Y(dp(0.0273)(1.2)), X(0.75), Y(650), 'DN25 · ' + T('cabal ×2 → pèrdua ≈ ×4', 'caudal ×2 → pérdida ≈ ×4'), { c: C.imp, s: 10.5, a: 'end' });
+    b += lead(X(1.2), Y(dp(0.0273)(1.2)), X(0.75), Y(650), 'DN25, ' + T('cabal ×2 → pèrdua ≈ ×4', 'caudal ×2 → pérdida ≈ ×4'), { c: C.imp, s: 10.5, a: 'end' });
     b += lead(X(1.45), Y(dp(0.0539)(1.45)), X(1.3), Y(420), 'DN50', { c: C.ret, s: 10.5, a: 'end' });
     b += circ(X(1), Y(dp(0.0273)(1)), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(1) + 8, Y(dp(0.0273)(1)) + 4, '460', { a: 'start', w: 700, c: C.imp });
     return { svg: svg(460, 262, b), cap: T('Pèrdua de càrrega per metre en acer amb aigua a 60 °C: creix amb el quadrat de la velocitat i és molt més gran en tubs estrets.', 'Pérdida de carga por metro en acero con agua a 60 °C: crece con el cuadrado de la velocidad y es mucho mayor en tubos estrechos.') };

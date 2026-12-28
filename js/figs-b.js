@@ -23,7 +23,7 @@
 
   F.primsec = function () {
     var b = R(10, 24, 185, 206, { f: '#f7f8f9', s: C.ln, w: 1 }) + R(255, 24, 195, 206, { f: '#fff', s: C.ln, w: 1 });
-    b += Hd(102, 16, T('Primari · producció', 'Primario · producción')) + Hd(352, 16, T('Secundari · consum', 'Secundario · consumo'));
+    b += Hd(102, 16, T('Primari: producció', 'Primario: producción')) + Hd(352, 16, T('Secundari: consum', 'Secundario: consumo'));
     b += h.boiler(32, 84, 52, 74);
     b += P('M58,84 L58,60 L215,60', C.imp, 6) + P('M215,196 L58,196 L58,158', C.ret, 6) + h.pump(145, 60, 11);
     b += box(208, 46, 16, 166) + t(216, 224, T('separador', 'separador'), { s: 10.5, c: C.mut });
@@ -67,11 +67,12 @@
   F.puntneutre = function () {
     var b = P('M60,190 L60,50 L400,50 L400,190 L246,190', C.imp, 6) + P('M214,190 L60,190', C.ret, 6);
     b += h.pump(230, 190, 14, 180) + L(160, 190, 160, 214, C.ink, 1.2) + vessel(160, 230);
+    b += h.probe(192, 190, 'P1', '#fff') + h.probe(270, 190, 'P2', '#fff');
     b += lead(176, 230, 200, 250, T('vas = punt neutre', 'vaso = punto neutro'), { w: 700, c: C.dk });
     b += mono(300, 214, '+Δp', { s: 12, w: 700, c: C.imp }) + t(300, 230, T('la pressió puja', 'la presión sube'), { s: 10.5, c: C.imp });
     b += h.valve(300, 50, { s: 9 }) + h.act(300, 50) + t(230, 80, T('elements amb pèrdua: millor a la impulsió', 'elementos con pérdida: mejor en la impulsión'), { s: 10.5, c: C.afs, w: 700 });
     b += t(100, 214, T('aspiració', 'aspiración'), { s: 10.5, c: C.mut }) + t(400, 214, T('impulsió', 'impulsión'), { s: 10.5, c: C.mut });
-    return { svg: svg(460, 262, b), cap: T('Amb el vas a l’aspiració, la bomba només suma pressió al circuit i no hi entra aire.', 'Con el vaso en la aspiración, la bomba solo suma presión al circuito y no entra aire.') };
+    return { svg: svg(460, 262, b), cap: T('Amb el vas a l’aspiració, la bomba només suma pressió (P2 − P1) al circuit i no hi entra aire.', 'Con el vaso en la aspiración, la bomba solo suma presión (P2 − P1) al circuito y no entra aire.') };
   };
 
   F.kv = function () {
@@ -156,10 +157,10 @@
     b += Hd(75, 18, T('2 vies', '2 vías')) + P('M15,90 L135,90', C.imp, 6) + h.valve(75, 90, { s: 11 }) + h.act(75, 90);
     b += t(75, 134, T('obre o tanca', 'abre o cierra'), { s: 11, c: C.mut }) + t(75, 150, T('cabal variable', 'caudal variable'), { s: 11, w: 700 });
     b += Hd(230, 18, T('3 vies mescladora', '3 vías mezcladora'));
-    b += P('M168,90 L218,90', C.imp, 6) + P('M230,150 L230,102', C.ret, 6) + P('M242,90 L292,90', '#9b72c9', 6) + circ(230, 90, 11, { f: '#fff', w: 1.6 }) + h.act(230, 79);
+    b += P('M168,90 L218,90', C.imp, 6) + P('M230,150 L230,103', C.ret, 6) + P('M242,90 L292,90', '#9b72c9', 6) + h.valve3(230, 90, { s: 11 }) + h.act(230, 79);
     b += mono(172, 82, 'A', { w: 700 }) + mono(242, 146, 'B', { w: 700 }) + mono(286, 82, 'AB', { w: 700 }) + t(230, 172, T('2 entrades → 1 sortida', '2 entradas → 1 salida'), { s: 11, c: C.mut });
     b += Hd(385, 18, T('3 vies diversora', '3 vías diversora'));
-    b += P('M325,90 L373,90', C.imp, 6) + P('M397,90 L445,90', C.imp, 6) + P('M385,102 L385,150', C.imp, 6) + circ(385, 90, 11, { f: '#fff', w: 1.6 }) + h.act(385, 79);
+    b += P('M325,90 L373,90', C.imp, 6) + P('M397,90 L445,90', C.imp, 6) + P('M385,103 L385,150', C.imp, 6) + h.valve3(385, 90, { s: 11 }) + h.act(385, 79);
     b += mono(331, 82, 'AB', { w: 700 }) + mono(440, 82, 'A', { w: 700 }) + mono(397, 146, 'B', { w: 700 }) + t(385, 172, T('1 entrada → 2 sortides', '1 entrada → 2 salidas'), { s: 11, c: C.mut });
     return { svg: svg(460, 186, b), cap: T('Les vàlvules de 3 vies reparteixen o barregen el cabal sense tallar-lo.', 'Las válvulas de 3 vías reparten o mezclan el caudal sin cortarlo.') };
   };
@@ -171,8 +172,8 @@
     b += h.plot(function (x) { return x > 0 ? 100 * Math.pow(30, x / 100 - 1) : 0; }, x0, y0, w, hh, 0, 100, 100, C.teal, { w: 2.4 });
     b += h.plot(function (x) { return x > 0 ? 100 * coil(Math.pow(30, x / 100 - 1)) : 0; }, x0, y0, w, hh, 0, 100, 100, C.dk, { w: 2.4 });
     b += lead(x0 + w * .12, y0 - hh * .35, x0 + 8, y0 - hh * .95, T('bateria: potència segons cabal', 'batería: potencia según caudal'), { c: C.imp, w: 700 });
-    b += lead(x0 + w * .8, y0 - hh * .5, x0 + w - 4, y0 - hh * .3, T('vàlvula isopercentual', 'válvula isoporcentual'), { c: C.teal, w: 700, a: 'end' });
-    b += lead(x0 + w * .5, y0 - hh * .49, x0 + w * .6, y0 - hh * .45, T('resultat ≈ lineal', 'resultado ≈ lineal'), { c: C.dk, w: 700 });
+    b += lead(x0 + w * .93, y0 - hh * .788, x0 + w * .985, y0 - hh * .06, T('vàlvula isopercentual', 'válvula isoporcentual'), { c: C.teal, w: 700, a: 'end' });
+    b += lead(x0 + w * .5, y0 - hh * .46, x0 + w * .92, y0 - hh * .18, T('resultat ≈ lineal', 'resultado ≈ lineal'), { c: C.dk, w: 700, a: 'end' });
     return { svg: svg(460, 275, b), cap: T('La vàlvula isopercentual compensa la bateria: la potència respon gairebé en línia recta a l’obertura.', 'La válvula isoporcentual compensa la batería: la potencia responde casi en línea recta a la apertura.') };
   };
 
@@ -202,12 +203,13 @@
   F.regdp = function () {
     var b = P('M60,230 L60,40', C.imp, 6) + P('M210,40 L210,230', C.ret, 6);
     [80, 140].forEach(function (y) { b += P('M60,' + y + ' L105,' + y, C.imp, 4, false) + rad(105, y - 15) + P('M145,' + y + ' L210,' + y, C.ret, 4, false); });
-    b += box(197, 178, 26, 30, '', '', { f: C.pale }) + L(197, 193, 223, 193, C.ink, 1) + t(236, 197, T('regulador de Δp', 'regulador de Δp'), { s: 11.5, w: 700, c: C.dk, a: 'start' });
-    b += '<path d="M60,60 L30,60 L30,250 L250,250 L250,200 L223,200" fill="none" stroke="' + C.dk + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
-    b += t(260, 246, T('capil·lar connectat a la impulsió', 'capilar conectado a la impulsión'), { s: 10.5, c: C.dk, a: 'start' });
-    b += dim(300, 50, 300, 160, '', {}) + mono(310, 100, 'Δp ' + T('constant', 'constante'), { a: 'start', w: 700 }) + t(310, 116, T('a tota la branca', 'en toda la rama'), { s: 10.5, a: 'start', c: C.mut });
+    b += box(197, 178, 26, 30, '', '', { f: C.pale }) + L(197, 193, 223, 193, C.ink, 1) + t(236, 186, T('regulador de Δp', 'regulador de Δp'), { s: 11.5, w: 700, c: C.dk, a: 'start', halo: 1 });
+    b += '<path d="M60,60 L30,60 L30,250 L250,250 L250,205 L223,205" fill="none" stroke="' + C.dk + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
+    b += t(258, 245, T('capil·lar connectat a la impulsió', 'capilar conectado a la impulsión'), { s: 10.5, c: C.dk, a: 'start', halo: 1 });
+    b += dim(300, 50, 300, 160, '', {}) + mono(310, 100, 'P1 − P2 = Δp', { a: 'start', w: 700 }) + t(310, 116, T('constant a tota la branca', 'constante en toda la rama'), { s: 10.5, a: 'start', c: C.mut });
     b += L(213, 50, 296, 50, C.mut, .8, { dash: '2 3' }) + L(213, 160, 296, 160, C.mut, .8, { dash: '2 3' });
-    return { svg: svg(460, 262, b), cap: T('El regulador «mira» la pressió d’impulsió pel capil·lar i ajusta el pas al retorn.', 'El regulador «mira» la presión de impulsión por el capilar y ajusta el paso en el retorno.') };
+    b += h.probe(60, 60, 'P1', '#fff') + h.probe(210, 163, 'P2', '#fff');
+    return { svg: svg(460, 288, b + h.legend(270, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')]])), cap: T('El regulador «mira» la pressió d’impulsió (P1) pel capil·lar, la compara amb la del retorn (P2) i ajusta el pas.', 'El regulador «mira» la presión de impulsión (P1) por el capilar, la compara con la del retorno (P2) y ajusta el paso.') };
   };
 
   F.picv = function () {
@@ -220,7 +222,7 @@
     b += L(170, 133, 280, 133, C.imp, 2) + L(225, 112, 225, 128, C.ink, 2.2) + L(225, 138, 225, 154, C.ink, 2.2) + '<path d="M207,152 L243,114" stroke="' + C.acs + '" stroke-width="1.6" marker-end="url(#ar-acs)"/>';
     // 3 control + actuador
     b += L(300, 133, 400, 133, C.imp, 2) + h.valve(350, 133, { s: 10 }) + L(350, 123, 350, 74, C.ink, 1.4) + box(326, 50, 48, 24, '', '', { f: C.pale }) + t(350, 42, T('actuador', 'actuador'), { s: 10.5, c: C.mut });
-    b += t(100, 196, '1 · ' + T('regulador de Δp', 'regulador de Δp'), { s: 11, w: 700, c: C.teal }) + t(225, 196, '2 · ' + T('prereglatge', 'preajuste'), { s: 11, w: 700, c: C.acs }) + t(350, 196, '3 · ' + T('control', 'control'), { s: 11, w: 700, c: C.ret });
+    b += t(100, 196, '1. ' + T('regulador de Δp', 'regulador de Δp'), { s: 11, w: 700, c: C.teal }) + t(225, 196, '2. ' + T('prereglatge', 'preajuste'), { s: 11, w: 700, c: C.acs }) + t(350, 196, '3. ' + T('control', 'control'), { s: 11, w: 700, c: C.ret });
     b += t(100, 212, T('absorbeix canvis de pressió', 'absorbe cambios de presión'), { s: 10.5, c: C.mut }) + t(225, 212, T('fixa el cabal màxim', 'fija el caudal máximo'), { s: 10.5, c: C.mut }) + t(350, 212, T('obre segons el termòstat', 'abre según el termostato'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 224, b), cap: T('Una PICV són tres funcions en un sol cos.', 'Una PICV son tres funciones en un solo cuerpo.') };
   };
@@ -232,7 +234,7 @@
       s += t(x, 178, lab, { s: 12, w: 700, c: C.dk }) + t(x, 196, sub, { s: 11, c: closed ? C.imp : C.afs, w: 700 });
       return s;
     }
-    var b = u(115, true, T('NC · normalment tancada', 'NC · normalmente cerrada'), T('sense tensió → tancada', 'sin tensión → cerrada')) + u(345, false, T('NO · normalment oberta', 'NA · normalmente abierta'), T('sense tensió → oberta', 'sin tensión → abierta'));
+    var b = u(115, true, T('NC: normalment tancada', 'NC: normalmente cerrada'), T('sense tensió → tancada', 'sin tensión → cerrada')) + u(345, false, T('NO: normalment oberta', 'NA: normalmente abierta'), T('sense tensió → oberta', 'sin tensión → abierta'));
     b += t(230, 24, T('Què fa la vàlvula si es talla el corrent?', '¿Qué hace la válvula si se corta la corriente?'), { s: 12, c: C.mut });
     b += t(230, 218, T('símbol ple = tancada', 'símbolo lleno = cerrada'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 228, b), cap: T('NC i NO descriuen la posició de la vàlvula sense alimentació.', 'NC y NA describen la posición de la válvula sin alimentación.') };

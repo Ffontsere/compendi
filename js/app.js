@@ -558,7 +558,7 @@ var MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-h
   function figHtml(fid) {
     var r = FIG.render(fid, ST.lang); if (!r || !r.svg) return '';
     var fl = (D.figleg || {})[fid];
-    return '<figure class="fig">' + r.svg + (r.cap ? '<figcaption>' + esc(r.cap) + '</figcaption>' : '') + (fl ? '<div class="figl">' + plaHtml(fl.p) + legHtml(fl.v) + '</div>' : '') + '</figure>';
+    return '<figure class="fig"><div class="fsc">' + r.svg + '</div>' + (r.cap ? '<figcaption>' + esc(r.cap) + '</figcaption>' : '') + (fl ? '<div class="figl">' + plaHtml(fl.p) + legHtml(fl.v) + '</div>' : '') + '</figure>';
   }
   function quizHtml(lid, i, tot, label) { return quizK(lid + '.' + i, label || (tx('q') + ' ' + (i + 1) + ' ' + tx('of') + ' ' + tot)); }
   function quizK(key, label) {
