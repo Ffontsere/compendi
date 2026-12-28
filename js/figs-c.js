@@ -233,14 +233,18 @@
   };
 
   F.corbacal = function () {
-    var x0 = 50, y0 = 230, w = 370, hh = 190, b = h.axes(x0, y0, w, hh, T('temperatura exterior (°C)', 'temperatura exterior (°C)'), T('impulsió (°C)', 'impulsión (°C)'));
+    var x0 = 54, y0 = 230, w = 300, hh = 190, b = '', v;
     function X(te) { return x0 + (20 - te) / 25 * w; } function Y(ti) { return y0 - (ti - 20) / 60 * hh; }
-    [[1.6, C.imp, T('radiadors', 'radiadores')], [1.0, C.teal, 'fan-coils'], [0.6, C.ret, T('terra radiant', 'suelo radiante')]].forEach(function (c) {
-      b += L(X(20), Y(20), X(-5), Y(20 + c[0] * 25), c[1], 3) + t(X(-5) - 4, Y(20 + c[0] * 25) - 8, c[2], { s: 12, w: 700, c: c[1], a: 'end' });
+    for (v = 20; v >= -5; v -= 5) b += L(X(v), y0, X(v), y0 - hh, '#e3e8ea', 1) + t(X(v), y0 + 15, v, { s: 10.5, mono: 1 });
+    for (v = 20; v <= 80; v += 10) b += L(x0, Y(v), x0 + w, Y(v), '#e3e8ea', 1) + t(x0 - 7, Y(v) + 4, v, { s: 10.5, mono: 1, a: 'end' });
+    b += L(x0, y0, x0 + w, y0, C.ink, 1.2) + L(x0, y0, x0, y0 - hh, C.ink, 1.2);
+    b += t(x0 + w, y0 + 33, T('temperatura exterior (°C)', 'temperatura exterior (°C)'), { a: 'end', s: 11, c: C.mut }) + t(x0, y0 - hh - 10, T('impulsió (°C)', 'impulsión (°C)'), { a: 'start', s: 11, c: C.mut });
+    [[1.6, C.imp, T('radiadors', 'radiadores'), 0], [1.0, C.teal, 'fan-coils', 0], [0.6, C.ret, T('terra radiant', 'suelo radiante'), 1]].forEach(function (c) {
+      var yy = 20 + c[0] * 25;
+      b += L(X(20), Y(20), X(-5), Y(yy), c[1], 3) + circ(X(-5), Y(yy), 3.4, { f: c[1], s: '#fff', w: 1 }) + t(X(-5) + 9, Y(yy) + 4, c[2], { s: 12, w: 700, c: c[1], a: 'start' }) + t(X(-5) + 9, Y(yy) + 17, Math.round(yy) + ' °C', { s: 10.5, c: c[1], a: 'start', mono: 1 });
     });
-    [20, 10, 0].forEach(function (v) { b += t(X(v), y0 + 14, v, { s: 10, mono: 1 }); });
-    b += t(x0 + w, 24, T('més fred a fora → aigua més calenta', 'más frío fuera → agua más caliente'), { s: 10.5, c: C.mut, a: 'end' });
-    return { svg: svg(460, 266, b), cap: T('Corbes de calefacció típiques segons l’emissor (orientatiu).', 'Curvas de calefacción típicas según el emisor (orientativo).') };
+    b += t(x0 + 8, y0 - hh + 8, T('més fred a fora, aigua més calenta', 'más frío fuera, agua más caliente'), { s: 10.5, c: C.mut, a: 'start' });
+    return { svg: svg(460, 272, b), cap: T('Corbes de calefacció típiques segons l’emissor (orientatiu).', 'Curvas de calefacción típicas según el emisor (orientativo).') };
   };
 
   F.bms = function () {

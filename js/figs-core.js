@@ -17,11 +17,18 @@
     body = '<g font-family="IBM Plex Sans,Segoe UI,sans-serif">' + body + '</g>';
     return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label || '') + '" class="fsvg"><defs>' + DEFS + '</defs>' + body + '</svg>';
   }
+  function shade(hex) { // versió més fosca d'un color #rrggbb
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return hex;
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, k = .72;
+    return '#' + [r, g, b].map(function (v) { return ('0' + Math.round(v * k).toString(16)).slice(-2); }).join('');
+  }
   // canonada amb flux animat (la direcció del path és la del flux)
   function P(d, c, w, flow) {
     // canonada: traç sòlid i fletxes de sentit (estil esquema de principi)
     w = Math.max(2.6, (w || 6) * 0.6);
-    var s = '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w.toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>';
+    // carcassa fosca sota el color: la canonada es llegeix com a tub, no com a línia
+    var s = '<path d="' + d + '" fill="none" stroke="' + shade(c) + '" stroke-width="' + (w + 2.2).toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>' +
+      '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + w.toFixed(1) + '" stroke-linecap="butt" stroke-linejoin="miter"/>';
     if (flow === false) return s;
     var pts = [], re = /([ML])\s*(-?[\d.]+)[ ,](-?[\d.]+)/g, m;
     while ((m = re.exec(d))) pts.push([+m[2], +m[3]]);
@@ -42,7 +49,7 @@
   function t(x, y, s, o) {
     o = o || {};
     return '<text x="' + x + '" y="' + y + '" font-size="' + (o.s || 13) + '" fill="' + (o.c || C.ink) + '" text-anchor="' + (o.a || 'middle') + '" font-weight="' + Math.min(o.w || 400, 700) + '"' +
-      (o.it ? ' font-style="italic"' : '') + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.mono ? ' font-family="IBM Plex Mono,monospace"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') + '>' + esc(s) + '</text>';
+      (o.it ? ' font-style="italic"' : '') + (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + (o.halo ? ' stroke="#fff" stroke-width="3.4" stroke-linejoin="round" paint-order="stroke"' : '') + (o.mono ? ' font-family="IBM Plex Mono,monospace"' : '') + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') + '>' + esc(s) + '</text>';
   }
   function R(x, y, w, h, o) {
     o = o || {};
@@ -98,8 +105,8 @@
     return '<path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="' + (o.w || 2.2) + '"' + (o.dash ? ' stroke-dasharray="' + o.dash + '"' : '') + ' stroke-linecap="round"/>';
   }
 
-  // capçalera petita en majúscules
-  function H(x, y, s, a, c) { return t(x, y, String(s).toUpperCase(), { s: 10.5, w: 700, c: c || C.mut, a: a || 'middle', ls: '.06em' }); }
+  // capçalera de bloc: negreta en minúscula normal (sense majúscules espaiades)
+  function H(x, y, s, a, c) { return t(x, y, String(s), { s: 12, w: 700, c: c || C.ink, a: a || 'middle' }); }
   // cota amb marques als extrems
   function dim(x1, y1, x2, y2, lab, o) {
     o = o || {};
@@ -110,7 +117,7 @@
   // línia de referència amb text
   function lead(x1, y1, x2, y2, lab, o) {
     o = o || {};
-    return L(x1, y1, x2, y2, C.mut, .9) + circ(x1, y1, 1.8, { f: C.mut, s: C.mut, w: 0 }) + t(x2 + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), y2 + 4, lab, { s: o.s || 11, a: o.a || 'start', c: o.c || C.ink, w: o.w });
+    return L(x1, y1, x2, y2, C.mut, .9) + circ(x1, y1, 1.8, { f: C.mut, s: C.mut, w: 0 }) + t(x2 + (o.a === 'end' ? -4 : o.a === 'middle' ? 0 : 4), y2 + 4, lab, { s: o.s || 11, a: o.a || 'start', c: o.c || C.ink, w: o.w, halo: 1 });
   }
   // equip: caixa amb nom
   function box(x, y, w, hh, lab, sub, o) {

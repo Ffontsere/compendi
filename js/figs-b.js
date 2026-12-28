@@ -171,8 +171,8 @@
     b += h.plot(function (x) { return x > 0 ? 100 * Math.pow(30, x / 100 - 1) : 0; }, x0, y0, w, hh, 0, 100, 100, C.teal, { w: 2.4 });
     b += h.plot(function (x) { return x > 0 ? 100 * coil(Math.pow(30, x / 100 - 1)) : 0; }, x0, y0, w, hh, 0, 100, 100, C.dk, { w: 2.4 });
     b += lead(x0 + w * .12, y0 - hh * .35, x0 + 8, y0 - hh * .95, T('bateria: potència segons cabal', 'batería: potencia según caudal'), { c: C.imp, w: 700 });
-    b += lead(x0 + w * .8, y0 - hh * .5, x0 + w - 4, y0 - hh * .3, T('vàlvula isopercentual', 'válvula isoporcentual'), { c: C.teal, w: 700, a: 'end' });
-    b += lead(x0 + w * .5, y0 - hh * .49, x0 + w * .6, y0 - hh * .45, T('resultat ≈ lineal', 'resultado ≈ lineal'), { c: C.dk, w: 700 });
+    b += lead(x0 + w * .8, y0 - hh * .5, x0 + w - 4, y0 - hh * .2, T('vàlvula isopercentual', 'válvula isoporcentual'), { c: C.teal, w: 700, a: 'end' });
+    b += lead(x0 + w * .5, y0 - hh * .49, x0 + w * .22, y0 - hh * .72, T('resultat ≈ lineal', 'resultado ≈ lineal'), { c: C.dk, w: 700 });
     return { svg: svg(460, 275, b), cap: T('La vàlvula isopercentual compensa la bateria: la potència respon gairebé en línia recta a l’obertura.', 'La válvula isoporcentual compensa la batería: la potencia responde casi en línea recta a la apertura.') };
   };
 
@@ -202,9 +202,9 @@
   F.regdp = function () {
     var b = P('M60,230 L60,40', C.imp, 6) + P('M210,40 L210,230', C.ret, 6);
     [80, 140].forEach(function (y) { b += P('M60,' + y + ' L105,' + y, C.imp, 4, false) + rad(105, y - 15) + P('M145,' + y + ' L210,' + y, C.ret, 4, false); });
-    b += box(197, 178, 26, 30, '', '', { f: C.pale }) + L(197, 193, 223, 193, C.ink, 1) + t(236, 197, T('regulador de Δp', 'regulador de Δp'), { s: 11.5, w: 700, c: C.dk, a: 'start' });
-    b += '<path d="M60,60 L30,60 L30,250 L250,250 L250,200 L223,200" fill="none" stroke="' + C.dk + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
-    b += t(260, 246, T('capil·lar connectat a la impulsió', 'capilar conectado a la impulsión'), { s: 10.5, c: C.dk, a: 'start' });
+    b += box(197, 178, 26, 30, '', '', { f: C.pale }) + L(197, 193, 223, 193, C.ink, 1) + t(236, 186, T('regulador de Δp', 'regulador de Δp'), { s: 11.5, w: 700, c: C.dk, a: 'start', halo: 1 });
+    b += '<path d="M60,60 L30,60 L30,250 L250,250 L250,205 L223,205" fill="none" stroke="' + C.dk + '" stroke-width="1.2" stroke-dasharray="5 3"/>';
+    b += t(258, 245, T('capil·lar connectat a la impulsió', 'capilar conectado a la impulsión'), { s: 10.5, c: C.dk, a: 'start', halo: 1 });
     b += dim(300, 50, 300, 160, '', {}) + mono(310, 100, 'Δp ' + T('constant', 'constante'), { a: 'start', w: 700 }) + t(310, 116, T('a tota la branca', 'en toda la rama'), { s: 10.5, a: 'start', c: C.mut });
     b += L(213, 50, 296, 50, C.mut, .8, { dash: '2 3' }) + L(213, 160, 296, 160, C.mut, .8, { dash: '2 3' });
     return { svg: svg(460, 262, b), cap: T('El regulador «mira» la pressió d’impulsió pel capil·lar i ajusta el pas al retorn.', 'El regulador «mira» la presión de impulsión por el capilar y ajusta el paso en el retorno.') };
