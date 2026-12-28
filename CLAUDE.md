@@ -13,7 +13,7 @@ PWA **personal** d'en Francesc (no de LKN) per aprendre i consultar conceptes HV
 
 - Contingut: `src/carrera.json` + `src/n*.json` + `src/old_*.json` → `python3 build.py` → `data/manual.json`. **No editis `data/manual.json` a mà.** Fes cas dels avisos del build (mínim 2 preguntes per lliçó; la correcta no pot ser clarament més llarga que els distractors).
 - Figures: `js/figs-core.js` (helpers) + `js/figs-a.js` (curs 1), `figs-b.js` (curs 2), `figs-c.js` (cursos 3–6). `F.<id>` retorna `{svg, cap}`, viewBox de 460 d'amplada, textos amb `T(ca, es)`.
-- `js/sims.js` (calculadores, `SIM.S.<id>`), `js/formules.js` (formulari), `js/gen.js` (preguntes de càlcul), `js/diag.js` (diagnòstic guiat), `js/app.js` (app i rutes).
+- `js/sims.js` (calculadores, `SIM.S.<id>`), `js/formules.js` (formulari), `js/gen.js` (preguntes de càlcul), `js/diag.js` (diagnòstic guiat), `js/correu.js` (lector de correus), `js/app.js` (app i rutes).
 - Fitxer JS nou: afegeix-lo a `index.html`, a `dev/single.py` i al `SHELL` de `sw.js`.
 - `dev/`: proves i eines (`proves.py`, `t_*.py`, `app_test.py`, `fig_lint.py`, `shot.py`, `single.py`, `devenv.py`).
 
@@ -28,6 +28,8 @@ PWA **personal** d'en Francesc (no de LKN) per aprendre i consultar conceptes HV
 
 - IA via `https://lkn-proxy.ffontsere.workers.dev/api` (només accepta l'origen ffontsere.github.io). **Sempre `cache_control: {type:'ephemeral'}`** als blocs estables (system, índexs, documents llargs). Model `claude-sonnet-5-5`, reserva `claude-haiku-5-5` i `claude-haiku-4-5-20251001`. L'anàlisi de consultes necessita `max_tokens` alt (16000).
 - Sincronia: `/kv/manual:progress:<nom>` amb `X-Auth-Token`. El token l'enganxa Francesc a Ajustos. **No busquis ni incrustis mai secrets** (tampoc d'altres repos).
+- Consulta per correu (v39): `js/correu.js` llegeix `.msg` (OLE) i `.eml` sense llibreries; `onDrop`/`addFiles` a `app.js`. L'assistent cita fórmules (F…), termes (T…) i calculadores per id; `cleanCase` descarta els ids que no existeixen i desa noms, no índexs. `mask` treu correus i telèfons del text abans d'enviar-lo. Prova: `dev/t_correu.py`.
+- Històric de consultes: clau pròpia `/kv/manual:cases:<nom>` (`syncCases`), màxim 300 més les desades; les `loc` no es pugen mai.
 - Analitzador de consultes: mai s'inventen codis, preus ni terminis: `[PENDENT: …]`.
 - Pendent: l'app és personal però fa servir la clau i el KV de LKN (lkn-proxy). El pla és moure-la a un Worker `ff-` amb `FF_DATA`. No ho facis sense que Francesc ho demani.
 
