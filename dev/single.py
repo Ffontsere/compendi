@@ -10,7 +10,7 @@ logo=""
 css=r('css/app.css')
 html=html.replace('<link rel="stylesheet" href="css/app.css">','<style>'+css+'</style>')
 html=re.sub(r'<link rel="(manifest|icon|apple-touch-icon)"[^>]*>\n?','',html)
-js=''.join('<script>'+r(f'js/{n}.js').replace('</script','<\\/script')+'</script>\n' for n in ['figs-core','figs-a','figs-b','figs-c','sims','formules','gen','diag','veu'])
+js=''.join('<script>'+r(f'js/{n}.js').replace('</script','<\\/script')+'</script>\n' for n in ['figs-core','figs-a','figs-b','figs-c','sims','formules','gen','diag','veu','correu'])
 app=r("js/app.js")
 data='<script>window.MANUAL_DATA='+r('data/manual.json').replace('</','<\\/')+';</script>\n'
 body=data+js+'<script>'+app+'</script>'

@@ -27,18 +27,18 @@ async def main():
           var x=MT.merge(MT.state(),remote); return [x.cases.map(c=>c.ts), x.cases.find(c=>c.ts==1000).r.resposta.assumpte, x.cases.find(c=>c.ts==2000).mail.length, x.cases.find(c=>c.ts==2000).r.resposta.assumpte]}""", sample)
         # una còpia local més antiga no trepitja la remota més nova, i al revés
         out['older_remote_ignored'] = await m.evaluate("""s=>{var r=JSON.parse(s);var x=MT.merge({les:{},cards:{},exams:{},days:{},cases:[{ts:1,m:10,mail:'a',r:{assumpte:'nou'}}]},{cases:[{ts:1,m:5,mail:'b',r:{assumpte:'vell'}}]});return x.cases[0].r.assumpte}""", sample)
-        # límit de 25
+        # per sota del límit (300) es queden totes
         out['cap'] = await m.evaluate("""(()=>{var a=[];for(var i=1;i<=40;i++)a.push({ts:i,mail:'',r:{}});return MT.merge({les:{},cards:{},exams:{},days:{},cases:a.slice(0,20)},{cases:a.slice(20)}).cases.length})()""")
         # importació (mateix camí que la sincronia): desa les consultes al localStorage i surten a la llista
         await m.evaluate("""s=>{var r=JSON.parse(s);var x=MT.merge(MT.state(),{les:{},cards:{},exams:{},days:{},cases:[{ts:3000,mail:'nova',r:Object.assign({},r,{assumpte:'Consulta de l’altre aparell'})}]});localStorage.setItem('lkn-manual-cases',JSON.stringify(x.cases))}""", sample)
         await m.evaluate("location.hash='#consulta'"); await m.wait_for_timeout(300)
         out['list'] = await m.evaluate("[...document.querySelectorAll('[data-case]')].map(a=>a.textContent)")
-        out['priv'] = await m.evaluate("document.querySelector('#v p.muted:last-child').textContent")
+        out['priv'] = await m.evaluate("document.querySelector('#chw > p.muted:last-child').textContent")
         # editar la resposta marca m i dispara save
         await m.click('[data-case="2000"]'); await m.wait_for_timeout(200)
         await m.fill('#rsub', 'Assumpte editat'); await m.dispatch_event('#rsub', 'change')
         out['edit_m'] = await m.evaluate("(()=>{var a=JSON.parse(localStorage.getItem('lkn-manual-cases'));var c=a.find(c=>c.r.resposta&&c.r.resposta.assumpte=='Assumpte editat');return !!(c&&c.m)})()")
-        # desar per sempre: no compta per al límit de 25
+        # desar per sempre: no compta per al límit
         m.on('dialog', lambda d: asyncio.ensure_future(d.accept()))
         await m.evaluate("location.hash='#avui'"); await m.evaluate("location.hash='#consulta'"); await m.wait_for_timeout(200)
         await m.click('[data-case="1000"]'); await m.wait_for_timeout(200)
