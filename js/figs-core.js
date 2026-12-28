@@ -9,7 +9,7 @@
   };
   var FIG = { lang: 'ca', C: C, F: {}, crop: {} };
   // FIG.crop: retall vertical de cada figura [y, alçada], generat per dev/fig_crop.py
-  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[27,211],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"legionella":[30,199],"xarxa":[14,243],"uta":[21,185],"bms":[22,212],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[2,208],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
+  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[24,214],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"legionella":[30,199],"xarxa":[14,243],"plaques":[18,208],"uta":[21,185],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[2,208],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
   function T(ca, es) { return FIG.lang === 'es' ? es : ca; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var DEFS = ['ink', 'imp', 'ret', 'teal', 'mut', 'acs', 'afs', 'ref'].map(function (k) {
@@ -37,8 +37,8 @@
     for (var i = 1; i < pts.length; i++) {
       var a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy);
       if (len < 46) continue;
-      var mx = a[0] + dx / 2, my = a[1] + dy / 2, ang = Math.atan2(dy, dx) * 180 / Math.PI, k = w * 1.35;
-      s += '<path d="M' + (-k) + ',' + (-k) + ' L' + k + ',0 L' + (-k) + ',' + k + ' z" fill="' + c + '" stroke="#fff" stroke-width="1" transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')"/>';
+      var mx = a[0] + dx / 2, my = a[1] + dy / 2, ang = Math.atan2(dy, dx) * 180 / Math.PI, k = w * 1.35 + 2.2;
+      s += '<path d="M' + (-k) + ',' + (-k) + ' L' + k + ',0 L' + (-k) + ',' + k + ' z" fill="' + shade(c) + '" stroke="#fff" stroke-width="1.2" transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')"/>';
     }
     return s;
   }

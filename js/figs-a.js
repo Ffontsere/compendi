@@ -110,7 +110,7 @@
     var b = venturi(0);
     b += t(85, 165, 'A₁ · v₁', { s: 12, mono: 1 }) + t(230, 165, 'A₂ · v₂', { s: 12, mono: 1, c: C.imp, w: 700 }) + t(375, 165, 'A₁ · v₁', { s: 12, mono: 1 });
     b += t(85, 181, T('secció gran, lent', 'sección grande, lento'), { s: 11, c: C.mut }) + t(230, 181, T('secció petita, ràpid', 'sección pequeña, rápido'), { s: 11, c: C.imp }) + t(375, 181, T('secció gran, lent', 'sección grande, lento'), { s: 11, c: C.mut });
-    b += box(160, 14, 140, 28, '', '', { f: C.pale, s: C.ln }) + mono(230, 33, 'Q = v · A = ' + T('constant', 'constante'), { s: 12, w: 700, c: C.dk });
+    b += box(110, 14, 240, 28, '', '', { f: C.pale, s: C.ln }) + mono(230, 33, 'Q = v · A = ' + T('constant', 'constante'), { s: 12, w: 700, c: C.dk });
     return { svg: svg(460, 195, b), cap: T('El mateix cabal passa més de pressa per on el tub és estret.', 'El mismo caudal pasa más rápido por donde el tubo es estrecho.') };
   };
 
@@ -121,7 +121,7 @@
       b += L(x - 6, 14, x - 6, base, C.ink, 1.2) + L(x + 6, 14, x + 6, base, C.ink, 1.2);
       b += '<rect x="' + (x - 5) + '" y="' + (14 + lvl) + '" width="10" height="' + (base - 14 - lvl) + '" fill="' + C.ret + '" fill-opacity=".45"/>';
     });
-    b += L(85, 82, 230, 82, C.mut, .8, { dash: '3 3' }) + L(158, 36, 158, 82, C.mut, 1, { mk: 'mut', mks: 'mut' }) + t(164, 62, 'Δp = ½·ρ·(v₂² − v₁²)', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 });
+    b += L(85, 82, 230, 82, C.mut, .8, { dash: '3 3' }) + L(112, 36, 112, 82, C.mut, 1, { mk: 'mut', mks: 'mut' }) + t(119, 56, 'Δp =', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 }) + t(119, 70, '½ρ(v₂²−v₁²)', { s: 10.5, mono: 1, a: 'start', c: C.dk, halo: 1 });
     b += L(85, 36, 375, 36, C.mut, .8, { dash: '3 3' }) + lead(375, 46, 410, 46, T('pèrdua', 'pérdida'), { c: C.mut, s: 10 });
     b += t(85, 252, T('pressió alta', 'presión alta'), { s: 11 }) + t(230, 252, T('pressió baixa', 'presión baja'), { s: 11, c: C.imp, w: 700 }) + t(375, 252, T('es recupera', 'se recupera'), { s: 11 });
     return { svg: svg(460, 265, b), cap: T('On l’aigua va més ràpida, la pressió baixa (efecte Venturi). Els tubs verticals fan de manòmetre.', 'Donde el agua va más rápida, la presión baja (efecto Venturi). Los tubos verticales hacen de manómetro.') };
@@ -257,8 +257,8 @@
     b += '<rect x="' + x0 + '" y="' + (y0 - hh * .2) + '" width="' + w + '" height="' + (hh * .2) + '" fill="' + C.imp + '" fill-opacity=".07"/>';
     b += t(X(70), y0 - hh * .1 + 4, T('zona d’avaria (cable tallat)', 'zona de avería (cable cortado)'), { s: 10.5, c: C.imp });
     [0, 20, 40, 60, 80, 100].forEach(function (p) { b += mono(X(p), y0 + 14, p, { c: C.mut }); });
-    b += mono(x0 - 6, y0 + 4, '0 V', { a: 'end', c: C.mut }) + mono(x0 - 6, y0 - hh * .2 + 4, '2 V a 4 mA', { a: 'end', c: C.mut, s: 9.5 }) + mono(x0 - 6, y0 - hh + 4, '10 V a 20 mA', { a: 'end', c: C.mut, s: 9.5 });
-    b += lead(X(45), y0 - hh * .45, X(52), y0 - hh * .32, '0–10 V', { c: C.teal, w: 700 }) + lead(X(40), y0 - hh * .52, X(20), y0 - hh * .7, '2–10 V a 4–20 mA', { c: C.imp, w: 700, a: 'end' });
+    b += mono(x0 - 6, y0 + 4, '0 V', { a: 'end', c: C.mut }) + mono(x0 - 6, y0 - hh * .2 + 4, '2 V o 4 mA', { a: 'end', c: C.mut, s: 9.5 }) + mono(x0 - 6, y0 - hh + 4, '10 V o 20 mA', { a: 'end', c: C.mut, s: 9.5 });
+    b += lead(X(45), y0 - hh * .45, X(52), y0 - hh * .32, '0–10 V', { c: C.teal, w: 700 }) + lead(X(40), y0 - hh * .52, X(20), y0 - hh * .7, '2–10 V o 4–20 mA', { c: C.imp, w: 700, a: 'end' });
     return { svg: svg(460, 230, b), cap: T('Senyals analògics: amb «zero viu» (2 V o 4 mA), un 0 vol dir avaria, no 0 %.', 'Señales analógicas: con «cero vivo» (2 V o 4 mA), un 0 significa avería, no 0 %.') };
   };
 
@@ -275,9 +275,9 @@
     b += h.plot(cop(-5), x0, y0, w, hh, xa, xb, ym, C.ret);
     b += h.plot(function (ti) { return cop(7)(ti) * 0.5; }, x0, y0, w, hh, xa, xb, ym, C.imp, { dash: '5 4', w: 1.6 });
     [[35, 11.0], [55, 6.8]].forEach(function (p) { b += circ(X(p[0]), Y(p[1]), 3.5, { f: C.imp, s: C.imp, w: 1 }) + mono(X(p[0]) + 7, Y(p[1]) - 6, p[1].toFixed(1).replace('.', ','), { a: 'start', w: 700, c: C.imp }); });
-    b += lead(X(44), Y(cop(7)(44)), X(48), Y(11.6), T('màxim, exterior a 7 °C', 'máximo, exterior a 7 °C'), { c: C.imp, s: 10.5 });
-    b += lead(X(50), Y(cop(-5)(50)), X(51), Y(4.7), T('màxim, exterior a −5 °C', 'máximo, exterior a −5 °C'), { c: C.ret, s: 10.5 });
-    b += lead(X(38), Y(cop(7)(38) * 0.5), X(41), Y(2.0), T('màquina real ≈ 50 % del màxim', 'máquina real ≈ 50 % del máximo'), { c: C.mut, s: 10.5 });
+    [[C.imp, null, T('màxim, exterior a 7 °C', 'máximo, exterior a 7 °C')], [C.ret, null, T('màxim, exterior a −5 °C', 'máximo, exterior a −5 °C')], [C.imp, '5 4', T('màquina real ≈ 50 % del màxim', 'máquina real ≈ 50 % del máximo')]].forEach(function (k, n) {
+      b += L(x0 + 150, 26 + n * 16, x0 + 176, 26 + n * 16, k[0], 2.2, { dash: k[1] }) + t(x0 + 184, 30 + n * 16, k[2], { s: 10.5, a: 'start' });
+    });
     return { svg: svg(460, 262, b), cap: T('El COP de Carnot baixa quan puja la temperatura d’impulsió o baixa l’exterior: com més salt, menys COP.', 'El COP de Carnot baja cuando sube la temperatura de impulsión o baja la exterior: cuanto más salto, menos COP.') };
   };
 

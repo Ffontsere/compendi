@@ -40,7 +40,7 @@ Ganxos de Claude Code (`.claude/settings.json` + `.claude/hooks/`): aturen commi
 
 1. Branca nova, mai directament a `main`. Mostra el diff abans del commit.
 2. Contingut: edita `src/` i `python3 build.py`. Sintaxi: `for f in js/*.js sw.js; do node --check $f; done`.
-3. Figures: `python3 dev/fig_lint.py` → «0 problemes»; després `dev/shot.py` i mira la imatge.
+3. Figures: `python3 dev/fig_crop.py` (recalcula el retall del blanc) i `python3 dev/fig_lint.py` → «0 problemes»; després `dev/shot.py` i mira la imatge.
 4. Calculadora, fórmula o generador nou: afegeix-ne el cas conegut a `dev/t_calculs.py` (comprova l'exemple fent el càlcul).
 5. Puja `V` a `sw.js` (`compendi-vN`) si canvien fitxers servits.
 6. **`python3 dev/proves.py` ha d'acabar amb «TOTES LES PROVES CORRECTES».** Ganxo local: `git config core.hooksPath dev/hooks`. GitHub Actions («Proves») les repeteix a cada push.
