@@ -23,7 +23,7 @@
 
   F.primsec = function () {
     var b = R(10, 24, 185, 206, { f: '#f7f8f9', s: C.ln, w: 1 }) + R(255, 24, 195, 206, { f: '#fff', s: C.ln, w: 1 });
-    b += Hd(102, 16, T('Primari · producció', 'Primario · producción')) + Hd(352, 16, T('Secundari · consum', 'Secundario · consumo'));
+    b += Hd(102, 16, T('Primari: producció', 'Primario: producción')) + Hd(352, 16, T('Secundari: consum', 'Secundario: consumo'));
     b += h.boiler(32, 84, 52, 74);
     b += P('M58,84 L58,60 L215,60', C.imp, 6) + P('M215,196 L58,196 L58,158', C.ret, 6) + h.pump(145, 60, 11);
     b += box(208, 46, 16, 166) + t(216, 224, T('separador', 'separador'), { s: 10.5, c: C.mut });
@@ -207,7 +207,7 @@
     b += t(258, 245, T('capil·lar connectat a la impulsió', 'capilar conectado a la impulsión'), { s: 10.5, c: C.dk, a: 'start', halo: 1 });
     b += dim(300, 50, 300, 160, '', {}) + mono(310, 100, 'Δp ' + T('constant', 'constante'), { a: 'start', w: 700 }) + t(310, 116, T('a tota la branca', 'en toda la rama'), { s: 10.5, a: 'start', c: C.mut });
     b += L(213, 50, 296, 50, C.mut, .8, { dash: '2 3' }) + L(213, 160, 296, 160, C.mut, .8, { dash: '2 3' });
-    return { svg: svg(460, 262, b), cap: T('El regulador «mira» la pressió d’impulsió pel capil·lar i ajusta el pas al retorn.', 'El regulador «mira» la presión de impulsión por el capilar y ajusta el paso en el retorno.') };
+    return { svg: svg(460, 288, b + h.legend(270, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')]])), cap: T('El regulador «mira» la pressió d’impulsió pel capil·lar i ajusta el pas al retorn.', 'El regulador «mira» la presión de impulsión por el capilar y ajusta el paso en el retorno.') };
   };
 
   F.picv = function () {
@@ -220,7 +220,7 @@
     b += L(170, 133, 280, 133, C.imp, 2) + L(225, 112, 225, 128, C.ink, 2.2) + L(225, 138, 225, 154, C.ink, 2.2) + '<path d="M207,152 L243,114" stroke="' + C.acs + '" stroke-width="1.6" marker-end="url(#ar-acs)"/>';
     // 3 control + actuador
     b += L(300, 133, 400, 133, C.imp, 2) + h.valve(350, 133, { s: 10 }) + L(350, 123, 350, 74, C.ink, 1.4) + box(326, 50, 48, 24, '', '', { f: C.pale }) + t(350, 42, T('actuador', 'actuador'), { s: 10.5, c: C.mut });
-    b += t(100, 196, '1 · ' + T('regulador de Δp', 'regulador de Δp'), { s: 11, w: 700, c: C.teal }) + t(225, 196, '2 · ' + T('prereglatge', 'preajuste'), { s: 11, w: 700, c: C.acs }) + t(350, 196, '3 · ' + T('control', 'control'), { s: 11, w: 700, c: C.ret });
+    b += t(100, 196, '1. ' + T('regulador de Δp', 'regulador de Δp'), { s: 11, w: 700, c: C.teal }) + t(225, 196, '2. ' + T('prereglatge', 'preajuste'), { s: 11, w: 700, c: C.acs }) + t(350, 196, '3. ' + T('control', 'control'), { s: 11, w: 700, c: C.ret });
     b += t(100, 212, T('absorbeix canvis de pressió', 'absorbe cambios de presión'), { s: 10.5, c: C.mut }) + t(225, 212, T('fixa el cabal màxim', 'fija el caudal máximo'), { s: 10.5, c: C.mut }) + t(350, 212, T('obre segons el termòstat', 'abre según el termostato'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 224, b), cap: T('Una PICV són tres funcions en un sol cos.', 'Una PICV son tres funciones en un solo cuerpo.') };
   };
@@ -232,7 +232,7 @@
       s += t(x, 178, lab, { s: 12, w: 700, c: C.dk }) + t(x, 196, sub, { s: 11, c: closed ? C.imp : C.afs, w: 700 });
       return s;
     }
-    var b = u(115, true, T('NC · normalment tancada', 'NC · normalmente cerrada'), T('sense tensió → tancada', 'sin tensión → cerrada')) + u(345, false, T('NO · normalment oberta', 'NA · normalmente abierta'), T('sense tensió → oberta', 'sin tensión → abierta'));
+    var b = u(115, true, T('NC: normalment tancada', 'NC: normalmente cerrada'), T('sense tensió → tancada', 'sin tensión → cerrada')) + u(345, false, T('NO: normalment oberta', 'NA: normalmente abierta'), T('sense tensió → oberta', 'sin tensión → abierta'));
     b += t(230, 24, T('Què fa la vàlvula si es talla el corrent?', '¿Qué hace la válvula si se corta la corriente?'), { s: 12, c: C.mut });
     b += t(230, 218, T('símbol ple = tancada', 'símbolo lleno = cerrada'), { s: 10.5, c: C.mut });
     return { svg: svg(460, 228, b), cap: T('NC i NO descriuen la posició de la vàlvula sense alimentació.', 'NC y NA describen la posición de la válvula sin alimentación.') };

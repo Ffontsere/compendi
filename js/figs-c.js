@@ -10,11 +10,11 @@
     b += P('M140,60 L320,60', C.imp, 6) + P('M360,90 L360,186', C.imp, 6) + P('M346,200 L140,200', C.ret, 6) + P('M100,170 L100,84', C.ret, 6);
     b += circ(100, 60, 22, { f: '#fff', w: 1.6 }) + L(84, 46, 118, 52, C.ink, 1.2) + L(84, 74, 118, 68, C.ink, 1.2) + L(122, 60, 140, 60, C.imp, 3.6);
     b += coil(320, 40, 80, 50, C.imp) + coil(60, 170, 80, 50, C.ret) + h.valve(360, 200, { s: 10 });
-    b += t(100, 28, T('1 · compressor', '1 · compresor'), { s: 11, w: 700 }) + t(360, 30, T('2 · condensador', '2 · condensador'), { s: 11, w: 700 });
-    b += t(392, 222, T('3 · expansió', '3 · expansión'), { s: 11, w: 700 }) + t(100, 236, T('4 · evaporador', '4 · evaporador'), { s: 11, w: 700 });
+    b += t(100, 28, T('1. compressor', '1. compresor'), { s: 11, w: 700 }) + t(360, 30, T('2. condensador', '2. condensador'), { s: 11, w: 700 });
+    b += t(392, 222, T('3. expansió', '3. expansión'), { s: 11, w: 700 }) + t(100, 236, T('4. evaporador', '4. evaporador'), { s: 11, w: 700 });
     b += A(404, 65, 448, 65, 'imp', 2) + t(448, 82, T('Q cedida', 'Q cedida'), { s: 10.5, c: C.imp, a: 'end' }) + A(12, 195, 56, 195, 'ret', 2) + t(12, 182, T('Q captada', 'Q captada'), { s: 10.5, c: C.ret, a: 'start' });
     b += A(100, 120, 100, 86, 'ink', 1).replace('', '') + t(40, 64, 'W', { s: 12, w: 700, mono: 1, a: 'end' }) + A(44, 60, 76, 60, 'ink', 1.4);
-    b += t(230, 50, T('gas calent · alta pressió', 'gas caliente · alta presión'), { s: 10.5, c: C.imp }) + t(230, 218, T('líquid fred · baixa pressió', 'líquido frío · baja presión'), { s: 10.5, c: C.ret });
+    b += t(230, 50, T('gas calent, alta pressió', 'gas caliente, alta presión'), { s: 10.5, c: C.imp }) + t(230, 218, T('líquid fred, baixa pressió', 'líquido frío, baja presión'), { s: 10.5, c: C.ret });
     b += t(372, 140, T('líquid', 'líquido'), { s: 10.5, c: C.imp, a: 'start' }) + t(88, 128, T('gas fred', 'gas frío'), { s: 10.5, c: C.ret, a: 'end' });
     return { svg: svg(460, 248, b), cap: T('Cicle frigorífic: el refrigerant agafa calor on fa fred i la deixa on fa calor, gastant electricitat al compressor.', 'Ciclo frigorífico: el refrigerante toma calor donde hace frío y lo deja donde hace calor, gastando electricidad en el compresor.') };
   };
@@ -65,7 +65,7 @@
     b += R(300, 40, 90, 130, { r: 30, f: C.hot, s: C.acs, w: 2 }) + '<path d="M300,140 q20,-10 0,-20 q-20,-10 0,-20" fill="none" stroke="' + C.imp + '" stroke-width="3"/>';
     b += P('M250,110 L300,110', C.imp, 5, false) + P('M300,140 L250,140', C.ret, 5, false) + P('M440,150 L390,150', C.afs, 6) + P('M390,60 L440,60', C.acs, 6);
     b += t(345, 190, T('aigua ja calenta guardada', 'agua ya caliente guardada'), { s: 12 }) + t(345, 207, T('menys potència, més volum', 'menos potencia, más volumen'), { s: 12, c: C.ret, w: 700 });
-    return { svg: svg(460, 218, b), cap: T('Dues maneres de fer aigua calenta sanitària.', 'Dos maneras de hacer agua caliente sanitaria.') };
+    return { svg: svg(460, 244, b + h.legend(226, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')],['afs','AFS'],['acs','ACS']])), cap: T('Dues maneres de fer aigua calenta sanitària.', 'Dos maneras de hacer agua caliente sanitaria.') };
   };
 
   F.legionella = function () {
@@ -91,7 +91,7 @@
     });
     b += t(100, 202, T('impulsió 70 °C', 'impulsión 70 °C'), { s: 10.5, c: C.imp, a: 'start' }) + t(100, 216, T('retorn 40 °C', 'retorno 40 °C'), { s: 10.5, c: C.ret, a: 'start' });
     b += lead(152, 104, 122, 80, '', {}) + t(14, 70, T('subestació a cada', 'subestación en cada'), { s: 10.5, a: 'start' }) + t(14, 84, T('edifici (SST)', 'edificio (SST)'), { s: 10.5, a: 'start' });
-    return { svg: svg(460, 232, b), cap: T('Xarxa de calor: una central, una canonada d’anada i tornada i una subestació a cada edifici.', 'Red de calor: una central, una tubería de ida y vuelta y una subestación en cada edificio.') };
+    return { svg: svg(460, 258, b + h.legend(240, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')]])), cap: T('Xarxa de calor: una central, una canonada d’anada i tornada i una subestació a cada edifici.', 'Red de calor: una central, una tubería de ida y vuelta y una subestación en cada edificio.') };
   };
 
   F.directa = function () {
@@ -102,14 +102,14 @@
     b += P('M245,60 L300,60', C.imp, 6) + P('M300,170 L245,170', C.ret, 6) + h.hx(300, 50, 40, 130);
     b += P('M340,60 L420,60 L420,95', C.imp, 5) + rad(400, 95) + P('M420,129 L420,170 L340,170', C.ret, 5) + h.pump(380, 170, 11, 180);
     b += t(345, 205, T('un intercanviador separa les dues aigües', 'un intercambiador separa las dos aguas'), { s: 11 });
-    return { svg: svg(460, 218, b), cap: T('Connexió directa i indirecta de la calefacció a la xarxa.', 'Conexión directa e indirecta de la calefacción a la red.') };
+    return { svg: svg(460, 244, b + h.legend(226, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')]])), cap: T('Connexió directa i indirecta de la calefacció a la xarxa.', 'Conexión directa e indirecta de la calefacción a la red.') };
   };
 
   F.hiu = function () {
     var b = R(150, 24, 296, 214, { f: '#fff', s: C.mut, dash: '6 4', w: 1 }) + Hd(298, 18, T('Subestació d’habitatge', 'Subestación de vivienda'));
     b += P('M10,70 L190,70', C.imp, 6) + P('M190,200 L10,200', C.ret, 6);
     b += box(64, 58, 40, 24, 'kWh', '', { fs: 10 }) + L(84, 82, 84, 196, C.mut, .8, { dash: '3 3' }) + t(84, 98, T('sonda ret.', 'sonda ret.'), { s: 9, c: C.mut, a: 'start' }).replace('x="84"', 'x="88"');
-    b += t(12, 50, T('xarxa · impulsió', 'red · impulsión'), { s: 10, c: C.imp, a: 'start' }) + t(12, 216, T('retorn', 'retorno'), { s: 10, c: C.ret, a: 'start' });
+    b += t(12, 50, T('xarxa (impulsió)', 'red (impulsión)'), { s: 10, c: C.imp, a: 'start' }) + t(12, 216, T('retorn', 'retorno'), { s: 10, c: C.ret, a: 'start' });
     // branca ACS
     b += P('M190,70 L240,70 L240,104', C.imp, 5) + h.hx(222, 104, 36, 70) + P('M240,174 L240,200 L190,200', C.ret, 5) + t(240, 192, '', {});
     b += P('M300,226 L272,226 L272,160 L258,160', C.afs, 4) + P('M258,118 L300,118 L300,96', C.acs, 4);
@@ -118,7 +118,7 @@
     b += P('M190,70 L190,44 L400,44 L400,96', C.imp, 5) + h.valve(400, 116, { s: 8, rot: 90 }) + h.act(400, 116) + t(414, 120, 'PICV', { s: 10, w: 700, a: 'start' });
     b += P('M400,126 L400,146', C.imp, 4, false) + h.radiator(380, 146, 40, 26) + P('M400,172 L400,212 L190,212 L190,200', C.ret, 4);
     b += t(352, 166, T('radiadors', 'radiadores'), { s: 10, c: C.mut, a: 'end' });
-    return { svg: svg(460, 245, b), cap: T('Comptador a l’entrada comuna; després, la branca d’ACS (intercanviador) i la de calefacció (PICV).', 'Contador en la entrada común; después, la rama de ACS (intercambiador) y la de calefacción (PICV).') };
+    return { svg: svg(460, 271, b + h.legend(253, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')],['afs','AFS'],['acs','ACS']])), cap: T('Comptador a l’entrada comuna; després, la branca d’ACS (intercanviador) i la de calefacció (PICV).', 'Contador en la entrada común; después, la rama de ACS (intercambiador) y la de calefacción (PICV).') };
   };
 
   F.plaques = function () {
@@ -248,9 +248,9 @@
   };
 
   F.bms = function () {
-    var b = '', lv = [[30, T('Gestió', 'Gestión'), T('SCADA · històrics · alarmes', 'SCADA · históricos · alarmas'), C.dk], [100, T('Automatització', 'Automatización'), T('controladors · PLC · passarel·les', 'controladores · PLC · pasarelas'), C.teal], [170, T('Camp', 'Campo'), T('sondes · actuadors · comptadors · bombes', 'sondas · actuadores · contadores · bombas'), C.mut]];
+    var b = '', lv = [[30, T('Gestió', 'Gestión'), T('SCADA, històrics, alarmes', 'SCADA, históricos, alarmas'), C.dk], [100, T('Automatització', 'Automatización'), T('controladors, PLC, passarel·les', 'controladores, PLC, pasarelas'), C.teal], [170, T('Camp', 'Campo'), T('sondes, actuadors, comptadors, bombes', 'sondas, actuadores, contadores, bombas'), C.mut]];
     lv.forEach(function (l, i) { var x = 20 + i * 40, w = 420 - i * 80; b += R(x + i * 0, l[0], w, 54, { r: 8, f: i === 0 ? C.pale : '#fff', s: l[3], w: 2 }) + t(x + w / 2, l[0] + 24, l[1], { s: 14, w: 800, c: l[3] }) + t(x + w / 2, l[0] + 43, l[2], { s: 12 }); });
-    b += t(445, 98, 'BACnet/IP', { s: 10, mono: 1, a: 'end', c: C.mut }) + t(445, 166, 'Modbus · M-Bus', { s: 10, mono: 1, a: 'end', c: C.mut });
+    b += t(445, 98, 'BACnet/IP', { s: 10, mono: 1, a: 'end', c: C.mut }) + t(445, 166, 'Modbus, M-Bus', { s: 10, mono: 1, a: 'end', c: C.mut });
     return { svg: svg(460, 235, b), cap: T('Els tres nivells d’un sistema de gestió d’edificis.', 'Los tres niveles de un sistema de gestión de edificios.') };
   };
 
@@ -261,7 +261,7 @@
     b += R(170, 105, 110, 50, { r: 8, f: C.pale, s: C.dk, w: 2 }) + t(225, 127, T('calculador', 'calculador'), { s: 12, w: 700 }) + t(225, 145, '1.234 kWh', { s: 12, mono: 1, c: C.dk });
     b += L(119, 74, 170, 120, C.dk, 1.2, { dash: '3 3' }) + L(119, 186, 170, 145, C.dk, 1.2, { dash: '3 3' }) + L(280, 140, 295, 172, C.dk, 1.2, { dash: '3 3' });
     b += t(360, 130, 'E = V · ΔT · k', { s: 14, w: 700, mono: 1, c: C.dk });
-    return { svg: svg(460, 220, b), cap: T('Cabalímetre, dues sondes i un calculador: així es compta l’energia.', 'Caudalímetro, dos sondas y un calculador: así se cuenta la energía.') };
+    return { svg: svg(460, 246, b + h.legend(228, [['imp',T('impulsió', 'impulsión')],['ret',T('retorn', 'retorno')]])), cap: T('Cabalímetre, dues sondes i un calculador: així es compta l’energia.', 'Caudalímetro, dos sondas y un calculador: así se cuenta la energía.') };
   };
 
   F.rang = function () {
@@ -302,7 +302,7 @@
     var b = R(15, 40, 90, 60, { r: 8, f: C.pale, s: C.dk, w: 2 }) + t(60, 68, 'BMS', { s: 14, w: 800 }) + t(60, 86, 'Modbus TCP', { s: 10, mono: 1, c: C.mut });
     b += L(105, 70, 185, 70, C.ret, 3) + t(145, 60, 'Ethernet', { s: 10, c: C.ret }) + t(145, 88, ':502', { s: 10, mono: 1, c: C.ret });
     b += R(185, 45, 90, 50, { r: 6, f: '#fff', s: C.ink, w: 2 }) + t(230, 67, T('passarel·la', 'pasarela'), { s: 12, w: 700 }) + t(230, 84, '192.168.50.72', { s: 9, mono: 1, c: C.mut });
-    b += L(275, 70, 440, 70, C.ink, 2.5) + t(358, 60, 'RS-485 · RTU', { s: 10, mono: 1 });
+    b += L(275, 70, 440, 70, C.ink, 2.5) + t(358, 60, 'RS-485 RTU', { s: 10, mono: 1 });
     [310, 365, 420].forEach(function (x, i) { b += L(x, 70, x, 105, C.ink, 1.3) + R(x - 22, 105, 44, 40, { r: 4 }) + t(x, 122, 'kWh', { s: 10, w: 700 }) + t(x, 138, 'ID ' + [45, 232, 225][i], { s: 10, mono: 1 }); });
     b += t(230, 185, T('la BMS demana el «Unit ID» = adreça del comptador', 'la BMS pide el «Unit ID» = dirección del contador'), { s: 12, c: C.dk });
     return { svg: svg(460, 200, b), cap: T('Una passarel·la tradueix entre Modbus TCP i Modbus RTU.', 'Una pasarela traduce entre Modbus TCP y Modbus RTU.') };
@@ -310,14 +310,14 @@
 
   F.mbus = function () {
     var b = R(15, 50, 90, 70, { r: 8, f: C.pale, s: C.dk, w: 2 }) + t(60, 80, T('mestre', 'maestro'), { s: 13, w: 800 }) + t(60, 98, 'M-Bus', { s: 11, mono: 1, c: C.mut });
-    b += L(105, 75, 440, 75, C.acs, 3) + L(105, 95, 440, 95, C.acs, 3) + t(270, 66, T('2 fils · sense polaritat · porta alimentació', '2 hilos · sin polaridad · lleva alimentación'), { s: 11, c: C.acs });
+    b += L(105, 75, 440, 75, C.acs, 3) + L(105, 95, 440, 95, C.acs, 3) + t(270, 66, T('2 fils, sense polaritat, porta alimentació', '2 hilos, sin polaridad, lleva alimentación'), { s: 11, c: C.acs });
     [170, 270, 370].forEach(function (x, i) { b += L(x, 95, x, 125, C.acs, 1.5) + R(x - 34, 125, 68, 52, { r: 6 }) + t(x, 146, T('primària', 'primaria') + ' ' + [0, 0, 0][i], { s: 10, mono: 1 }) + t(x, 164, 'ID ' + ['50810741', '50810742', '50810743'][i], { s: 9, mono: 1, c: C.mut }); });
     b += t(270, 205, T('si totes les primàries són 0, es crida cadascun pel seu ID (secundària)', 'si todas las primarias son 0, se llama a cada uno por su ID (secundaria)'), { s: 11, c: C.dk });
     return { svg: svg(460, 218, b), cap: T('Bus M-Bus amb adreces primàries i secundàries.', 'Bus M-Bus con direcciones primarias y secundarias.') };
   };
 
   F.lectura = function () {
-    var b = '', cols = [[T('Polsos', 'Pulsos'), T('cable · 1 valor', 'cable · 1 valor'), C.mut], ['M-Bus', T('cable · totes les dades', 'cable · todos los datos'), C.acs], ['wM-Bus', T('ràdio curta · claus', 'radio corta · claves'), C.teal], ['LoRaWAN', T('ràdio llarga · xarxa', 'radio larga · red'), C.ref]];
+    var b = '', cols = [[T('Polsos', 'Pulsos'), T('cable, 1 valor', 'cable, 1 valor'), C.mut], ['M-Bus', T('cable, totes les dades', 'cable, todos los datos'), C.acs], ['wM-Bus', T('ràdio curta, claus', 'radio corta, claves'), C.teal], ['LoRaWAN', T('ràdio llarga, xarxa', 'radio larga, red'), C.ref]];
     cols.forEach(function (c, i) {
       var x = 15 + i * 110;
       b += R(x, 30, 100, 130, { r: 10, f: '#fff', s: c[2], w: 2 }) + R(x + 32, 48, 36, 30, { r: 4, f: C.pale }) + t(x + 50, 68, 'kWh', { s: 10, w: 700 });
@@ -340,7 +340,7 @@
   };
 
   F.normes = function () {
-    var b = '', items = [['RITE', T('instal·lacions tèrmiques', 'instalaciones térmicas'), C.dk], ['CTE', T('edifici · HE · HS4', 'edificio · HE · HS4'), C.teal], ['REBT', T('electricitat', 'electricidad'), C.y], ['RD 487/2022', T('legionel·la', 'legionela'), C.imp], ['RD 736/2020', T('comptabilització', 'contabilización'), C.afs], ['MID', T('mesura per facturar', 'medida para facturar'), C.ret], ['ErP', T('ecodisseny', 'ecodiseño'), C.mut], [T('Equips a pressió', 'Equipos a presión'), 'PED', C.acs], ['F-gas', T('refrigerants', 'refrigerantes'), C.ref]];
+    var b = '', items = [['RITE', T('instal·lacions tèrmiques', 'instalaciones térmicas'), C.dk], ['CTE', T('edifici, HE, HS4', 'edificio, HE, HS4'), C.teal], ['REBT', T('electricitat', 'electricidad'), C.y], ['RD 487/2022', T('legionel·la', 'legionela'), C.imp], ['RD 736/2020', T('comptabilització', 'contabilización'), C.afs], ['MID', T('mesura per facturar', 'medida para facturar'), C.ret], ['ErP', T('ecodisseny', 'ecodiseño'), C.mut], [T('Equips a pressió', 'Equipos a presión'), 'PED', C.acs], ['F-gas', T('refrigerants', 'refrigerantes'), C.ref]];
     items.forEach(function (it, i) { var x = 15 + (i % 3) * 145, y = 15 + Math.floor(i / 3) * 70; b += R(x, y, 135, 58, { r: 2, f: '#fff', s: C.ink, w: 1.2 }) + R(x, y, 4, 58, { r: 0, f: C.teal, s: C.teal, w: 0 }) + t(x + 69, y + 25, it[0], { s: 12.5, w: 700, c: C.dk }) + t(x + 67, y + 44, it[1], { s: 11 }); });
     return { svg: svg(460, 225, b), cap: T('Quina norma mirar per a cada tema (comprova sempre la versió vigent).', 'Qué norma mirar para cada tema (comprueba siempre la versión vigente).') };
   };
@@ -363,7 +363,7 @@
       [function (x, y) { return '<path d="M' + (x - 10) + ',' + (y - 8) + ' L' + (x + 10) + ',' + y + ' L' + (x - 10) + ',' + (y + 8) + ' z" fill="#fff" stroke="' + C.ink + '" stroke-width="1.6"/>' + L(x + 10, y - 9, x + 10, y + 9, C.ink, 2); }, T('retenció', 'retención')],
       [function (x, y) { return h.filt(x, y); }, T('filtre', 'filtro')],
       [function (x, y) { return '<path d="M' + (x - 8) + ',' + (y + 4) + ' A8,8 0 0,1 ' + (x + 8) + ',' + (y + 4) + ' z" fill="' + C.ink + '"/>' + L(x, y - 4, x, y - 12, C.ink, 1.5); }, T('purgador', 'purgador')],
-      [function (x, y) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="10" ry="14" fill="#fff" stroke="' + C.imp + '" stroke-width="1.8"/>'; }, T('vas d’expansió', 'vaso de expansión')],
+      [function (x, y) { return '<path d="M' + x + ',' + (y - 14) + ' A14,14 0 0 1 ' + x + ',' + (y + 14) + ' Q' + (x + 5) + ',' + y + ' ' + x + ',' + (y - 14) + ' z" fill="' + C.pale + '"/>' + circ(x, y, 14, { f: 'none', w: 1.8 }) + '<path d="M' + x + ',' + (y - 14) + ' Q' + (x + 5) + ',' + y + ' ' + x + ',' + (y + 14) + '" fill="none" stroke="' + C.ink + '" stroke-width="1.4"/>' + L(x, y + 14, x, y + 22, C.ink, 1.8); }, T('vas d’expansió', 'vaso de expansión')],
       [function (x, y) { return h.gauge(x, y, ''); }, T('manòmetre', 'manómetro')],
       [function (x, y) { return h.probe(x, y, 'T'); }, T('sonda', 'sonda')],
       [function (x, y) { return R(x - 16, y - 10, 32, 20, { r: 3 }) + t(x, y + 4, 'kWh', { s: 9, w: 700 }); }, T('comptador', 'contador')],

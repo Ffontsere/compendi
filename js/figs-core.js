@@ -7,7 +7,9 @@
     ink: '#172b24', mut: '#6b7f78', ln: '#c3ccd0', pale: '#eef3f1', fill: '#ffffff', y: '#e8a317',
     ref: '#8e5bb5', hot: '#f6d7d5', cold: '#d7e6f7', gr: '#e7f4ee'
   };
-  var FIG = { lang: 'ca', C: C, F: {} };
+  var FIG = { lang: 'ca', C: C, F: {}, crop: {} };
+  // FIG.crop: retall vertical de cada figura [y, alçada], generat per dev/fig_crop.py
+  /*CROP*/FIG.crop = {"energia":[23,215],"contracorrent":[15,265],"joule":[19,281],"vas":[22,244],"equilibrat":[27,211],"regdp":[32,255],"picv":[23,201],"condensacio":[23,252],"cop":[23,259],"inercia":[19,213],"legionella":[30,199],"xarxa":[14,243],"uta":[21,185],"bms":[22,212],"comptador":[53,192],"rang":[39,159],"trama":[30,164],"gateway":[32,166],"mbus":[42,176],"lectura":[22,148],"polsos":[29,170],"rite":[37,148],"diagnosi":[22,196]};/*FIN*/
   function T(ca, es) { return FIG.lang === 'es' ? es : ca; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var DEFS = ['ink', 'imp', 'ret', 'teal', 'mut', 'acs', 'afs', 'ref'].map(function (k) {
@@ -128,13 +130,27 @@
   function radiator(x, y, w, hh) { w = w || 36; hh = hh || 26; var s = R(x, y, w, hh, { f: '#fff', w: 1.4, r: 1 }); for (var i = 1; i < 6; i++) s += L(x + i * w / 6, y + 3, x + i * w / 6, y + hh - 3, C.ink, .9); return s; }
   // generador de calor (caldera / bescanvi): caixa amb flama esquemàtica
   function boiler(x, y, w, hh, lab) { return box(x, y, w, hh, '', '', {}) + '<path d="M' + (x + w / 2) + ',' + (y + hh * .28) + ' c' + (w * .18) + ',' + (hh * .18) + ' ' + (w * .16) + ',' + (hh * .38) + ' 0,' + (hh * .44) + ' c' + (-w * .16) + ',' + (-hh * .06) + ' ' + (-w * .18) + ',' + (-hh * .26) + ' 0,' + (-hh * .44) + 'z" fill="none" stroke="' + C.imp + '" stroke-width="1.4"/>' + (lab ? t(x + w / 2, y + hh + 14, lab, { s: 11 }) : ''); }
+  // llegenda de colors de canonada: items = [clau de color, text]
+  function legend(y, items, x0) {
+    var x = x0 == null ? 20 : x0, s = '';
+    items.forEach(function (it) {
+      s += L(x, y, x + 20, y, C[it[0]], 3.4) + t(x + 26, y + 4, it[1], { s: 10.5, c: C.mut, a: 'start' });
+      x += 26 + String(it[1]).length * 5.6 + 18;
+    });
+    return s;
+  }
   function cap(ca, es) { return T(ca, es); }
-  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler };
+  FIG.h = { C: C, T: T, esc: esc, svg: svg, P: P, L: L, A: A, t: t, R: R, circ: circ, pump: pump, valve: valve, act: act, hx: hx, gauge: gauge, probe: probe, filt: filt, axes: axes, plot: plot, cap: cap, H: H, dim: dim, lead: lead, box: box, radiator: radiator, boiler: boiler, legend: legend };
   FIG.render = function (id, lang) {
     FIG.lang = lang || 'ca';
     var f = FIG.F[id];
     if (!f) return '';
-    try { var r = f(); return typeof r === 'string' ? { svg: r, cap: '' } : r; } catch (e) { return { svg: '', cap: '' }; }
+    try {
+      var r = f(); if (typeof r === 'string') r = { svg: r, cap: '' };
+      var c = FIG.crop[id];
+      if (c && r.svg) r.svg = r.svg.replace(/viewBox="0 0 (\d+) (\d+)"/, 'viewBox="0 ' + c[0] + ' $1 ' + c[1] + '"');
+      return r;
+    } catch (e) { return { svg: '', cap: '' }; }
   };
   window.FIG = FIG;
 })();
