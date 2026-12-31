@@ -33,6 +33,13 @@ PWA **personal** d'en Francesc (no de LKN) per aprendre i consultar conceptes HV
 - Analitzador de consultes: mai s'inventen codis, preus ni terminis: `[PENDENT: …]`.
 - Pendent: l'app és personal però fa servir la clau i el KV de LKN (lkn-proxy). El pla és moure-la a un Worker `ff-` amb `FF_DATA`. No ho facis sense que Francesc ho demani.
 
+## Àudios (Gemini TTS)
+
+- Àudios pregenerats en català, una sola veu: `audio/index.json` (id → fitxer, durada, mida) + `audio/*.mp3`. Ids: `L:<lliçó>`, `Q:<lliçó>.<i>`, `A:<lliçó>.<i>`. `js/audio.js` (`window.AUD`) els carrega i els descarrega al mòbil (Cache API `compendi-audio`, fora del service worker); `veu.js` els reprodueix i, si un clip falta o falla, torna a la veu del navegador.
+- El text de cada àudio surt de l'app: `window.AUDIO_SCRIPT()` (`app.js`, reutilitza `VEU.words`). **Si canvies el text d'una lliçó o pregunta, o `VEU.words`, el workflow «Àudios» regenera el clip afectat** (hash de text+veu+model+estil).
+- `dev/audio_script.py` extreu el text; `dev/audio_gen.py` crida Gemini (secret `GEMINI_API_KEY` a GitHub Actions, mai al xat ni al repo). Límits: 100 peticions per dia (comptades a l'índex) i `max_usd`. `audio/config.json` (veu, model, `max_usd`) activa la generació diària; sense ell, el workflow no genera res.
+- Preus verificats (aistudio.google.com/docs/pricing): flash-tts 0,50 $ entrada / 9 $ sortida per milió de tokens, flash-lite-tts 0,50 / 6 $; sortida 25 tokens/s; **tot es duplica l'1/1/2027**. Prova: `dev/t_audio.py` (API i Audio falsos).
+
 ## Normativa
 
 No canviïs cap valor normatiu sense font oficial (BOE, text consolidat). Comprovats el 7/12/2026: RD 487/2022 (acumulació ≥ 60 °C, punts terminals i retorn > 50 °C, xoc 70 °C, legionel·la 20–50 °C, òptim 35–37 °C); RITE art. 15 (> 70 kW projecte, 5–70 kW memòria tècnica); RITE IT 1.1.4.1.2 (hivern 21–23 °C, estiu 23–25 °C); RD 736/2020 (lectura remota dels existents abans de l'1/1/2027).

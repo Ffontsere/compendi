@@ -1,0 +1,89 @@
+name: Àudios
+# Genera els àudios del Compendi amb Gemini TTS (veu única, català). Necessita el secret GEMINI_API_KEY.
+# · cada dia (si hi ha audio/config.json, és a dir, si s'ha triat veu): fins a 100 peticions i els desa a la branca audio-auto, amb una PR cap a main
+# · a mà, mode «mostra»: genera la mateixa frase amb diverses veus i en publica els enllaços al resum de l'execució
+on:
+  schedule:
+    - cron: '30 5 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'mostra = prova de veus; generar = fa els àudios ara'
+        type: choice
+        options: [mostra, generar]
+        default: mostra
+      voices:
+        description: 'Veus per a la mostra (separades per comes)'
+        default: 'Kore,Charon,Sulafat,Gacrux,Achird,Iapetus'
+      max:
+        description: 'Peticions màximes per dia'
+        default: '100'
+concurrency:
+  group: audio
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODE: ${{ github.event_name == 'schedule' && 'generar' || inputs.mode }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Comprova
+        id: chk
+        run: |
+          go=true
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::warning::Falta el secret GEMINI_API_KEY"; go=false; fi
+          if [ "$MODE" = generar ] && [ ! -f audio/config.json ]; then echo "::notice::Encara no hi ha audio/config.json (veu triada): no es genera res"; go=false; fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.go == 'true'
+        with:
+          python-version: '3.12'
+      - name: Eines
+        if: steps.chk.outputs.go == 'true'
+        run: |
+          sudo apt-get install -y ffmpeg >/dev/null
+          pip install playwright && python -m playwright install --with-deps chromium
+      - name: Mostra de veus
+        if: steps.chk.outputs.go == 'true' && env.MODE == 'mostra'
+        run: |
+          python dev/audio_gen.py --sample "${{ inputs.voices }}" --out "$RUNNER_TEMP/m/audio"
+          git config user.name "Compendi àudios"; git config user.email "actions@users.noreply.github.com"
+          git checkout -B audio-mostra origin/main
+          mkdir -p audio/mostra && cp "$RUNNER_TEMP"/m/audio/mostra/*.mp3 audio/mostra/
+          git add audio/mostra && git commit -m "Mostres de veus (no s'han de fusionar)" && git push -f origin audio-mostra
+          {
+            echo "### Mostres de veus"
+            for f in audio/mostra/*.mp3; do v=$(basename "$f" .mp3); echo "- $v: https://raw.githubusercontent.com/${{ github.repository }}/audio-mostra/audio/mostra/$v.mp3"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Genera els àudios
+        if: steps.chk.outputs.go == 'true' && env.MODE == 'generar'
+        run: |
+          git config user.name "Compendi àudios"; git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin audio-auto >/dev/null; then
+            git checkout -B audio-auto origin/audio-auto && git merge --no-edit origin/main
+          else
+            git checkout -b audio-auto origin/main
+          fi
+          python dev/single.py
+          python dev/audio_script.py
+          python dev/audio_gen.py --max "${{ inputs.max || '100' }}" | tee "$RUNNER_TEMP/gen.log"
+          { echo '### Àudios'; echo '```'; tail -3 "$RUNNER_TEMP/gen.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          git add audio
+          if git diff --cached --quiet; then echo "Res de nou"; exit 0; fi
+          git commit -m "Àudios: $(python -c "import json;print(len(json.load(open('audio/index.json'))['clips']))") clips"
+          git push origin audio-auto
+          if [ -z "$(gh pr list --head audio-auto --state open --json number -q '.[0].number')" ]; then
+            gh pr create --base main --head audio-auto --title "Àudios del Compendi (Gemini)" \
+              --body "Àudios generats automàticament. En fusionar, es publiquen a la web i l'app els fa servir (puja la versió del service worker només si canvia codi, no cal per als àudios). Es poden anar fusionant cada pocs dies." \
+              || echo "::warning::No s'ha pogut crear la PR (cal activar «Allow GitHub Actions to create and approve pull requests» a Settings > Actions > General). La branca audio-auto ja té els àudios."
+          fi

@@ -70,7 +70,7 @@ if not RAPID:
     step('gràfics (fig_lint: textos fora del marc o solapats)', [py, 'dev/fig_lint.py'], ok=lambda o: '0 problemes' in o)
     for t, desc in (('app_test', 'flux bàsic: lliçons, preguntes, sessió, consulta'), ('t_extra', 'flux bàsic (extra)'),
                     ('t_fase3', 'repàs general, notes, punts febles, fitxa'), ('t_fase4', 'diagnòstic guiat i dimensiona'),
-                    ('t_videos', 'videoteca'), ('t_eines', 'pestanya Eines i preferides'), ('t_veu', 'mode veu'), ('t_cases', 'consultes sincronitzades'),
+                    ('t_videos', 'videoteca'), ('t_eines', 'pestanya Eines i preferides'), ('t_veu', 'mode veu'), ('t_audio', 'àudios pregenerats: generador i reproductor'), ('t_cases', 'consultes sincronitzades'),
                     ('t_sync', 'sincronia entre dos aparells (lkn-proxy simulat)'), ('t_csp', 'web real amb el CSP: cap recurs bloquejat'),
                     ('t_correu', 'consulta: correu arrossegat (.msg, .eml), fonaments i històric'),
                     ('t_casos', 'casos d’obra i exàmens'), ('t_disseny', 'composició: barra lateral, marge, cartela i progrés')):
