@@ -50,11 +50,12 @@
     for (var j = 1; j < t.length; j += 2) {
       var sp = t[j], nx = (t[j + 1] || '').split(/[.;]\s|\s{2,}/)[0], pv = t.slice(0, j).join('').split(/[.;]\s|\s{2,}/).pop();
       if (!/\s/.test(sp)) t[j] = '·';
-      else if (/\s{2,}/.test(sp) || /[=≈:<>≥≤→]/.test(nx) || /[a-zàèéíïòóúüçñ]{3,}$/.test(pv) && /^\d/.test(nx) || WORD.test(nx) && pv.indexOf('=') < 0) t[j] = '. ';
+      else if (/\s{2,}/.test(sp) || /^[^\s\d(][^\s=≈:<>≥≤→]{0,14}\s*[=≈:<>≥≤→]/.test(nx) || /[a-zàèéíïòóúüçñ]{3,}$/.test(pv) && /^\d/.test(nx) || WORD.test(nx) && pv.indexOf('=') < 0) t[j] = '. ';
       else t[j] = w.x;
     }
     return t.join('').replace(/\u0001/g, '·');
   }
+  var SG = { quilowatts: 'quilowatt', watts: 'watt', graus: 'grau', 'metres cúbics': 'metre cúbic', 'metres quadrats': 'metre quadrat', metres: 'metre', litres: 'litre', quilopascals: 'quilopascal', pascals: 'pascal', segons: 'segon', minuts: 'minut', hores: 'hora', quilos: 'quilo', ohms: 'ohm' };
   VEU.words = function (s, lg) {
     var w = W[lg] || W.ca;
     s = String(s == null ? '' : s).replace(/\*\*/g, '').replace(/[✅⚠❌️]/g, '').replace(/[«»]/g, '');
@@ -75,6 +76,7 @@
     s = s.replace(/≈/g, w.ap).replace(/≥/g, w.ge).replace(/≤/g, w.le).replace(/≠/g, w.ne).replace(/∝/g, w.pr).replace(/√/g, w.sq).replace(/×/g, w.x).replace(/±/g, w.pm).replace(/∩/g, w.cap)
       .replace(/\s<\s/g, w.lt).replace(/\s>\s/g, w.gt).replace(/\s=\s|=/g, w.eq).replace(/\s−\s|−/g, w.mi).replace(/\s\+\s/g, w.pl).replace(/\^/g, w.pw)
       .replace(/\s*[→↔]\s*/g, ', ').replace(/[()]/g, ', ');
+    if (lg !== 'es') s = s.replace(/(^|[^\d,.])1\s+(quilowatts|watts|graus|metres cúbics|metres quadrats|metres|litres|quilopascals|pascals|segons|minuts|hores|quilos|ohms)(?![\p{L}\p{N}])/gu, function (m, a, u) { return a + '1 ' + SG[u]; });
     return s.replace(/\s+([,.;:])/g, '$1').replace(/,\s*([:.;])/g, '$1').replace(/,\s*,/g, ',').replace(/([.:;])\s*,/g, '$1').replace(/\s{2,}/g, ' ').trim();
   };
 
@@ -102,6 +104,7 @@
     if (!it) { var h = P.hooks; P = null; wake(false); bar(); if (h.onEnd) h.onEnd(); return; }
     if (P.c === 0) { mark(it.el); if (P.hooks.onItem) P.hooks.onItem(P.i, it); bar(); }
     if (it.wait) { P.tm = setTimeout(function () { if (my === gen) adv(); }, it.wait); return; }
+    if (it.au && !it._noau && P.c === 0 && window.AUD && AUD.has(it.au)) return playAu(it, my);
     var cs = it._c || (it._c = chunks(VEU.words(it.t, P.lg)));
     if (P.c >= cs.length) return adv();
     var u = new SpeechSynthesisUtterance(cs[P.c]), c = cfg();
@@ -112,9 +115,23 @@
     u.onerror = function (e) { if (my !== gen || !P || P.paused) return; if (e.error === 'interrupted' || e.error === 'canceled') return; P.c++; run(); };
     S.speak(u);
   }
+  // clip pregenerat (js/audio.js); si falla, aquest element es llegeix amb la veu del navegador
+  var AU = null, AUU = '';
+  function noAu(it, my) { if (my !== gen || !P) return; dropAu(); it._noau = 1; run(); }
+  function dropAu() { if (AU) { AU.onended = AU.onerror = null; AU.pause(); AU = null; } if (AUU) { AUD.release(AUU); AUU = ''; } }
+  function playAu(it, my) {
+    AUD.src(it.au).then(function (u) {
+      if (my !== gen || !P) { AUD.release(u); return; }
+      AUU = u; var a = AU = new Audio(u);
+      a.playbackRate = +cfg().rate || 1;
+      a.onended = function () { if (my !== gen || !P) return; dropAu(); adv(); };
+      a.onerror = function () { noAu(it, my); };
+      var pr = a.play(); if (pr && pr.catch) pr.catch(function () { noAu(it, my); });
+    }, function () { noAu(it, my); });
+  }
   function adv() { if (!P) return; P.i++; P.c = 0; run(); }
   function mark(el) { Array.prototype.forEach.call(document.querySelectorAll('.sp-on'), function (e) { e.classList.remove('sp-on'); }); if (el && el.classList) el.classList.add('sp-on'); }
-  function halt() { gen++; if (P && P.tm) clearTimeout(P.tm); if (VEU.ok) S.cancel(); }
+  function halt() { gen++; dropAu(); if (P && P.tm) clearTimeout(P.tm); if (VEU.ok) S.cancel(); }
   function restart() { halt(); setTimeout(function () { if (P && !P.paused) run(); }, 80); }
   VEU.play = function (items, lg, hooks) {
     if (!VEU.ok) return;
@@ -126,8 +143,9 @@
   VEU.playing = function () { return !!P; };
   VEU.state = function () { return P ? { i: P.i, n: P.items.length, paused: P.paused } : null; };
   // a Android la pausa nativa no és fiable: s'atura i es reprèn des del principi del tros
-  VEU.pause = function () { if (!P || P.paused) return; P.paused = true; halt(); wake(false); bar(); };
-  VEU.resume = function () { if (!P || !P.paused) return; P.paused = false; wake(true); bar(); restart(); };
+  // amb un clip pregenerat la pausa no el talla: continua pel mateix punt
+  VEU.pause = function () { if (!P || P.paused) return; P.paused = true; if (AU) AU.pause(); else halt(); wake(false); bar(); };
+  VEU.resume = function () { if (!P || !P.paused) return; P.paused = false; wake(true); bar(); if (AU) AU.play(); else restart(); };
   VEU.toggle = function () { if (P && P.paused) VEU.resume(); else VEU.pause(); };
   VEU.go = function (d) {
     if (!P) return;

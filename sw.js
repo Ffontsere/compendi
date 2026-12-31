@@ -1,6 +1,6 @@
 /* Compendi d'Enginyeria Tèrmica · service worker */
-var V = 'compendi-v41';
-var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/formules.js', 'js/gen.js', 'js/diag.js', 'js/veu.js', 'js/correu.js', 'js/app.js', 'data/manual.json', 'manifest.json',
+var V = 'compendi-v42';
+var SHELL = ['./', 'index.html', 'css/app.css', 'js/figs-core.js', 'js/figs-a.js', 'js/figs-b.js', 'js/figs-c.js', 'js/sims.js', 'js/formules.js', 'js/gen.js', 'js/diag.js', 'js/veu.js', 'js/audio.js', 'js/correu.js', 'js/app.js', 'data/manual.json', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.svg', 'icons/favicon-32.png'];
 self.addEventListener('install', function (e) {
   // cache: 'reload' perquè la versió nova no surti de la memòria HTTP del navegador
@@ -10,6 +10,7 @@ self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(
 self.addEventListener('fetch', function (e) {
   var u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.hostname.indexOf('workers.dev') >= 0 || u.hostname.indexOf('youtube') >= 0) return;
+  if (/\/audio\//.test(u.pathname)) return;
   var same = u.origin === location.origin, fonts = /fonts\.(googleapis|gstatic)\.com|ytimg\.com/.test(u.hostname);
   if (!same && !fonts) return;
   // memòria primer (s'obre a l'instant encara que la cobertura sigui dolenta) i actualització en segon pla

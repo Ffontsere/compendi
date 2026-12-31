@@ -505,7 +505,7 @@ var MARK = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="
     if (vars.length) t += ' ' + (es ? 'Donde ' : 'On ') + vars.map(function (x) { var sy = es && x[4] ? x[4] : x[0], un = es && x[5] ? x[5] : x[3]; return sy + (es ? ' es ' : ' és ') + x[li] + (un && un !== '—' && un !== '-' ? ', en ' + un : ''); }).join('; ') + '.';
     return t;
   }
-  function listenLesson(id, v) {
+  function lessonItems(id, v) {
     var l = D.lessons[id], T = L(l), es = ST.lang === 'es', it = [], ps = $$('.body > p', v);
     it.push({ t: sent(T.t) + ' ' + sent(T.s), lab: es ? 'Título' : 'Títol', el: $('h1', v) });
     if (T.idea) it.push({ t: sent(tx('idea')) + ' ' + sent(T.idea), lab: tx('idea'), el: $('.idea', v) });
@@ -516,8 +516,35 @@ var MARK = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="
     if (T.ex) it.push({ t: sent(tx('example')) + ' ' + sent(T.ex), lab: tx('example'), el: $('[data-sp="ex"]', v) });
     if (T.err && T.err.length) it.push({ t: sent(tx('errors')) + ' ' + T.err.map(sent).join(' '), lab: tx('errors'), el: $('[data-sp="err"]', v) });
     if (T.rec && T.rec.length) it.push({ t: sent(tx('recap')) + ' ' + T.rec.map(sent).join(' '), lab: tx('recap'), el: $('[data-sp="rec"]', v) });
+    return it;
+  }
+  function listenLesson(id, v) {
+    var T = L(D.lessons[id]), it = lessonItems(id, v);
+    // si hi ha l'àudio pregenerat (només en català), es llegeix la lliçó sencera d'una tirada; el text queda de reserva
+    if (ST.lang === 'ca' && window.AUD && AUD.has('L:' + id)) it = [{ au: 'L:' + id, t: it.map(function (x) { return x.t; }).join(' '), lab: T.t, el: $('h1', v) }];
     VEU.play(it, ST.lang, { title: T.t, onItem: function (i, x) { if (x.el && x.el.scrollIntoView) x.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
   }
+  // text de cada àudio pregenerat en català (el llegeix dev/audio_script.py per generar-los)
+  function qSpeech(Q, a, LET) {
+    return { q: 'Pregunta. ' + sent(Q.q) + ' ' + Q.o.map(function (o, j) { return LET[j] + ': ' + sent(o); }).join(' '),
+      a: 'Resposta: ' + LET[a] + ', ' + sent(Q.o[a]) + ' ' + sent(Q.e || '') };
+  }
+  window.AUDIO_SCRIPT = function () {
+    var old = ST.lang, out = [], LET = 'ABCDEF'; ST.lang = 'ca';
+    try {
+      D.order.forEach(function (id) {
+        var it = lessonItems(id, document.createElement('div'));
+        out.push({ id: 'L:' + id, t: VEU.words(it.map(function (x) { return x.t; }).join(' '), 'ca') });
+      });
+      D.order.forEach(function (id) {
+        D.lessons[id].q.forEach(function (q, i) {
+          var x = qSpeech(q.ca, q.a, LET);
+          out.push({ id: 'Q:' + id + '.' + i, t: VEU.words(x.q, 'ca') }, { id: 'A:' + id + '.' + i, t: VEU.words(x.a, 'ca') });
+        });
+      });
+    } finally { ST.lang = old; }
+    return out;
+  };
   function vListen(v) {
     var es = ST.lang === 'es', c = VEU.cfg(), nm = es ? 'Repaso en voz alta' : 'Repàs en veu alta';
     var h = '<div class="crumbs"><a href="#avui">' + tx('today') + '</a> › <span>' + nm + '</span></div><h1>' + nm + '</h1>';
@@ -550,10 +577,15 @@ var MARK = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="
     var es = ST.lang === 'es', n = keys.length, qs = keys.map(function (k) { return qGet(k, true); }), LET = 'ABCDEF', it = [], shown = -1, nm = es ? 'Repaso en voz alta' : 'Repàs en veu alta';
     keys.forEach(function (k, i) {
       var q = qs[i], Q = L(q), lab = 'Pregunta ' + (i + 1) + '/' + n;
-      it.push({ q: i, lab: lab, t: 'Pregunta ' + (i + 1) + ' de ' + n + '. ' + sent(Q.q) });
-      if (opts) it.push({ q: i, lab: lab, t: Q.o.map(function (o, j) { return LET[j] + ': ' + sent(o); }).join(' ') });
+      // àudio pregenerat (català, amb les opcions): pregunta i resposta són dos clips
+      var au = !es && opts && qKind(k) === 'l' && window.AUD && AUD.has('Q:' + k) && AUD.has('A:' + k);
+      if (au) it.push({ q: i, lab: lab, au: 'Q:' + k, t: 'Pregunta ' + (i + 1) + ' de ' + n + '. ' + sent(Q.q) + ' ' + Q.o.map(function (o, j) { return LET[j] + ': ' + sent(o); }).join(' ') });
+      else {
+        it.push({ q: i, lab: lab, t: 'Pregunta ' + (i + 1) + ' de ' + n + '. ' + sent(Q.q) });
+        if (opts) it.push({ q: i, lab: lab, t: Q.o.map(function (o, j) { return LET[j] + ': ' + sent(o); }).join(' ') });
+      }
       it.push({ q: i, lab: es ? 'Piensa…' : 'Pensa…', wait: wait * 1000, think: 1 });
-      it.push({ q: i, lab: (es ? 'Respuesta ' : 'Resposta ') + (i + 1) + '/' + n, reveal: 1, t: (es ? 'Respuesta: ' : 'Resposta: ') + (opts ? LET[q.a] + ', ' : '') + sent(Q.o[q.a]) + ' ' + sent(Q.e || '') });
+      it.push({ q: i, lab: (es ? 'Respuesta ' : 'Resposta ') + (i + 1) + '/' + n, reveal: 1, au: au ? 'A:' + k : undefined, t: (es ? 'Respuesta: ' : 'Resposta: ') + (opts ? LET[q.a] + ', ' : '') + sent(Q.o[q.a]) + ' ' + sent(Q.e || '') });
       it.push({ q: i, lab: lab, reveal: 1, wait: 1500 });
     });
     it.push({ q: n, lab: es ? 'Fin' : 'Fi', t: es ? 'Fin del repaso.' : 'Fi del repàs.' });
@@ -1511,6 +1543,7 @@ var MARK = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="
       '<div class="card"><div class="field">' + tx('setLang') + '<select id="s-lang"><option value="ca">Català</option><option value="es">Castellano</option></select></div>' +
       '<div class="field">' + tx('sig') + '<input id="s-sig" value="' + esc(ST.sig || '') + '" placeholder="' + esc(tx('sigH')) + '"></div>' + '<div class="field" style="margin:0">' + tx('setLevel') + '<select id="s-lvl"><option value="0">' + tx('lvlAll') + '</option><option value="1">' + tx('lvlBasic') + '</option></select></div></div>' +
       (window.VEU ? '<div class="sec-t">' + (ST.lang === 'es' ? 'Voz' : 'Veu') + '</div><div class="card" id="vcard"></div>' : '') +
+      (window.AUD && AUD.ok ? '<div id="acard-w"></div>' : '') +
       '<div class="sec-t">' + tx('sync') + '</div><div class="card"><div class="field">' + tx('syncCode') + '<input id="s-code" autocomplete="off" autocapitalize="none" value="' + esc(s.code) + '"><small>' + tx('syncCodeH') + '</small></div>' +
       '<div class="field">' + tx('syncTok') + '<input id="s-tok" type="password" autocomplete="off" value="' + esc(s.token) + '"><small>' + tx('syncTokH') + '</small></div>' +
       '<div class="row"><button class="btn" id="s-sync">' + tx('syncNow') + '</button><span class="muted" style="font-size:13px">' + (s.last ? tx('lastSync') + ': ' + new Date(s.last).toLocaleString(ST.lang === 'es' ? 'es-ES' : 'ca-ES') : tx('syncOff')) + (s.err ? ' · <span style="color:var(--imp)">' + esc(s.err) + '</span>' : '') + '</span></div></div>' +
@@ -1530,10 +1563,37 @@ var MARK = '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="
     $('#s-imp').onchange = function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { var j = JSON.parse(t); if (!j.les) throw new Error('format'); applyMerge(merge(ST, j)); save(); toast(tx('saved')); }).catch(function (e) { toast('Error: ' + e.message); }); };
     $$('[data-delq]', v).forEach(function (b) { b.onclick = function () { var id = b.dataset.delq; ST.custom[id] = { del: 1, ts: Date.now() }; delete ST.cards['u.' + id]; save(); vSettings(v); }; });
     $('#s-reset').onclick = function () { if (confirm(tx('resetQ'))) { var keepS = ST.sync, lg = ST.lang; ST = blank(); ST.sync = keepS; ST.lang = lg; save(true); route(); } };
-    voiceCard();
+    voiceCard(); audioCard();
     if (DEFER) { $('#inst').innerHTML = '<button class="btn sm" id="s-inst">' + tx('install') + '</button>'; $('#s-inst').onclick = function () { DEFER.prompt(); DEFER = null; }; }
   }
   // veu: tria per idioma, velocitat i temps per pensar; es guarda només en aquest aparell
+  // àudios pregenerats: quants n'hi ha i descàrrega per escoltar sense connexió
+  var ADL = null;
+  function audioCard() {
+    var w = $('#acard-w'); if (!w || !window.AUD) return;
+    AUD.ready.then(function () { return AUD.stats(); }).then(function (st) {
+      if (!$('#acard-w')) return;
+      var es = ST.lang === 'es', h = '<div class="sec-t">' + (es ? 'Audios con voz de Gemini' : 'Àudios amb veu de Gemini') + '</div><div class="card">';
+      if (!st.tot) { w.innerHTML = h + '<p class="muted" style="margin:0">' + (es ? 'Todavía no hay audios publicados.' : 'Encara no hi ha àudios publicats.') + '</p></div>'; return; }
+      var mb = function (b) { return (b / 1048576).toFixed(0) + ' MB'; }, hh = (AUD.seconds() / 3600).toFixed(1).replace('.', ',');
+      h += '<p style="margin-top:0">' + (es ? 'Hay ' : 'Hi ha ') + '<b>' + st.tot + '</b>' + (es ? ' clips (' : ' clips (') + hh + ' h, ' + mb(AUD.bytes()) + (es ? ') de lecciones y preguntas en catalán. Si existe el audio, «Escucha» y el repaso en voz alta lo usan; si no, usan la voz del navegador.' : ') de lliçons i preguntes en català. Si hi ha l’àudio, «Escolta» i el repàs en veu alta el fan servir; si no, fan servir la veu del navegador.') + '</p>' +
+        '<p class="muted" id="adl-st" style="font-size:13px">' + (es ? 'En este aparato: ' : 'En aquest aparell: ') + st.n + ' / ' + st.tot + ' (' + mb(st.b) + ')</p>' +
+        '<div class="row"><button class="btn sec sm" id="adl-go">' + (st.n >= st.tot ? (es ? 'Todo descargado' : 'Tot descarregat') : (es ? 'Descargar para el coche (sin conexión)' : 'Descarrega per al cotxe (sense connexió)')) + '</button>' +
+        (st.n ? '<button class="btn sec sm" id="adl-rm">' + (es ? 'Borrar descargados' : 'Esborra els descarregats') + '</button>' : '') + '</div>' +
+        '<small class="muted" style="display:block;margin-top:8px">' + (es ? 'Solo en catalán. Descargar usa datos del móvil: mejor con wifi.' : 'Només en català. La descàrrega gasta dades: millor amb wifi.') + '</small></div>';
+      w.innerHTML = h;
+      var go = $('#adl-go'), rm = $('#adl-rm');
+      if (st.n >= st.tot) go.disabled = true;
+      go.onclick = function () {
+        if (ADL) { ADL.stop = true; return; }
+        ADL = { stop: false }; go.textContent = es ? 'Parar' : 'Para';
+        AUD.download(function (d, t) { var e = $('#adl-st'); if (e) e.textContent = d + ' / ' + t; }, function () { return ADL.stop; }).then(function (fail) {
+          ADL = null; audioCard(); if (fail) toast((es ? 'No se han podido bajar ' : 'No s’han pogut baixar ') + fail + ' clips');
+        });
+      };
+      if (rm) rm.onclick = function () { AUD.clear(true).then(audioCard); };
+    });
+  }
   function voiceCard() {
     var el = $('#vcard'); if (!el) return;
     var es = ST.lang === 'es', c = VEU.cfg();
